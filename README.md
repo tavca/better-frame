@@ -117,6 +117,14 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 
 To leave the app on a frame without Back or Home buttons, use **Settings → Exit Better Frame**.
 
+### Launch with ADB
+
+If the frame has no app launcher, or you can't reach it, start Better Frame from a computer:
+
+```sh
+adb shell monkey -p io.github.tavca.betterframe -c android.intent.category.LAUNCHER 1
+```
+
 ### Controls
 
 | Remote or keyboard | Touch | Action |
