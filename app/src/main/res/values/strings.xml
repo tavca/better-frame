@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">Better Frame</string>
+
+    <!-- Slideshow -->
+    <string name="empty_hint">Tap the screen, or press OK or MENU on your remote, to open the albums.</string>
+    <string name="open_albums">Albums</string>
+    <string name="album_empty_title">Nothing to show yet</string>
+    <string name="album_syncing">Downloading photos for \"%1$s\"…</string>
+    <string name="album_no_items">The album \"%1$s\" has no photos on this device yet. Open the albums to sync it again or choose another one.</string>
+    <string name="album_error">The last sync of \"%1$s\" failed: %2$s</string>
+    <string name="paused">Paused</string>
+    <string name="ctrl_previous">Previous</string>
+    <string name="ctrl_pause">Pause</string>
+    <string name="ctrl_play">Play</string>
+    <string name="ctrl_next">Next</string>
+    <string name="pinned">Showing one photo</string>
+    <string name="unpin">Back to slideshow</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="off">Off</string>
+    <string name="settings">Settings</string>
+    <string name="more_options">More options</string>
+    <string name="selected">Selected</string>
+
+    <!-- Durations -->
+    <plurals name="duration_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="duration_min_sec">%1$d min %2$d s</string>
+
+    <!-- Choices: transitions -->
+    <string name="transition_none">None</string>
+    <string name="transition_fade">Crossfade</string>
+    <string name="transition_slide">Slide</string>
+    <string name="transition_zoom">Zoom</string>
+    <string name="transition_ken_burns">Ken Burns (pan and zoom)</string>
+    <string name="transition_random">Random</string>
+
+    <!-- Choices: scaling -->
+    <string name="scale_smart">Smart crop</string>
+    <string name="scale_smart_desc">Fill the screen when little would be cut off, otherwise show the whole photo</string>
+    <string name="scale_fit">Fit</string>
+    <string name="scale_fit_desc">Always show the whole photo</string>
+    <string name="scale_fill">Fill</string>
+    <string name="scale_fill_desc">Always fill the screen, cutting off the edges</string>
+    <string name="crop_center">Center</string>
+    <string name="crop_top">Upper part (keeps faces in portraits)</string>
+
+    <!-- Choices: order -->
+    <string name="shuffle_sequential">In order</string>
+    <string name="shuffle_sequential_desc">Show the photos one after another</string>
+    <string name="shuffle_random">Shuffle</string>
+    <string name="shuffle_random_desc">Every photo once per round, in random order</string>
+    <string name="shuffle_prefer_new">Prefer new photos</string>
+    <string name="shuffle_prefer_new_desc">Recent photos appear more often</string>
+    <string name="shuffle_prefer_unseen">Prefer rarely shown</string>
+    <string name="shuffle_prefer_unseen_desc">Photos that were shown less often appear more often</string>
+    <string name="shuffle_on_this_day">On this day</string>
+    <string name="shuffle_on_this_day_desc">Photos taken on today\'s date in earlier years appear more often</string>
+    <string name="sort_date_asc">Oldest first</string>
+    <string name="sort_date_desc">Newest first</string>
+    <string name="sort_name_asc">Name A–Z</string>
+    <string name="sort_name_desc">Name Z–A</string>
+
+    <!-- Choices: album overview sorting -->
+    <string name="album_sort_updated">Recently updated</string>
+    <string name="album_sort_updated_desc">Albums with new photos first</string>
+    <string name="album_sort_added">Recently added</string>
+    <string name="album_sort_added_desc">Newest albums first</string>
+    <string name="album_sort_name">Name</string>
+    <string name="album_sort_name_desc">A to Z</string>
+    <string name="album_sort_count">Most photos</string>
+    <string name="album_sort_count_desc">Largest albums first</string>
+
+    <!-- Choices: overlays -->
+    <string name="pos_bottom_right">Bottom right</string>
+    <string name="pos_bottom_left">Bottom left</string>
+    <string name="pos_top_right">Top right</string>
+    <string name="pos_top_left">Top left</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="info_brief">For a few seconds after each photo</string>
+    <string name="info_always">Always</string>
+
+    <!-- Choices: night, orientation -->
+    <string name="night_dim">Dim</string>
+    <string name="night_dim_desc">Keep the slideshow running, but very dark</string>
+    <string name="night_black">Black screen</string>
+    <string name="night_black_desc">Pause and show a black screen at the lowest brightness</string>
+    <string name="night_sleep">Screen off</string>
+    <string name="night_sleep_desc">Let the screen turn off and wake it up in the morning</string>
+    <string name="orientation_auto">Automatic</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="orientation_portrait">Portrait</string>
+
+    <!-- Album types -->
+    <string name="type_local">Device folder</string>
+    <string name="type_local_desc">A folder with photos on this device</string>
+    <string name="type_google_photos" translatable="false">Google Photos</string>
+    <string name="type_google_photos_desc">A shared album link, no sign-in needed</string>
+    <string name="type_icloud" translatable="false">iCloud</string>
+    <string name="type_icloud_desc">A public shared album link</string>
+    <string name="type_webdav" translatable="false">WebDAV</string>
+    <string name="type_webdav_desc">A folder on a WebDAV server (Nextcloud, NAS, …)</string>
+    <string name="type_json">JSON feed</string>
+    <string name="type_json_desc">A link to a JSON file with a list of image URLs</string>
+    <string name="type_rss">RSS / Atom feed</string>
+    <string name="type_rss_desc">A feed with image enclosures or media tags</string>
+    <string name="type_meta">Meta album</string>
+    <string name="type_meta_desc">Combines several albums into one</string>
+    <string name="video_mode_inherit">Use global setting</string>
+    <string name="video_mode_include">Include videos</string>
+    <string name="video_mode_exclude">Exclude videos</string>
+
+    <!-- Overview -->
+    <string name="resume_slideshow">Resume slideshow</string>
+    <string name="play_album">Play album</string>
+    <string name="welcome_title">Welcome to Better Frame</string>
+    <string name="welcome_body">Add an album to start a slideshow: a folder on this device, a Google Photos or iCloud shared link, a WebDAV server, or a JSON or RSS feed.</string>
+    <string name="change_sorting">Change sorting</string>
+    <string name="now_playing">Now playing</string>
+    <string name="syncing">Syncing…</string>
+    <string name="sync_failed">Sync failed</string>
+    <string name="add_album">Add album</string>
+    <string name="no_photos_yet">No photos yet</string>
+    <plurals name="count_photos">
+        <item quantity="one">%s photo</item>
+        <item quantity="other">%s photos</item>
+    </plurals>
+    <plurals name="count_videos">
+        <item quantity="one">%s video</item>
+        <item quantity="other">%s videos</item>
+    </plurals>
+
+    <!-- Album photos and viewer -->
+    <string name="sync_now">Sync now</string>
+    <string name="edit_album">Edit album</string>
+    <string name="delete_album">Delete album</string>
+    <string name="up_to_date">Up to date</string>
+    <string name="last_sync_failed">Last sync failed</string>
+    <string name="last_sync_failed_reason">Last sync failed: %1$s</string>
+    <string name="album_downloading">Downloading photos… They appear here as they arrive.</string>
+    <string name="album_empty">No photos on this device yet.</string>
+    <string name="delete_album_title">Delete \"%1$s\"?</string>
+    <string name="delete_album_body">The downloaded photos are removed from this device. The photos at the source are not touched.</string>
+    <string name="photo">Photo</string>
+    <string name="video">Video</string>
+    <string name="previous_photo">Previous photo</string>
+    <string name="next_photo">Next photo</string>
+    <string name="start_here">Start slideshow here</string>
+    <string name="show_only_this">Show only this photo</string>
+
+    <!-- Settings home -->
+    <string name="section_slideshow">Slideshow</string>
+    <string name="playback">Playback</string>
+    <string name="playback_summary">%1$s per photo · %2$s</string>
+    <string name="display">Display</string>
+    <string name="videos">Videos</string>
+    <string name="videos_included">Videos included</string>
+    <string name="photos_only">Photos only</string>
+    <string name="overlays">Clock and photo info</string>
+    <string name="overlay_clock">Clock</string>
+    <string name="overlay_info">Photo info</string>
+    <string name="night_schedule">Night schedule</string>
+    <string name="section_device">Device</string>
+    <string name="startup">Start-up</string>
+    <string name="startup_on">Starts when the device turns on</string>
+    <string name="startup_off">Start manually</string>
+    <string name="storage">Storage and sync</string>
+    <string name="wifi_only">Wi-Fi only</string>
+    <string name="any_network">Any network</string>
+    <string name="about">About and help</string>
+    <string name="about_summary">Remote control keys, version</string>
+
+    <!-- Playback -->
+    <string name="show_each_photo_for">Show each photo for</string>
+    <string name="order">Order</string>
+    <string name="sort_by">Sort by</string>
+    <string name="what_counts_as_new">What counts as new</string>
+    <string name="new_week">About a week</string>
+    <string name="new_month">About a month</string>
+    <string name="new_three_months">About three months</string>
+    <string name="new_half_year">About half a year</string>
+    <string name="new_year">About a year</string>
+    <string name="new_two_years">About two years</string>
+    <string name="new_half_life">Photos this old count half as new</string>
+    <string name="how_strong">How strong</string>
+    <string name="strength_gentle">Gentle</string>
+    <string name="strength_normal">Normal</string>
+    <string name="strength_strong">Strong</string>
+    <string name="strength_very_strong">Very strong</string>
+    <string name="avoid_repeats">Avoid repeats</string>
+    <plurals name="avoid_repeats_last">
+        <item quantity="one">Not the last photo</item>
+        <item quantity="other">Not among the last %d photos</item>
+    </plurals>
+    <string name="info_shuffle">Shuffle shows every photo once before any photo repeats. In a meta album, album weights are respected.</string>
+    <string name="info_prefer_new">New photos (by date taken, or when they were added) appear more often; older photos still show up.</string>
+    <string name="info_prefer_unseen">Photos that were shown less often get picked more often, so everything gets its turn.</string>
+    <string name="info_on_this_day">Photos taken around today\'s date in past years appear much more often.</string>
+    <string name="info_sequential">Photos are shown in a fixed order and start over at the end.</string>
+
+    <!-- Display -->
+    <string name="color_black">Black</string>
+    <string name="color_dark_grey">Dark grey</string>
+    <string name="color_midnight_blue">Midnight blue</string>
+    <string name="color_warm_brown">Warm brown</string>
+    <string name="color_off_white">Off-white</string>
+    <string name="color_white">White</string>
+    <string name="color_custom">Custom</string>
+    <string name="transition">Transition</string>
+    <string name="transition_speed">Transition speed</string>
+    <string name="speed_very_fast">Very fast</string>
+    <string name="speed_fast">Fast</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_slow">Slow</string>
+    <string name="speed_very_slow">Very slow</string>
+    <string name="section_fitting">Fitting photos to the screen</string>
+    <string name="scaling">Scaling</string>
+    <string name="crop_at_most">Crop at most</string>
+    <string name="crop_percent">%d %% of the photo</string>
+    <string name="crop_15_hint">Crops 3:2 photos on 16:9 screens, keeps 4:3 whole</string>
+    <string name="crop_25_hint">Also crops 4:3 photos on 16:9 screens</string>
+    <string name="crop_summary">Up to %d %% of a photo may be cut off; if more would be lost, the whole photo is shown</string>
+    <string name="crop_focus">When cropping top and bottom, keep</string>
+    <string name="section_background">Background</string>
+    <string name="blurred_background">Blurred background</string>
+    <string name="blurred_background_summary">Fill the empty space around photos with a blurred copy of the photo</string>
+    <string name="background_color">Background color</string>
+    <string name="background_color_fallback">%1$s (when no blurred copy is available)</string>
+    <string name="section_screen">Screen</string>
+    <string name="orientation">Orientation</string>
+
+    <!-- Videos -->
+    <string name="include_videos">Include videos</string>
+    <string name="include_videos_summary">Albums can override this in their own settings</string>
+    <string name="play_to_end">Play videos to the end</string>
+    <string name="play_to_end_on">Long videos play completely</string>
+    <string name="play_to_end_off">Videos stop after the photo duration</string>
+    <string name="mute_videos">Mute videos</string>
+    <string name="videos_info">Excluded videos are not downloaded, which saves storage. Turning videos back on downloads them with the next sync.</string>
+
+    <!-- Overlays -->
+    <string name="show_clock">Show clock</string>
+    <string name="show_date">Show date under the clock</string>
+    <string name="position">Position</string>
+    <string name="size">Size</string>
+    <string name="show_photo_info">Show date, title and album</string>
+    <string name="overlays_info">Press OK or INFO on the remote to show the photo info at any time.</string>
+
+    <!-- Night -->
+    <string name="night_summary">Darken or turn off the frame at night</string>
+    <string name="night_starts">Night starts at</string>
+    <string name="night_ends">Night ends at</string>
+    <string name="at_night">At night</string>
+    <string name="night_info">Press any key or touch the screen at night to show photos for half an hour. \"Screen off\" lets the device go to sleep and wakes it at the end of the night; some devices with a PIN or pattern lock may need to be unlocked.</string>
+
+    <!-- Start-up -->
+    <string name="start_on_boot">Start when the device turns on</string>
+    <string name="start_on_boot_summary">Opens the slideshow after a restart</string>
+    <string name="use_as_home">Use as home screen</string>
+    <string name="use_as_home_summary">For dedicated frames: the Home button opens the slideshow</string>
+    <string name="startup_info">Android 10 and newer only let apps open on their own when they may \"display over other apps\". If your device has no setting for that, use Better Frame as the home screen instead.</string>
+    <string name="overlay_permission">Allow \"Display over other apps\"</string>
+    <string name="overlay_permission_summary">Needed on this device to open the slideshow automatically</string>
+    <string name="nav_button">Floating navigation button</string>
+    <string name="nav_button_summary">Back and Home over other apps, for frames without these buttons</string>
+    <string name="nav_button_permission">Allow the navigation button</string>
+    <string name="nav_button_permission_summary">Turn on “Better Frame navigation button” on Android’s accessibility page</string>
+    <string name="nav_button_no_settings">This device has no accessibility page. The Better Frame README explains how to allow the button with ADB.</string>
+    <string name="nav_button_service">Better Frame navigation button</string>
+    <string name="nav_button_service_description">Shows a floating button with Back and Home over other apps. Better Frame only presses these two buttons and cannot see what other apps show.</string>
+    <string name="nav_button_open">Navigation buttons</string>
+    <string name="nav_button_home">Home</string>
+
+    <!-- Storage -->
+    <string name="downloaded_photos">Downloaded photos</string>
+    <string name="on_this_device">%1$s on this device</string>
+    <string name="storage_limit">Storage limit</string>
+    <string name="no_limit">No limit</string>
+    <string name="storage_limit_desc">The oldest photos are removed when the limit is reached</string>
+    <string name="wifi_only_switch">Download over Wi-Fi only</string>
+    <string name="wifi_only_summary">Saves mobile data</string>
+    <string name="sync_all">Sync all albums now</string>
+    <plurals name="sync_started">
+        <item quantity="one">Started for %d album</item>
+        <item quantity="other">Started for %d albums</item>
+    </plurals>
+    <string name="sync_all_summary">Albums also sync on their own schedule</string>
+    <string name="storage_info">Photos are stored on the device at screen size, so the slideshow keeps working without internet.</string>
+
+    <!-- About -->
+    <string name="version">Version %1$s</string>
+    <string name="section_remote">Remote control and keyboard</string>
+    <string name="key_left_right">Left / Right</string>
+    <string name="key_left_right_action">Previous / next photo</string>
+    <string name="key_ok_action">Pause or continue; hold to open the albums</string>
+    <string name="key_up_down">Up, Down or Menu</string>
+    <string name="key_up_down_action">Open the albums (settings are behind the gear there)</string>
+    <string name="key_back_action">Leave the slideshow</string>
+    <string name="section_touch">Touch screen</string>
+    <string name="touch_swipe">Swipe</string>
+    <string name="touch_tap">Tap</string>
+    <string name="touch_tap_action">Show the controls</string>
+    <string name="touch_albums_action">Tap an album to see its photos; tap a photo to show only it or to start the slideshow there</string>
+    <string name="touch_long_press">Long press</string>
+    <string name="section_links">Shared album links</string>
+    <string name="help_google_photos">Open the album, choose Share → Create link, and paste the photos.app.goo.gl link</string>
+    <string name="help_icloud">In Photos, open a shared album, turn on Public Website and copy the link</string>
+
+    <!-- Add and edit albums -->
+    <string name="where_are_photos">Where are the photos?</string>
+    <string name="section_combine">Combine</string>
+    <string name="meta_album_summary">Combine several albums into one slideshow, giving some more weight if you like</string>
+    <string name="interval_manual">Only when I tap Sync now</string>
+    <string name="interval_daily">Once a day</string>
+    <string name="interval_hourly">Every hour</string>
+    <plurals name="interval_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %d hours</item>
+    </plurals>
+    <string name="url_help_google_photos">In Google Photos open the album, tap Share → Create link, and paste it here. No sign-in needed.</string>
+    <string name="url_help_icloud">In Apple Photos, open the shared album, turn on \"Public Website\" and copy its link.</string>
+    <string name="url_help_webdav">The address of a folder. Nextcloud: …/remote.php/dav/files/USER/FOLDER/. Subfolders are included if you want.</string>
+    <string name="url_help_json">A JSON file with a list of image links, e.g. [\"https://…/a.jpg\", …] or [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}].</string>
+    <string name="url_help_rss">An RSS or Atom feed. Images are taken from media:content, enclosures or images in the post.</string>
+    <string name="permission_denied_hint">Without the permission, choose the folder with the system folder picker instead.</string>
+    <string name="new_album_title">New %1$s album</string>
+    <string name="gallery_folder">Gallery folder: %1$s</string>
+    <string name="no_folder">No folder chosen</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder_picker">This device has no folder picker. Use \"Choose from gallery\".</string>
+    <string name="choose_folder">Choose folder</string>
+    <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="include_subfolders">Include subfolders</string>
+    <string name="folder_address">Folder address</string>
+    <string name="link">Link</string>
+    <string name="user_name">User name</string>
+    <string name="password">Password or app password</string>
+    <string name="unchanged">Unchanged</string>
+    <string name="album_name">Album name</string>
+    <string name="section_options">Options</string>
+    <string name="check_for_new">Check for new photos</string>
+    <string name="test">Test</string>
+    <string name="test_found">Found %1$s and %2$s.</string>
+    <string name="no_folders_title">No folders found</string>
+    <string name="no_folders_body">No photos were found on this device.</string>
+    <string name="choose_a_folder">Choose a folder</string>
+    <string name="error_choose_folder">Choose a folder first.</string>
+    <string name="error_link">Enter a link that starts with https://</string>
+    <string name="new_meta_album">New meta album</string>
+    <string name="edit_meta_album">Edit meta album</string>
+    <string name="name">Name</string>
+    <string name="albums_to_combine">Albums to combine</string>
+    <string name="add_albums_first">Add some albums first.</string>
+    <string name="share_of">Share of %1$s</string>
+    <string name="weights_info">Normally every photo has the same chance, so bigger albums show up more. With 2×, the photos of that album come up twice as often.</string>
+    <string name="error_choose_album">Choose at least one album.</string>
+    <string name="weight_much_less">Much less often (¼×)</string>
+    <string name="weight_less">Less often (½×)</string>
+    <string name="weight_normal">Normal</string>
+    <string name="weight_more">More often (%d×)</string>
+
+    <!-- Sync and source messages (shown under an album) -->
+    <string name="sync_checking">Checking for new photos…</string>
+    <string name="sync_downloading">Downloading %1$d of %2$d</string>
+    <string name="sync_all_failed">No download worked. Last error: %1$s</string>
+    <string name="sync_some_failed" tools:ignore="PluralsCandidate">%1$d of %2$d downloads failed. Last error: %3$s</string>
+    <string name="error_invalid_link">Enter a valid http(s) link</string>
+    <string name="error_download_http">Download failed: HTTP %1$d</string>
+    <string name="error_access_denied">Access denied (HTTP %1$d). Check the link or the login.</string>
+    <string name="error_not_found">Not found (HTTP 404). Check the link.</string>
+    <string name="error_http">The server answered HTTP %1$d</string>
+    <string name="error_json">Could not read the JSON file: %1$s</string>
+    <string name="error_json_no_list">The JSON file contains no list of images</string>
+    <string name="error_feed">Could not read the feed: %1$s</string>
+    <string name="error_google_photos">No photos found. Is this a shared album link (photos.app.goo.gl/… or photos.google.com/share/…)?</string>
+    <string name="error_icloud_link">Enter an iCloud shared album link (…/sharedalbum/#…)</string>
+    <string name="error_icloud">Could not read the iCloud album: %1$s</string>
+    <string name="error_folder_lost">Lost access to the folder. Choose it again.</string>
+    <string name="error_permission">Better Frame needs permission to read photos on this device</string>
+
+    <!-- Updates -->
+    <string name="updates">Updates</string>
+    <string name="updates_summary_up_to_date">Version %1$s · up to date</string>
+    <string name="updates_summary_available">Version %1$s available</string>
+    <string name="updates_summary_downloading">Downloading… %1$d %%</string>
+    <string name="updates_summary_off">Automatic updates off</string>
+    <string name="update_card_title">Version %1$s is available</string>
+    <string name="update_ready_title">Version %1$s is ready to install</string>
+    <string name="update_card_body">You have %1$s. The update keeps your albums and settings.</string>
+    <string name="later">Later</string>
+    <string name="update_action">Update</string>
+    <string name="update_install">Install</string>
+    <string name="update_download_install">Download and install</string>
+    <string name="update_you_have">You have %1$s</string>
+    <string name="update_you_have_size">You have %1$s · Download %2$s</string>
+    <string name="update_whats_new">What\'s new</string>
+    <string name="update_whats_new_in">What\'s new in %1$s</string>
+    <string name="update_downloading_title">Downloading %1$s…</string>
+    <string name="update_downloading_hint">You can leave this screen; the download continues.</string>
+    <string name="update_progress">%1$s of %2$s</string>
+    <string name="update_verifying">Checking the download…</string>
+    <string name="update_installing">Installing…</string>
+    <string name="update_installing_hint">Android may ask you to confirm.</string>
+    <string name="update_up_to_date">Better Frame is up to date</string>
+    <string name="update_version_checked">Version %1$s · checked %2$s</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_last_checked">Last checked %1$s</string>
+    <string name="update_not_checked">Not checked yet</string>
+    <string name="update_mode">Automatic updates</string>
+    <string name="update_mode_off">Off</string>
+    <string name="update_mode_off_desc">Only check when you tap \"Check now\"</string>
+    <string name="update_mode_notify">Tell me about new versions</string>
+    <string name="update_mode_notify_desc">Checks once a day and shows a notification and a card in the overview</string>
+    <string name="update_mode_auto">Install automatically</string>
+    <string name="update_mode_auto_desc">Downloads new versions and installs them at night, then restarts the slideshow. Best for picture frames. Android 12 and newer install without asking; older versions need a tap.</string>
+    <string name="update_source_info">Updates come from the release page on %1$s. Android only installs them if they are signed with the same key as this version.</string>
+    <string name="update_try_again">Try again</string>
+    <string name="update_failed_title">The update did not work</string>
+    <string name="update_error_network">Could not reach the release page (%1$s).</string>
+    <string name="update_error_no_apk">The newest release has no APK file.</string>
+    <string name="update_error_download">The download failed (%1$s).</string>
+    <string name="update_error_size">The download is incomplete. Try again.</string>
+    <string name="update_error_hash">The downloaded file is damaged (checksum does not match).</string>
+    <string name="update_error_package">The downloaded file is not Better Frame.</string>
+    <string name="update_error_version">The downloaded file is not newer than this version.</string>
+    <string name="update_error_signature">The update is signed with a different key, so Android would refuse it. Uninstall this version and install the new one by hand.</string>
+    <string name="update_error_corrupt">The downloaded file is not a valid app.</string>
+    <string name="update_error_install">Android did not install the update (%1$s).</string>
+    <string name="update_install_cancelled">The installation was cancelled.</string>
+    <string name="notif_channel_updates">App updates</string>
+    <string name="notif_update_title">Update available</string>
+    <string name="notif_update_text">Version %1$s is ready to download and install.</string>
+    <string name="notif_confirm_title">Tap to finish the update</string>
+    <string name="notif_confirm_text">Version %1$s is downloaded. Android needs your OK to install it.</string>
+
+    <!-- Exit -->
+    <string name="exit_app">Exit Better Frame</string>
+    <string name="exit_app_summary">Close the slideshow and the menu</string>
+    <string name="exit_confirm_title">Exit Better Frame?</string>
+    <string name="exit_confirm_body">The slideshow stops until you open Better Frame again.</string>
+    <string name="exit_confirm_home">Better Frame is the home screen, so the device\'s other home screen app opens.</string>
+    <string name="exit_confirm_only_home">Better Frame is the only home screen app on this device, so it opens again right away. To leave it, first turn off \"%1$s\" in %2$s.</string>
+    <string name="exit">Exit</string>
+
+    <!-- Appearance and album sync -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_hint">System follows the device\'s dark-mode setting.</string>
+    <string name="accent_color">Accent color</string>
+    <string name="accent_wallpaper">Wallpaper</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_wallpaper_hint">Wallpaper takes its colors from the device\'s wallpaper.</string>
+    <string name="preview">Preview</string>
+    <string name="play">Play</string>
+    <string name="syncing_now">Syncing now</string>
+    <string name="synced_ago">Synced %1$s</string>
+    <string name="synced_just_now">Synced just now</string>
+    <string name="not_synced_yet">Not synced yet</string>
+    <string name="next_sync_at">Next sync around %1$s</string>
+    <string name="next_sync_soon">Next sync soon</string>
+    <string name="sync_manual_only">Syncs only when you tap Sync now</string>
+
+    <!-- App list (home screen mode) -->
+    <string name="apps">Apps</string>
+    <string name="search_apps">Search apps</string>
+    <string name="clear_search">Clear search</string>
+    <string name="no_apps_found">No apps found</string>
+    <string name="app_open_failed">Could not open %1$s</string>
+</resources>

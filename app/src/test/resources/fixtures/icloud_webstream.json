@@ -1,0 +1,27 @@
+{
+  "streamName": "Family",
+  "userFirstName": "A",
+  "streamCtag": "FT;1",
+  "photos": [
+    {
+      "photoGuid": "guid-1",
+      "caption": "Garden",
+      "dateCreated": "2023-08-01T12:00:00Z",
+      "derivatives": {
+        "342": {"checksum": "ck-small", "fileSize": "12000", "width": "342", "height": "256"},
+        "2049": {"checksum": "ck-large", "fileSize": "800000", "width": "2049", "height": "1536"}
+      }
+    },
+    {
+      "photoGuid": "guid-2",
+      "mediaAssetType": "video",
+      "dateCreated": "2023-08-02T12:00:00Z",
+      "derivatives": {
+        "PosterFrame": {"checksum": "ck-poster", "fileSize": "50000", "width": "1280", "height": "720"},
+        "360p": {"checksum": "ck-360", "fileSize": "900000"},
+        "720p": {"checksum": "ck-720", "fileSize": "3000000"}
+      }
+    },
+    {"photoGuid": "broken"}
+  ]
+}
