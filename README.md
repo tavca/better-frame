@@ -12,8 +12,9 @@ No account. No subscription. No cloud in between.
 [![CI](https://img.shields.io/github/actions/workflow/status/tavca/better-frame/ci.yml?branch=main&label=tests)](https://github.com/tavca/better-frame/actions/workflows/ci.yml)
 ![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Created with Claude](https://img.shields.io/badge/Created%20with%20Claude-black?logo=claudecode)
 
-<a href="https://github.com/tavca/better-frame/releases/latest"><img src="docs/images/download-apk.svg" height="54" alt="Download the APK from GitHub"></a>
+<a href="https://github.com/tavca/better-frame/releases/latest"><img src="docs/images/download-apk.svg" height="54" align="middle" alt="Download the APK from GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tavca/better-frame"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" align="middle" alt="Get it on Obtainium"></a>
 
 <img src="docs/images/hero.webp" width="820" alt="A picture frame playing a Better Frame slideshow with clock and photo info">
@@ -28,7 +29,7 @@ Many digital frames only show photos sent through the maker's own app and cloud.
 albums you already have: a Google Photos or iCloud link, your Nextcloud or NAS, or a folder on the device.
 
 - 📴 **Offline first.** Photos are downloaded once at screen size. The slideshow never waits for the network.
-- 🪶 **Made for weak hardware.** About 3 MB, Android 5.0 and up, smooth on cheap frames.
+- 🪶 **Made for weak hardware.** About 3 MB, Android 5.0 and up, sparing with memory and processor.
 - 🔒 **Private.** No account, ads or tracking. The app only contacts the albums you add, and GitHub for updates.
 - 📺 **Works everywhere.** Touch, TV remote or keyboard, in portrait and landscape.
 
