@@ -296,7 +296,7 @@
     <string name="touch_long_press">Lang indrukken</string>
     <string name="section_links">Links naar gedeelde albums</string>
     <string name="help_google_photos">Open het album, kies Delen → Link maken en plak de photos.app.goo.gl-link</string>
-    <string name="help_icloud">Open in Foto’s een gedeeld album, zet Openbare website aan en kopieer de link</string>
+    <string name="help_icloud">Open in Foto’s een gedeeld album, zet Openbare website aan en kopieer de link. Geef bij nieuwere albums iedereen met de link toegang</string>
 
     <string name="where_are_photos">Waar staan de foto’s?</string>
     <string name="section_combine">Combineren</string>
@@ -309,7 +309,7 @@
         <item quantity="other">Elke %d uur</item>
     </plurals>
     <string name="url_help_google_photos">Open in Google Foto’s het album, tik op Delen → Link maken en plak die hier. Inloggen is niet nodig.</string>
-    <string name="url_help_icloud">Open in Apple Foto’s het gedeelde album, zet ‘Openbare website’ aan en kopieer de link.</string>
+    <string name="url_help_icloud">Open in Apple Foto’s het gedeelde album, zet ‘Openbare website’ aan en kopieer de link. Geef bij nieuwere albums iedereen met de link toegang.</string>
     <string name="url_help_webdav">Het adres van een map. Nextcloud: …/remote.php/dav/files/GEBRUIKER/MAP/. Submappen worden desgewenst meegenomen.</string>
     <string name="url_help_json">Een JSON-bestand met een lijst van afbeeldingslinks, bijv. [\"https://…/a.jpg\", …] of [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}].</string>
     <string name="url_help_rss">Een RSS- of Atom-feed. Afbeeldingen komen uit media:content, bijlagen of afbeeldingen in het bericht.</string>
@@ -364,7 +364,9 @@
     <string name="error_json_no_list">Het JSON-bestand bevat geen lijst met afbeeldingen</string>
     <string name="error_feed">De feed kon niet worden gelezen: %1$s</string>
     <string name="error_google_photos">Geen foto’s gevonden. Is dit een link naar een gedeeld album (photos.app.goo.gl/… of photos.google.com/share/…)?</string>
-    <string name="error_icloud_link">Voer een link naar een gedeeld iCloud-album in (…/sharedalbum/#…)</string>
+    <string name="error_icloud_link">Voer een link naar een gedeeld iCloud-album in (icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…)</string>
+    <string name="error_icloud_moved">Album niet gevonden. Als het is omgezet naar Apples nieuwe indeling, voer dan de nieuwe link in (photos.icloud.com/shared/album/…).</string>
+    <string name="error_icloud_private">Alleen uitgenodigde personen kunnen dit album zien. Geef iedereen met de link toegang.</string>
     <string name="error_icloud">Het iCloud-album kon niet worden gelezen: %1$s</string>
     <string name="error_folder_lost">Geen toegang meer tot de map. Kies hem opnieuw.</string>
     <string name="error_permission">Better Frame heeft toestemming nodig om foto’s op dit apparaat te lezen</string>

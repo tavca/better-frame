@@ -289,7 +289,7 @@
     <string name="touch_long_press">长按</string>
     <string name="section_links">共享相册链接</string>
     <string name="help_google_photos">打开相册，选择“分享”→“创建链接”，然后粘贴 photos.app.goo.gl 链接</string>
-    <string name="help_icloud">在“照片”中打开共享相册，开启“公共网站”并复制链接</string>
+    <string name="help_icloud">在“照片”中打开共享相册，开启“公共网站”并复制链接。对于新格式的相册，请允许任何拥有链接的人访问</string>
 
     <string name="where_are_photos">照片在哪里？</string>
     <string name="section_combine">合并</string>
@@ -301,7 +301,7 @@
         <item quantity="other">每 %d 小时</item>
     </plurals>
     <string name="url_help_google_photos">在 Google 相册中打开相册，点按“分享”→“创建链接”，然后粘贴到这里。无需登录。</string>
-    <string name="url_help_icloud">在 Apple“照片”中打开共享相册，开启“公共网站”并复制链接。</string>
+    <string name="url_help_icloud">在 Apple“照片”中打开共享相册，开启“公共网站”并复制链接。对于新格式的相册，请允许任何拥有链接的人访问。</string>
     <string name="url_help_webdav">文件夹地址。Nextcloud：…/remote.php/dav/files/用户名/文件夹/。可按需包含子文件夹。</string>
     <string name="url_help_json">包含图片链接列表的 JSON 文件，例如 [\"https://…/a.jpg\", …] 或 [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}]。</string>
     <string name="url_help_rss">RSS 或 Atom 源。图片取自 media:content、附件或文章中的图片。</string>
@@ -356,7 +356,9 @@
     <string name="error_json_no_list">JSON 文件中没有图片列表</string>
     <string name="error_feed">无法读取订阅源：%1$s</string>
     <string name="error_google_photos">没有找到照片。这是共享相册链接吗（photos.app.goo.gl/… 或 photos.google.com/share/…）？</string>
-    <string name="error_icloud_link">请输入 iCloud 共享相册链接（…/sharedalbum/#…）</string>
+    <string name="error_icloud_link">请输入 iCloud 共享相册链接（icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…）</string>
+    <string name="error_icloud_moved">找不到相册。如果它已转换为 Apple 的新格式，请输入新链接（photos.icloud.com/shared/album/…）。</string>
+    <string name="error_icloud_private">只有受邀者才能查看此相册。请允许任何拥有链接的人访问。</string>
     <string name="error_icloud">无法读取 iCloud 相册：%1$s</string>
     <string name="error_folder_lost">已失去对该文件夹的访问权限。请重新选择。</string>
     <string name="error_permission">Better Frame 需要权限才能读取此设备上的照片</string>

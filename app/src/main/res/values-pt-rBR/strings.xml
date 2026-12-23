@@ -303,7 +303,7 @@
     <string name="touch_long_press">Tocar e segurar</string>
     <string name="section_links">Links de álbuns compartilhados</string>
     <string name="help_google_photos">Abra o álbum, escolha Compartilhar → Criar link e cole o link photos.app.goo.gl</string>
-    <string name="help_icloud">No app Fotos, abra um álbum compartilhado, ative Site Público e copie o link</string>
+    <string name="help_icloud">No app Fotos, abra um álbum compartilhado, ative Site Público e copie o link. Em álbuns mais novos, permita o acesso a qualquer pessoa com o link</string>
 
     <string name="where_are_photos">Onde estão as fotos?</string>
     <string name="section_combine">Combinar</string>
@@ -317,7 +317,7 @@
         <item quantity="other">A cada %d horas</item>
     </plurals>
     <string name="url_help_google_photos">No Google Fotos, abra o álbum, toque em Compartilhar → Criar link e cole aqui. Não é preciso fazer login.</string>
-    <string name="url_help_icloud">No app Fotos da Apple, abra o álbum compartilhado, ative “Site Público” e copie o link.</string>
+    <string name="url_help_icloud">No app Fotos da Apple, abra o álbum compartilhado, ative “Site Público” e copie o link. Em álbuns mais novos, permita o acesso a qualquer pessoa com o link.</string>
     <string name="url_help_webdav">O endereço de uma pasta. Nextcloud: …/remote.php/dav/files/USUÁRIO/PASTA/. As subpastas são incluídas se você quiser.</string>
     <string name="url_help_json">Um arquivo JSON com uma lista de links de imagens, por ex. [\"https://…/a.jpg\", …] ou [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}].</string>
     <string name="url_help_rss">Um feed RSS ou Atom. As imagens vêm de media:content, anexos ou imagens da postagem.</string>
@@ -372,7 +372,9 @@
     <string name="error_json_no_list">O arquivo JSON não contém uma lista de imagens</string>
     <string name="error_feed">Não foi possível ler o feed: %1$s</string>
     <string name="error_google_photos">Nenhuma foto encontrada. Este é um link de álbum compartilhado (photos.app.goo.gl/… ou photos.google.com/share/…)?</string>
-    <string name="error_icloud_link">Digite um link de álbum compartilhado do iCloud (…/sharedalbum/#…)</string>
+    <string name="error_icloud_link">Digite um link de álbum compartilhado do iCloud (icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…)</string>
+    <string name="error_icloud_moved">Álbum não encontrado. Se ele passou para o novo formato da Apple, digite o novo link (photos.icloud.com/shared/album/…).</string>
+    <string name="error_icloud_private">Só pessoas convidadas podem ver este álbum. Permita o acesso a qualquer pessoa com o link.</string>
     <string name="error_icloud">Não foi possível ler o álbum do iCloud: %1$s</string>
     <string name="error_folder_lost">O acesso à pasta foi perdido. Escolha-a novamente.</string>
     <string name="error_permission">O Better Frame precisa de permissão para ler as fotos deste dispositivo</string>

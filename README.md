@@ -100,7 +100,7 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 |---|---|
 | **Device folder** | Pick a folder on the device or its SD card. |
 | **Google Photos** | A shared album link (`photos.app.goo.gl/…`). No sign-in. |
-| **iCloud** | A shared album with "Public Website" turned on. No sign-in. |
+| **iCloud** | A shared album with "Public Website" turned on, or a newer one (`photos.icloud.com/shared/album/…`) open to anyone with the link. No sign-in. |
 | **WebDAV** | Address, user name and password: Nextcloud, ownCloud, most NAS systems. |
 | **JSON feed** | A list of image addresses. [Format](docs/json-feed.md) |
 | **RSS / Atom** | Any feed with pictures. |

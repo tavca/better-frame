@@ -397,14 +397,19 @@ object ICloudParser {
     /** Token from links like https://www.icloud.com/sharedalbum/#B0aGWZuqDGKCVvx or …/sharedalbum/de-de/#B0a… */
     fun token(link: String): String? {
         val t = link.trim().substringAfter('#', "").substringBefore(';').substringBefore('&').trim()
-        return t.takeIf { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } }
+        return t.takeIf { it.length >= 3 && it.all { c -> c in BASE62 || c == '-' || c == '_' } }
     }
 
     private fun base62(s: String): Int = s.fold(0) { acc, c -> acc * 62 + BASE62.indexOf(c) }
 
-    fun baseUrl(token: String): String {
-        val partition = if (token[0] == 'A') base62(token.substring(1, 2)) else base62(token.substring(1, 3))
-        return "https://p${partition.toString().padStart(2, '0')}-sharedstreams.icloud.com/$token/sharedstreams/"
+    /** Knows where every album is, and answers with that host. */
+    const val ANY_HOST = "p01-sharedstreams.icloud.com"
+
+    /** The host an album was created on, which its token tells; null for tokens that do not follow this scheme. */
+    fun hostFor(token: String): String? {
+        val digits = if (token[0] == 'A') token.substring(1, 2) else token.substring(1, 3)
+        if (digits.any { it !in BASE62 }) return null
+        return "p${base62(digits).toString().padStart(2, '0')}-sharedstreams.icloud.com"
     }
 
     fun parseStream(text: String): Pair<String?, List<Photo>> {

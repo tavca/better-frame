@@ -176,9 +176,72 @@ class ParsersTest {
         assertEquals("B0aGWZuqDGKCVvx", ICloudParser.token("https://www.icloud.com/sharedalbum/de-de/#B0aGWZuqDGKCVvx;ABC"))
         assertNull(ICloudParser.token("https://www.icloud.com/sharedalbum/"))
         // "B" tokens: partition is base62 of characters 2-3 ("0a" = 36).
-        assertEquals("https://p36-sharedstreams.icloud.com/B0aGWZuqDGKCVvx/sharedstreams/", ICloudParser.baseUrl("B0aGWZuqDGKCVvx"))
+        assertEquals("p36-sharedstreams.icloud.com", ICloudParser.hostFor("B0aGWZuqDGKCVvx"))
         // 'A' tokens: partition is base62 of character 2 ("5" = 5).
-        assertEquals("https://p05-sharedstreams.icloud.com/A5xyz/sharedstreams/", ICloudParser.baseUrl("A5xyz"))
+        assertEquals("p05-sharedstreams.icloud.com", ICloudParser.hostFor("A5xyz"))
+        // Newer tokens can contain "-" and "_", and need not follow the scheme.
+        assertEquals("B-x_9zuqDGKCVvx", ICloudParser.token("https://www.icloud.com/sharedalbum/#B-x_9zuqDGKCVvx"))
+        assertNull(ICloudParser.hostFor("B-x_9zuqDGKCVvx"))
+    }
+
+    @Test
+    fun icloudNewAlbumLinks() {
+        assertEquals("0a1B-c_D", ICloudAlbumParser.key(" https://photos.icloud.com/shared/album/0a1B-c_D "))
+        assertEquals("0a1B", ICloudAlbumParser.key("https://photos.icloud.com/shared/album/0a1B/?x=1#Holiday"))
+        assertNull(ICloudAlbumParser.key("https://photos.icloud.com/shared/album/"))
+        assertNull(ICloudAlbumParser.key("https://www.icloud.com/sharedalbum/#B0aGWZuqDGKCVvx"))
+        assertNull(ICloudAlbumParser.key("https://example.com/shared/album/0a1B"))
+    }
+
+    @Test
+    fun icloudNewAlbumAccess() {
+        val access = ICloudAlbumParser.parseOpened(cloudAccess("Holiday")) as ICloudAlbumParser.Access
+        assertEquals("https://p48-ckdatabasews.icloud.com", access.server)
+        assertEquals("T+1", access.token)
+        assertEquals("Holiday", access.title)
+        assertTrue(ICloudAlbumParser.pageRequest(access, 100).contains(""""zoneID":{"zoneName":"Z"}"""))
+        assertEquals(ICloudAlbumParser.NotFound, ICloudAlbumParser.parseOpened("""{"results":[{"serverErrorCode":"NOT_FOUND"}]}"""))
+        assertEquals(ICloudAlbumParser.InvitedOnly, ICloudAlbumParser.parseOpened("""{"results":[{"requireAppleLogin":true}]}"""))
+        assertTrue(runCatching { ICloudAlbumParser.parseOpened(cloudAccess("x", server = "https://icloud.example.com")) }.isFailure)
+    }
+
+    @Test
+    fun icloudNewAlbumFiles() {
+        fun one(item: String, maxEdge: Int = 1920) = ICloudAlbumParser.parsePage(cloudPage(listOf(item)), maxEdge).items.single()
+        val med = cloudFile("resJPEGMed", 2048, "med")
+        // HEIC is never chosen while there is a JPEG, however large the screen.
+        val heic = listOf(cloudFile("resOriginal", 4032, "heic", "public.heic"), med)
+        assertEquals("https://files.icloud-content.com/med/file", one(cloudItem("a", "public.heic", heic), 4000).url)
+        assertEquals("https://files.icloud-content.com/heic/file", one(cloudItem("a", "public.heic", heic.take(1))).url)
+        // A JPEG original is used only if the smaller copy does not nearly fill the screen.
+        val jpeg = listOf(cloudFile("resOriginal", 4032, "orig", "public.jpeg"), med)
+        assertEquals("https://files.icloud-content.com/med/file", one(cloudItem("a", "public.jpeg", jpeg), 2560).url)
+        assertEquals("https://files.icloud-content.com/orig/file", one(cloudItem("a", "public.jpeg", jpeg), 3840).url)
+        // Edits win, and change the id.
+        val edited = one(cloudItem("a", "public.jpeg", jpeg, edits = listOf(cloudFile("resJPEGMed", 1500, "edit"))))
+        assertEquals("https://files.icloud-content.com/edit/file", edited.url)
+        assertEquals("M-a#fp-edit", edited.id)
+        // Videos: 720p, not the original. The clip of a live photo does not make it a video.
+        val clip = cloudFile("resVidMed", 1280, "720")
+        val video = one(cloudItem("v", "com.apple.quicktime-movie", listOf(cloudFile("resOriginal", 3840, "4k", "com.apple.quicktime-movie"), clip)))
+        assertTrue(video.isVideo)
+        assertEquals("https://files.icloud-content.com/720/file", video.url)
+        val live = one(cloudItem("l", "public.heic", heic + clip, date = -5))
+        assertFalse(live.isVideo)
+        assertEquals("https://files.icloud-content.com/med/file", live.url)
+        assertEquals(-5L, live.date)
+        // Converted photos keep the id they had in the old album.
+        assertEquals("OLD-GUID", one(cloudItem("c", "public.jpeg", jpeg, oldId = "OLD-GUID")).id)
+    }
+
+    @Test
+    fun icloudNewAlbumHiddenAndUnreadableEntries() {
+        val file = listOf(cloudFile("resJPEGMed", 2048, "m"))
+        val page = ICloudAlbumParser.parsePage(
+            cloudPage(listOf(cloudItem("a", "public.jpeg", file), cloudItem("h", "public.jpeg", file, hidden = true), cloudItem("x", "public.jpeg", file).substringBefore(",\n"))), 1920)
+        assertEquals(3, page.assets)
+        assertEquals(listOf("M-a"), page.items.map { it.id })
+        assertEquals(1, page.unreadable)
     }
 
     @Test

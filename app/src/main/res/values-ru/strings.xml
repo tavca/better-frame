@@ -310,7 +310,7 @@
     <string name="touch_long_press">Долгое нажатие</string>
     <string name="section_links">Ссылки на общие альбомы</string>
     <string name="help_google_photos">Откройте альбом, выберите «Поделиться» → «Создать ссылку» и вставьте ссылку photos.app.goo.gl</string>
-    <string name="help_icloud">В Фото откройте общий альбом, включите «Публичный веб-сайт» и скопируйте ссылку</string>
+    <string name="help_icloud">В Фото откройте общий альбом, включите «Публичный веб-сайт» и скопируйте ссылку. Для новых альбомов разрешите доступ всем, у кого есть ссылка</string>
 
     <string name="where_are_photos">Где находятся фото?</string>
     <string name="section_combine">Объединение</string>
@@ -325,7 +325,7 @@
         <item quantity="other">Раз в %d часа</item>
     </plurals>
     <string name="url_help_google_photos">В Google Фото откройте альбом, нажмите «Поделиться» → «Создать ссылку» и вставьте её сюда. Входить в аккаунт не нужно.</string>
-    <string name="url_help_icloud">В приложении Фото от Apple откройте общий альбом, включите «Публичный веб-сайт» и скопируйте ссылку.</string>
+    <string name="url_help_icloud">В приложении Фото от Apple откройте общий альбом, включите «Публичный веб-сайт» и скопируйте ссылку. Для новых альбомов разрешите доступ всем, у кого есть ссылка.</string>
     <string name="url_help_webdav">Адрес папки. Nextcloud: …/remote.php/dav/files/ПОЛЬЗОВАТЕЛЬ/ПАПКА/. Вложенные папки учитываются, если нужно.</string>
     <string name="url_help_json">JSON-файл со списком ссылок на изображения, например [\"https://…/a.jpg\", …] или [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}].</string>
     <string name="url_help_rss">Лента RSS или Atom. Изображения берутся из media:content, вложений или картинок в записи.</string>
@@ -380,7 +380,9 @@
     <string name="error_json_no_list">В JSON-файле нет списка изображений</string>
     <string name="error_feed">Не удалось прочитать ленту: %1$s</string>
     <string name="error_google_photos">Фото не найдены. Это ссылка на общий альбом (photos.app.goo.gl/… или photos.google.com/share/…)?</string>
-    <string name="error_icloud_link">Введите ссылку на общий альбом iCloud (…/sharedalbum/#…)</string>
+    <string name="error_icloud_link">Введите ссылку на общий альбом iCloud (icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…)</string>
+    <string name="error_icloud_moved">Альбом не найден. Если он переведён в новый формат Apple, введите новую ссылку (photos.icloud.com/shared/album/…).</string>
+    <string name="error_icloud_private">Этот альбом видят только приглашённые. Разрешите доступ всем, у кого есть ссылка.</string>
     <string name="error_icloud">Не удалось прочитать альбом iCloud: %1$s</string>
     <string name="error_folder_lost">Доступ к папке потерян. Выберите её снова.</string>
     <string name="error_permission">Better Frame нужно разрешение на чтение фото на этом устройстве</string>

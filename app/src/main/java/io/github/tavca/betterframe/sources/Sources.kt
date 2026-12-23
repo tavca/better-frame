@@ -29,6 +29,7 @@ import okhttp3.Response
 import org.xmlpull.v1.XmlPullParser
 import java.io.IOException
 import java.io.InputStream
+import java.util.concurrent.TimeUnit
 
 class SourceException(message: String, cause: Throwable? = null) : IOException(message, cause)
 
@@ -71,7 +72,8 @@ interface MediaSource {
         fun create(type: AlbumType, config: AlbumConfig, ctx: SourceContext): MediaSource = when (type) {
             AlbumType.LOCAL -> LocalSource(config, ctx)
             AlbumType.GOOGLE_PHOTOS -> GooglePhotosSource(config, ctx)
-            AlbumType.ICLOUD -> ICloudSource(config, ctx)
+            AlbumType.ICLOUD ->
+                if (ICloudAlbumParser.key(config.url) != null) ICloudAlbumSource(config, ctx) else ICloudSource(config, ctx)
             AlbumType.WEBDAV -> WebDavSource(config, ctx)
             AlbumType.JSON -> JsonSource(config, ctx)
             AlbumType.RSS -> RssSource(config, ctx)
@@ -260,35 +262,53 @@ class GooglePhotosSource(config: AlbumConfig, ctx: SourceContext) : HttpSource(c
     }
 }
 
+/** Apple's older shared albums (icloud.com/sharedalbum/#<token>); see [ICloudAlbumSource] for the newer ones. */
 class ICloudSource(config: AlbumConfig, ctx: SourceContext) : HttpSource(config, ctx) {
-    private var base: String? = null
+    private var host: String? = null
     private val checksums = HashMap<String, String>()
     private var name: String? = null
     override val suggestedName get() = name
+    private var complete = true
+    override val warning get() = if (complete) null else ctx.str(R.string.sync_list_incomplete)
+
+    /** Apple sends the list of a large album in one piece, and can take a minute or more before it starts. */
+    private val patientHttp by lazy { ctx.http.newBuilder().readTimeout(3, TimeUnit.MINUTES).build() }
 
     private suspend fun post(path: String, body: String): String = withContext(Dispatchers.IO) {
         val token = ICloudParser.token(config.url) ?: throw SourceException(ctx.str(R.string.error_icloud_link))
-        var url = (base ?: ICloudParser.baseUrl(token)) + path
-        repeat(3) {
-            val req = Request.Builder().url(url)
+        host?.let { return@withContext post(it, token, path, body) }
+        try {
+            post(ICloudParser.ANY_HOST, token, path, body)
+        } catch (e: SourceException) {
+            throw e
+        } catch (e: IOException) {
+            // The host that knows all albums did not answer; the token itself also tells where the album was created.
+            post(ICloudParser.hostFor(token) ?: throw e, token, path, body)
+        }
+    }
+
+    private fun post(firstHost: String, token: String, path: String, body: String): String {
+        var current = firstHost
+        repeat(4) {
+            val req = Request.Builder().url("https://$current/$token/sharedstreams/$path")
                 .header("Origin", "https://www.icloud.com")
                 .header("Referer", "https://www.icloud.com/sharedalbum/")
                 .header("User-Agent", Http.BROWSER_USER_AGENT)
                 .post(body.toRequestBody("text/plain".toMediaType()))
                 .build()
-            ctx.http.newCall(req).execute().use { resp ->
-                // iCloud answers 330 with the right partition host for this album.
+            patientHttp.newCall(req).execute().use { resp ->
+                // iCloud answers 330 with the right host for this album.
                 if (resp.code == 330) {
-                    val host = resp.header("X-Apple-MMe-Host")
-                        ?: Regex("\"X-Apple-MMe-Host\"\\s*:\\s*\"([^\"]+)\"").find(resp.body?.string().orEmpty())?.groupValues?.get(1)
+                    current = (resp.header("X-Apple-MMe-Host")
+                        ?: Regex("\"X-Apple-MMe-Host\"\\s*:\\s*\"([^\"]+)\"").find(resp.body?.string().orEmpty())?.groupValues?.get(1))
+                        ?.takeIf { it.matches(Regex("[\\w-]+\\.icloud\\.com")) }
                         ?: throw SourceException("iCloud redirected without a host")
-                    base = "https://$host/$token/sharedstreams/"
-                    url = base + path
                     return@use
                 }
+                if (resp.code == 404) throw SourceException(ctx.str(R.string.error_icloud_moved))
                 checkOk(resp)
-                if (base == null) base = ICloudParser.baseUrl(token)
-                return@withContext resp.body!!.string()
+                host = current
+                return resp.body!!.string()
             }
         }
         throw SourceException("iCloud kept redirecting")
@@ -302,6 +322,8 @@ class ICloudSource(config: AlbumConfig, ctx: SourceContext) : HttpSource(config,
             throw SourceException(ctx.str(R.string.error_icloud, e.message.orEmpty()), e)
         }
         name = streamName
+        // Apple sometimes sends an empty list for an album that has photos.
+        complete = photos.isNotEmpty()
         checksums.clear()
         photos.forEach { checksums[it.guid] = it.checksum }
         return photos.map { RemoteItem(it.guid, null, it.isVideo, it.date, it.caption?.takeIf(String::isNotBlank)) }

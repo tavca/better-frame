@@ -289,7 +289,7 @@
     <string name="touch_long_press">長押し</string>
     <string name="section_links">共有アルバムのリンク</string>
     <string name="help_google_photos">アルバムを開き、［共有］→［リンクを作成］を選んで photos.app.goo.gl のリンクを貼り付けます</string>
-    <string name="help_icloud">写真アプリで共有アルバムを開き、［公開 Web サイト］をオンにしてリンクをコピーします</string>
+    <string name="help_icloud">写真アプリで共有アルバムを開き、［公開 Web サイト］をオンにしてリンクをコピーします。新しい形式のアルバムでは、リンクを知っている全員にアクセスを許可してください</string>
 
     <string name="where_are_photos">写真はどこにありますか？</string>
     <string name="section_combine">まとめる</string>
@@ -301,7 +301,7 @@
         <item quantity="other">%d 時間ごと</item>
     </plurals>
     <string name="url_help_google_photos">Google フォトでアルバムを開き、［共有］→［リンクを作成］をタップしてここに貼り付けます。ログインは不要です。</string>
-    <string name="url_help_icloud">Apple の写真アプリで共有アルバムを開き、「公開 Web サイト」をオンにしてリンクをコピーします。</string>
+    <string name="url_help_icloud">Apple の写真アプリで共有アルバムを開き、「公開 Web サイト」をオンにしてリンクをコピーします。新しい形式のアルバムでは、リンクを知っている全員にアクセスを許可してください。</string>
     <string name="url_help_webdav">フォルダのアドレス。Nextcloud の場合: …/remote.php/dav/files/ユーザー/フォルダ/。必要ならサブフォルダも含めます。</string>
     <string name="url_help_json">画像リンクのリストを含む JSON ファイル。例: [\"https://…/a.jpg\", …] や [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}]。</string>
     <string name="url_help_rss">RSS または Atom フィード。画像は media:content、添付ファイル、投稿内の画像から取得します。</string>
@@ -356,7 +356,9 @@
     <string name="error_json_no_list">JSON ファイルに画像のリストがありません</string>
     <string name="error_feed">フィードを読み込めませんでした: %1$s</string>
     <string name="error_google_photos">写真が見つかりません。共有アルバムのリンク（photos.app.goo.gl/… または photos.google.com/share/…）ですか？</string>
-    <string name="error_icloud_link">iCloud 共有アルバムのリンクを入力してください（…/sharedalbum/#…）</string>
+    <string name="error_icloud_link">iCloud 共有アルバムのリンクを入力してください（icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…）</string>
+    <string name="error_icloud_moved">アルバムが見つかりません。Apple の新しい形式に変わった場合は、新しいリンク（photos.icloud.com/shared/album/…）を入力してください。</string>
+    <string name="error_icloud_private">このアルバムは招待された人だけが見られます。リンクを知っている全員にアクセスを許可してください。</string>
     <string name="error_icloud">iCloud アルバムを読み込めませんでした: %1$s</string>
     <string name="error_folder_lost">フォルダにアクセスできなくなりました。もう一度選んでください。</string>
     <string name="error_permission">Better Frame がこの端末の写真を読み込むには権限が必要です</string>

@@ -322,7 +322,7 @@
     <string name="touch_long_press">Long press</string>
     <string name="section_links">Shared album links</string>
     <string name="help_google_photos">Open the album, choose Share → Create link, and paste the photos.app.goo.gl link</string>
-    <string name="help_icloud">In Photos, open a shared album, turn on Public Website and copy the link</string>
+    <string name="help_icloud">In Photos, open a shared album, turn on Public Website and copy the link. For newer albums, allow access for anyone with the link</string>
 
     <!-- Add and edit albums -->
     <string name="where_are_photos">Where are the photos?</string>
@@ -336,7 +336,7 @@
         <item quantity="other">Every %d hours</item>
     </plurals>
     <string name="url_help_google_photos">In Google Photos open the album, tap Share → Create link, and paste it here. No sign-in needed.</string>
-    <string name="url_help_icloud">In Apple Photos, open the shared album, turn on \"Public Website\" and copy its link.</string>
+    <string name="url_help_icloud">In Apple Photos, open the shared album, turn on \"Public Website\" and copy its link. For newer albums, allow access for anyone with the link.</string>
     <string name="url_help_webdav">The address of a folder. Nextcloud: …/remote.php/dav/files/USER/FOLDER/. Subfolders are included if you want.</string>
     <string name="url_help_json">A JSON file with a list of image links, e.g. [\"https://…/a.jpg\", …] or [{\"url\": \"…\", \"date\": \"2024-05-01\", \"title\": \"…\"}].</string>
     <string name="url_help_rss">An RSS or Atom feed. Images are taken from media:content, enclosures or images in the post.</string>
@@ -392,7 +392,9 @@
     <string name="error_json_no_list">The JSON file contains no list of images</string>
     <string name="error_feed">Could not read the feed: %1$s</string>
     <string name="error_google_photos">No photos found. Is this a shared album link (photos.app.goo.gl/… or photos.google.com/share/…)?</string>
-    <string name="error_icloud_link">Enter an iCloud shared album link (…/sharedalbum/#…)</string>
+    <string name="error_icloud_link">Enter an iCloud shared album link (icloud.com/sharedalbum/#… · photos.icloud.com/shared/album/…)</string>
+    <string name="error_icloud_moved">Album not found. If it was changed to Apple’s new format, enter its new link (photos.icloud.com/shared/album/…).</string>
+    <string name="error_icloud_private">Only invited people can see this album. Allow access for anyone with the link.</string>
     <string name="error_icloud">Could not read the iCloud album: %1$s</string>
     <string name="error_folder_lost">Lost access to the folder. Choose it again.</string>
     <string name="error_permission">Better Frame needs permission to read photos on this device</string>
