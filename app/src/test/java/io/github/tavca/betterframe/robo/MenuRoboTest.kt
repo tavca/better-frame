@@ -27,6 +27,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.testing.WorkManagerTestInitHelper
 import io.github.tavca.betterframe.BetterFrameApp
+import io.github.tavca.betterframe.R
 import io.github.tavca.betterframe.data.AccentColor
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumSort
@@ -213,6 +214,21 @@ class MenuRoboTest {
         compose.onNodeWithText("Play album", useUnmergedTree = true).assertDoesNotExist()
         settle()
         shot("album-photos-empty")
+    }
+
+    @Test
+    fun syncedAlbumShowsItsWarning() {
+        val warning = app.getString(R.string.sync_list_incomplete)
+        val id = runBlocking {
+            app.db.albums().insert(AlbumEntity(name = "Holidays", type = AlbumType.GOOGLE_PHOTOS, syncState = SyncState.OK, syncMessage = warning, lastSyncAt = System.currentTimeMillis()))
+        }
+        seedPhotos(app, id, listOf(1600 to 1200, 1200 to 1600, 1920 to 1080))
+        waitForText("Holidays")
+        compose.onNodeWithText("Holidays").performClick()
+        waitForText("Synced just now")
+        waitForText(warning)
+        settle()
+        shot("album-sync-warning")
     }
 
     @Test

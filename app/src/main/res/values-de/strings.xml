@@ -354,6 +354,7 @@
     <string name="sync_downloading">Lade %1$d von %2$d</string>
     <string name="sync_all_failed">Kein Download hat funktioniert. Letzter Fehler: %1$s</string>
     <string name="sync_some_failed">%1$d von %2$d Downloads fehlgeschlagen. Letzter Fehler: %3$s</string>
+    <string name="sync_list_incomplete">Das Album konnte nicht vollständig gelesen werden. Fotos auf diesem Gerät bleiben erhalten.</string>
     <string name="error_invalid_link">Gib einen gültigen http(s)-Link ein</string>
     <string name="error_download_http">Download fehlgeschlagen: HTTP %1$d</string>
     <string name="error_access_denied">Zugriff verweigert (HTTP %1$d). Prüfe den Link oder die Anmeldung.</string>

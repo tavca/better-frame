@@ -382,6 +382,7 @@
     <string name="sync_downloading">Downloading %1$d of %2$d</string>
     <string name="sync_all_failed">No download worked. Last error: %1$s</string>
     <string name="sync_some_failed" tools:ignore="PluralsCandidate">%1$d of %2$d downloads failed. Last error: %3$s</string>
+    <string name="sync_list_incomplete">Could not read the whole album. Photos already on this device are kept.</string>
     <string name="error_invalid_link">Enter a valid http(s) link</string>
     <string name="error_download_http">Download failed: HTTP %1$d</string>
     <string name="error_access_denied">Access denied (HTTP %1$d). Check the link or the login.</string>

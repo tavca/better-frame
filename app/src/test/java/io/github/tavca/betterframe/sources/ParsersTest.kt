@@ -115,6 +115,62 @@ class ParsersTest {
     }
 
     @Test
+    fun googlePhotosDatesBefore2001() {
+        val html = """[["AF1QipOld",["https://lh3.googleusercontent.com/pw/Old",10,20,null,[[1,2]],5,[1]],946684800000,"a",0,1700000500000,1],""" +
+            """["AF1QipOlder",["https://lh3.googleusercontent.com/pw/Older",10,20,null,[1]],-86400000,"b",0,1700000500000,1]]"""
+        assertEquals(listOf(946684800000L, -86400000L), GooglePhotosParser.parse(html).map { it.timestamp })
+    }
+
+    @Test
+    fun googlePhotosTitleEntities() {
+        fun title(s: String) = GooglePhotosParser.title("""<meta property="og:title" content="$s">""")
+        assertEquals("Tom & Anna's \"trip\"", title("Tom &amp; Anna&#39;s &quot;trip&quot;"))
+        assertEquals("Zoë 🏖", title("Zo&#xEB; &#127958;"))
+        assertEquals("&unknown; &#9999999; &lt;", title("&unknown; &#9999999; &amp;lt;"))
+    }
+
+    @Test
+    fun googlePhotosShareRef() {
+        val ref = GooglePhotosParser.shareRef("https://photos.google.com/share/AF1QipAlbum?key=Secret&hl=de")!!
+        assertEquals("AF1QipAlbum", ref.albumId)
+        assertEquals("Secret", ref.key)
+        assertEquals("https://photos.google.com/_/PhotosUi/data/batchexecute", ref.rpcUrl)
+        assertEquals("AF1QipAlbum", GooglePhotosParser.shareRef("https://photos.google.com/u/0/share/AF1QipAlbum?key=k")?.albumId)
+        assertNull(GooglePhotosParser.shareRef("https://photos.app.goo.gl/abc"))
+        assertNull(GooglePhotosParser.shareRef("https://photos.google.com/share/AF1QipAlbum"))
+        assertEquals("""[[["snAcKc","[\"AF1QipAlbum\",null,null,\"Secret\"]",null,"generic"]]]""", GooglePhotosParser.batchRequest(ref, null))
+        assertEquals("""[[["snAcKc","[\"AF1QipAlbum\",\"next\",null,\"Secret\"]",null,"generic"]]]""", GooglePhotosParser.batchRequest(ref, "next"))
+    }
+
+    @Test
+    fun googlePhotosBatchResponse() {
+        val batch = GooglePhotosParser.parseBatchResponse(
+            googleAnswer(listOf(googleItem("a", takenAt = -86400000), googleItem("v", video = true)), next = "T2", total = 40, title = "Tom & Anna")
+        )!!
+        assertEquals(listOf("AF1Qip_a", "AF1Qip_v"), batch.items.map { it.id })
+        assertEquals("https://lh3.googleusercontent.com/pw/a", batch.items[0].baseUrl)
+        assertEquals(-86400000L, batch.items[0].timestamp)
+        assertEquals(listOf(false, true), batch.items.map { it.isVideo })
+        assertEquals("T2", batch.nextToken)
+        assertEquals(40, batch.total)
+        assertEquals("Tom & Anna", batch.title)
+        assertNull(GooglePhotosParser.parseBatchResponse(googleAnswer(emptyList(), next = "", total = 0))!!.nextToken)
+        // Refused, or something else altogether.
+        assertNull(GooglePhotosParser.parseBatchResponse(")]}'\n\n[[\"wrb.fr\",\"snAcKc\",null,null,null,[5],\"generic\"]]"))
+        assertNull(GooglePhotosParser.parseBatchResponse("<html>Sorry</html>"))
+        assertNull(GooglePhotosParser.parseBatchResponse(""))
+    }
+
+    @Test
+    fun googlePhotosPageData() {
+        val page = GooglePhotosParser.parsePageData(googlePage(listOf(googleItem("a"), googleItem("b")), next = "T2", total = 9))!!
+        assertEquals(listOf("AF1Qip_a", "AF1Qip_b"), page.items.map { it.id })
+        assertEquals("T2", page.nextToken)
+        assertNull(GooglePhotosParser.parsePageData("<html></html>"))
+        assertNull(GooglePhotosParser.parsePageData("AF_initDataCallback({key: 'ds:1', data:[broken"))
+    }
+
+    @Test
     fun icloudTokenAndPartition() {
         assertEquals("B0aGWZuqDGKCVvx", ICloudParser.token("https://www.icloud.com/sharedalbum/#B0aGWZuqDGKCVvx"))
         assertEquals("B0aGWZuqDGKCVvx", ICloudParser.token("https://www.icloud.com/sharedalbum/de-de/#B0aGWZuqDGKCVvx;ABC"))

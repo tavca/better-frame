@@ -346,6 +346,7 @@
     <string name="sync_downloading">正在下载第 %1$d 个，共 %2$d 个</string>
     <string name="sync_all_failed">所有下载均失败。最后一个错误：%1$s</string>
     <string name="sync_some_failed">%2$d 个下载中有 %1$d 个失败。最后一个错误：%3$s</string>
+    <string name="sync_list_incomplete">无法读取整个相册。此设备上已有的照片会保留。</string>
     <string name="error_invalid_link">请输入有效的 http(s) 链接</string>
     <string name="error_download_http">下载失败：HTTP %1$d</string>
     <string name="error_access_denied">访问被拒绝（HTTP %1$d）。请检查链接或登录信息。</string>

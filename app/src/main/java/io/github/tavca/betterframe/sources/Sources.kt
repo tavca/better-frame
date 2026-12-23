@@ -15,9 +15,11 @@ import io.github.tavca.betterframe.util.Http
 import io.github.tavca.betterframe.util.MediaTypes
 import io.github.tavca.betterframe.util.SecretBox
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.Credentials
+import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -53,6 +55,12 @@ interface MediaSource {
 
     /** A friendly album name, if the source knows one (shown after "Test"). */
     val suggestedName: String? get() = null
+
+    /**
+     * Set by [list] when the source could not list the whole album: a message for the user. Items
+     * missing from such a list may still exist, so they must not be deleted from the device.
+     */
+    val warning: String? get() = null
 
     companion object {
         val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
@@ -142,20 +150,113 @@ class RssSource(config: AlbumConfig, ctx: SourceContext) : HttpSource(config, ct
     }
 }
 
+/**
+ * A shared album, read the way its page does it: in batches of 300, each naming the next one.
+ * If that stops working, the page itself still holds the first batch.
+ */
 class GooglePhotosSource(config: AlbumConfig, ctx: SourceContext) : HttpSource(config, ctx) {
     private var name: String? = null
     override val suggestedName get() = name
+    private var complete = true
+    override val warning get() = if (complete) null else ctx.str(R.string.sync_list_incomplete)
 
     override suspend fun list(): List<RemoteItem> {
-        val (html, _) = getText(requireUrl(), Http.BROWSER_USER_AGENT)
-        name = GooglePhotosParser.title(html)
-        val items = GooglePhotosParser.parse(html)
-        if (items.isEmpty()) {
-            throw SourceException(ctx.str(R.string.error_google_photos))
-        }
+        val url = requireUrl()
+        complete = true
+        val items = findShareRef(url)?.let { listBatches(it) }?.takeIf { it.isNotEmpty() } ?: listFromPage(url)
+        if (items.isEmpty()) throw SourceException(ctx.str(R.string.error_google_photos))
         return items.map {
             RemoteItem(it.id, GooglePhotosParser.downloadUrl(it, ctx.maxEdge), it.isVideo, it.timestamp, null)
         }
+    }
+
+    /** Short links redirect to the full link with the album's id and key, so the large page is not needed. */
+    private suspend fun findShareRef(link: String): GooglePhotosParser.ShareRef? = withContext(Dispatchers.IO) {
+        val client = ctx.http.newBuilder().followRedirects(false).followSslRedirects(false).build()
+        var url = link.toHttpUrlOrNull()
+        repeat(MAX_REDIRECTS) {
+            val current = url ?: return@withContext null
+            GooglePhotosParser.shareRef(current.toString())?.let { return@withContext it }
+            val req = Request.Builder().url(current).header("User-Agent", Http.BROWSER_USER_AGENT).build()
+            url = client.newCall(req).execute().use { resp ->
+                if (!resp.isRedirect) {
+                    checkOk(resp)
+                    return@withContext null
+                }
+                resp.header("Location")?.let(current::resolve)
+            }
+        }
+        null
+    }
+
+    /** Every item, or null if not even the first batch could be read. */
+    private suspend fun listBatches(ref: GooglePhotosParser.ShareRef): List<GooglePhotosParser.Item>? {
+        val items = LinkedHashMap<String, GooglePhotosParser.Item>()
+        val tokens = HashSet<String>()
+        var token: String? = null
+        var total = 0
+        repeat(MAX_BATCHES) { n ->
+            val batch = fetchBatch(ref, token)
+            if (batch == null) {
+                if (n == 0) return null
+                complete = false
+                return items.values.toList()
+            }
+            if (n == 0) {
+                name = batch.title
+                total = batch.total ?: 0
+            }
+            val before = items.size
+            batch.items.forEach { items[it.id] = it }
+            token = batch.nextToken
+            if (token == null) {
+                // Google's total can be off by one or so; only a clear gap means that something is missing.
+                complete = total - items.size <= maxOf(5, total / 20)
+                return items.values.toList()
+            }
+            // The same token again, or nothing new: asking on would never end.
+            if (!tokens.add(token!!) || items.size == before) {
+                complete = false
+                return items.values.toList()
+            }
+        }
+        complete = false
+        return items.values.toList()
+    }
+
+    private suspend fun fetchBatch(ref: GooglePhotosParser.ShareRef, token: String?): GooglePhotosParser.Batch? {
+        val req = Request.Builder().url(ref.rpcUrl)
+            .header("User-Agent", Http.BROWSER_USER_AGENT)
+            .post(FormBody.Builder().add("f.req", GooglePhotosParser.batchRequest(ref, token)).build())
+            .build()
+        for (attempt in 0..RETRY_DELAYS_MS.size) {
+            if (attempt > 0) delay(RETRY_DELAYS_MS[attempt - 1])
+            try {
+                val (code, text) = withContext(Dispatchers.IO) {
+                    ctx.http.newCall(req).execute().use { it.code to if (it.isSuccessful) it.body!!.string() else "" }
+                }
+                if (code in 200..299) return GooglePhotosParser.parseBatchResponse(text)
+                if (code != 429 && code < 500) return null
+            } catch (_: IOException) {
+                // A dropped connection: try again.
+            }
+        }
+        return null
+    }
+
+    private suspend fun listFromPage(url: String): List<GooglePhotosParser.Item> {
+        val (html, _) = getText(url, Http.BROWSER_USER_AGENT)
+        val batch = GooglePhotosParser.parsePageData(html)
+        name = batch?.title ?: GooglePhotosParser.title(html)
+        complete = batch != null && batch.nextToken == null
+        return batch?.items ?: GooglePhotosParser.parse(html)
+    }
+
+    private companion object {
+        const val MAX_REDIRECTS = 5
+        /** 60,000 items; only there so that a misbehaving server cannot keep the sync going forever. */
+        const val MAX_BATCHES = 200
+        val RETRY_DELAYS_MS = longArrayOf(1_000, 3_000)
     }
 }
 

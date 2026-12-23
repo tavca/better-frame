@@ -81,11 +81,14 @@ class SyncEngine(
             val remote = source.list().filter { includeVideos || !it.isVideo }.distinctBy { it.remoteId }
             val remoteById = remote.associateBy { it.remoteId }
 
-            // Remove what disappeared upstream, and videos if they are excluded now.
+            // Remove what disappeared upstream, and videos if they are excluded now. If the source could
+            // not list everything, a missing photo may still be in the album, so it stays.
+            val warning = source.warning
             val existing = media.forAlbum(album.id)
-            val gone = existing.filter { it.remoteId !in remoteById }
+            val gone = existing.filter { it.remoteId !in remoteById && (warning == null || (it.isVideo && !includeVideos)) }
             gone.forEach(::deleteFiles)
-            if (gone.isNotEmpty()) media.deleteIds(gone.map { it.id })
+            // In parts: SQLite on old Android versions takes at most 999 values per statement.
+            gone.map { it.id }.chunked(500).forEach { media.deleteIds(it) }
 
             // Track new items right away, so their date and title are known.
             val known = existing.map { it.remoteId }.toHashSet()
@@ -96,7 +99,7 @@ class SyncEngine(
             })
 
             val pending = media.forAlbum(album.id)
-                .filter { it.localPath == null && !it.evicted && it.failures < MAX_FAILURES }
+                .filter { it.remoteId in remoteById && it.localPath == null && !it.evicted && it.failures < MAX_FAILURES }
                 .sortedByDescending { it.dateTaken ?: it.dateAdded }
             val dir = albumDir(album.id).apply { mkdirs() }
             val done = AtomicInteger()
@@ -133,11 +136,12 @@ class SyncEngine(
             }
             enforceStorageLimit(prefs.maxStorageMb)
 
-            val msg = when {
+            val downloads = when {
                 failed.get() == 0 -> null
                 failed.get() == total -> context.getString(R.string.sync_all_failed, lastError.toString())
                 else -> context.getString(R.string.sync_some_failed, failed.get(), total, lastError.toString())
             }
+            val msg = listOfNotNull(warning, downloads).joinToString("\n").ifEmpty { null }
             withContext(NonCancellable) {
                 albums.finishSync(album.id, if (failed.get() == total && total > 0) SyncState.ERROR else SyncState.OK, msg, System.currentTimeMillis())
             }

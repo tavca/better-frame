@@ -362,6 +362,7 @@
     <string name="sync_downloading">Download %1$d di %2$d</string>
     <string name="sync_all_failed">Nessun download è riuscito. Ultimo errore: %1$s</string>
     <string name="sync_some_failed">%1$d download su %2$d non riusciti. Ultimo errore: %3$s</string>
+    <string name="sync_list_incomplete">Impossibile leggere l’intero album. Le foto già presenti su questo dispositivo vengono conservate.</string>
     <string name="error_invalid_link">Inserisci un link http(s) valido</string>
     <string name="error_download_http">Download non riuscito: HTTP %1$d</string>
     <string name="error_access_denied">Accesso negato (HTTP %1$d). Controlla il link o le credenziali.</string>

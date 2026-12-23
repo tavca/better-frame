@@ -5,10 +5,12 @@ import io.github.tavca.betterframe.util.MediaTypes
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.xmlpull.v1.XmlPullParser
 import java.net.URLDecoder
 
@@ -243,17 +245,105 @@ object WebDavParser {
 }
 
 /**
- * Extracts photos from the HTML of a public Google Photos shared album page.
- * This relies on the data Google embeds in the page, which is not a public API and may change.
+ * Reads public Google Photos shared albums: the answers of the request the album page itself uses to
+ * load more photos, and the data embedded in the page. Neither is a public API, and both may change.
  */
 object GooglePhotosParser {
+    /** The name of the page's "list the items of this shared album" request. */
+    const val LIST_RPC = "snAcKc"
+    private const val VIDEO_KEY = "76647426"
+    private const val TOTAL_INDEX = 21
+    private val json = Json { ignoreUnknownKeys = true }
+
     data class Item(val id: String, val baseUrl: String, val width: Int, val height: Int, val timestamp: Long?, val isVideo: Boolean)
 
+    /** Some of an album's items. [nextToken] asks for the next ones; it is null at the end of the album. */
+    data class Batch(val items: List<Item>, val nextToken: String?, val title: String?, val total: Int?)
+
+    /** What identifies a shared album: the id and key in …/share/<id>?key=<key>. */
+    data class ShareRef(val albumId: String, val key: String, val rpcUrl: String)
+
+    fun shareRef(url: String): ShareRef? {
+        val u = url.toHttpUrlOrNull() ?: return null
+        val id = u.pathSegments.getOrNull(u.pathSegments.indexOf("share").takeIf { it >= 0 }?.plus(1) ?: return null)
+        val key = u.queryParameter("key")
+        if (id.isNullOrEmpty() || key.isNullOrEmpty()) return null
+        val rpc = u.newBuilder().encodedPath("/_/PhotosUi/data/batchexecute").query(null).fragment(null).build()
+        return ShareRef(id, key, rpc.toString())
+    }
+
+    /** The "f.req" form field that asks for the items after [token], or for the first ones. */
+    fun batchRequest(ref: ShareRef, token: String?): String {
+        val args = JsonArray(listOf(JsonPrimitive(ref.albumId), JsonPrimitive(token), JsonNull, JsonPrimitive(ref.key)))
+        val call = JsonArray(listOf(JsonPrimitive(LIST_RPC), JsonPrimitive(args.toString()), JsonNull, JsonPrimitive("generic")))
+        return JsonArray(listOf(JsonArray(listOf(call)))).toString()
+    }
+
+    /** Null if Google refused the request or the answer looks different than expected. */
+    fun parseBatchResponse(text: String): Batch? = runCatching {
+        // The answer starts with )]}' so that browsers cannot run it as a script.
+        val rows = json.parseToJsonElement(text.substring(text.indexOf('['))) as JsonArray
+        val row = rows.first { (it as? JsonArray)?.string(1) == LIST_RPC } as JsonArray
+        toBatch(json.parseToJsonElement(row.string(2)!!))
+    }.getOrNull()
+
+    /** The first items of the album, from the data embedded in its page. */
+    fun parsePageData(html: String): Batch? {
+        var at = html.indexOf(PAGE_DATA)
+        while (at >= 0) {
+            val end = html.indexOf("</script>", at).takeIf { it >= 0 } ?: html.length
+            val start = html.indexOf("data:", at) + "data:".length
+            val stop = html.lastIndexOf(", sideChannel:", end)
+            if (start in at..stop) {
+                runCatching { toBatch(json.parseToJsonElement(html.substring(start, stop))) }.getOrNull()
+                    ?.takeIf { it.items.isNotEmpty() }?.let { return it }
+            }
+            at = html.indexOf(PAGE_DATA, end)
+        }
+        return null
+    }
+
+    /** [_, items, next token, album details]; an item is [id, [url, width, height, …], date taken, …, {extras}]. */
+    private fun toBatch(data: JsonElement): Batch? {
+        val root = data as? JsonArray ?: return null
+        val album = root.getOrNull(3) as? JsonArray
+        val rows = root.getOrNull(1) as? JsonArray
+        if (rows == null && album == null) return null
+        return Batch(
+            items = rows.orEmpty().mapNotNull(::toItem),
+            nextToken = root.string(2)?.takeIf { it.isNotEmpty() },
+            title = album?.string(1)?.takeIf { it.isNotBlank() },
+            total = album?.string(TOTAL_INDEX)?.toIntOrNull(),
+        )
+    }
+
+    private fun toItem(e: JsonElement): Item? {
+        val row = e as? JsonArray ?: return null
+        val media = row.getOrNull(1) as? JsonArray ?: return null
+        val url = media.string(0)?.takeIf { it.startsWith("http") } ?: return null
+        return Item(
+            id = row.string(0) ?: return null,
+            baseUrl = stripSize(url),
+            width = media.string(1)?.toIntOrNull() ?: 0,
+            height = media.string(2)?.toIntOrNull() ?: 0,
+            timestamp = row.string(2)?.toLongOrNull(),
+            isVideo = (row.lastOrNull() as? JsonObject)?.containsKey(VIDEO_KEY) == true,
+        )
+    }
+
+    private fun JsonArray.string(i: Int): String? = (getOrNull(i) as? JsonPrimitive)?.contentOrNull
+
+    private fun stripSize(url: String) = url.replace(Regex("=[^/=]*$"), "")
+
+    private const val PAGE_DATA = "AF_initDataCallback("
     private val entryRegex =
         Regex("""\["(AF1Qip[\w-]+)",\["(https://lh3\.googleusercontent\.com/[^"]+)",(\d+),(\d+)""")
-    private val timestampRegex = Regex(""",(1\d{12}),""")
+    // The date taken is the first long number after the image's own list. Photos from before September 2001 have
+    // fewer digits than later ones, or a minus sign; numbers inside the list are shorter still.
+    private val timestampRegex = Regex("""],(-?\d{8,14}),""")
     private val titleRegex = Regex("""<meta property="og:title" content="([^"]*)"""")
 
+    /** Last resort if the page's data is arranged differently: finds photos by pattern. */
     fun parse(html: String): List<Item> {
         val matches = entryRegex.findAll(html).toList()
         return matches.mapIndexed { i, m ->
@@ -261,17 +351,36 @@ object GooglePhotosParser {
             val window = html.substring(m.range.last + 1, maxOf(m.range.last + 1, minOf(end, m.range.last + 2000)))
             Item(
                 id = m.groupValues[1],
-                baseUrl = m.groupValues[2].replace("\\u003d", "=").replace(Regex("=[^/=]*$"), ""),
+                baseUrl = stripSize(m.groupValues[2].replace("\\u003d", "=")),
                 width = m.groupValues[3].toInt(),
                 height = m.groupValues[4].toInt(),
                 timestamp = timestampRegex.find(window)?.groupValues?.get(1)?.toLong(),
-                // Videos carry an extra metadata block (key 76647426) or a video download URL.
-                isVideo = window.contains("76647426") || window.contains("video-downloads.googleusercontent.com"),
+                // Videos carry an extra metadata block or a video download URL.
+                isVideo = window.contains(VIDEO_KEY) || window.contains("video-downloads.googleusercontent.com"),
             )
         }.distinctBy { it.id }
     }
 
-    fun title(html: String): String? = titleRegex.find(html)?.groupValues?.get(1)?.takeIf { it.isNotBlank() }
+    fun title(html: String): String? =
+        titleRegex.find(html)?.groupValues?.get(1)?.let(::decodeEntities)?.takeIf { it.isNotBlank() }
+
+    private val entityRegex = Regex("&(?:#(\\d{1,7})|#[xX]([0-9a-fA-F]{1,6})|(amp|lt|gt|quot|apos|nbsp));")
+
+    private fun decodeEntities(s: String): String = entityRegex.replace(s) { m ->
+        val (dec, hex, name) = m.destructured
+        when (name) {
+            "amp" -> "&"
+            "lt" -> "<"
+            "gt" -> ">"
+            "quot" -> "\""
+            "apos" -> "'"
+            "nbsp" -> " "
+            else -> {
+                val code = if (dec.isNotEmpty()) dec.toInt() else hex.toInt(16)
+                if (Character.isValidCodePoint(code)) String(Character.toChars(code)) else m.value
+            }
+        }
+    }
 
     /** Image URL scaled to fit within [maxEdge]×[maxEdge], or the video download URL. */
     fun downloadUrl(item: Item, maxEdge: Int): String =

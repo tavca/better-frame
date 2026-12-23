@@ -370,6 +370,7 @@
     <string name="sync_downloading">Pobieranie %1$d z %2$d</string>
     <string name="sync_all_failed">Żadne pobieranie się nie udało. Ostatni błąd: %1$s</string>
     <string name="sync_some_failed">Nie udało się pobrać %1$d z %2$d plików. Ostatni błąd: %3$s</string>
+    <string name="sync_list_incomplete">Nie udało się odczytać całego albumu. Zdjęcia zapisane na tym urządzeniu zostają zachowane.</string>
     <string name="error_invalid_link">Wpisz prawidłowy link http(s)</string>
     <string name="error_download_http">Pobieranie nie powiodło się: HTTP %1$d</string>
     <string name="error_access_denied">Odmowa dostępu (HTTP %1$d). Sprawdź link lub dane logowania.</string>

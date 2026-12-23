@@ -106,8 +106,8 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 | **RSS / Atom** | Any feed with pictures. |
 
 > [!NOTE]
-> Google Photos and iCloud albums are read from their public share pages, which are not official
-> interfaces and can change. Very large Google Photos albums may be cut short.
+> Google Photos and iCloud albums are read the way their public share pages do it. These are not
+> official interfaces, so they can change or stop working.
 
 ## Set up a picture frame
 

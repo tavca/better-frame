@@ -165,7 +165,7 @@ internal fun groupByMonth(
 private fun syncText(a: AlbumEntity): String? = when (a.syncState) {
     SyncState.RUNNING -> a.syncMessage ?: stringResource(R.string.syncing)
     SyncState.ERROR -> a.syncMessage?.let { stringResource(R.string.last_sync_failed_reason, it) } ?: stringResource(R.string.last_sync_failed)
-    else -> if (a.lastSyncAt > 0) stringResource(R.string.up_to_date) else null
+    else -> a.syncMessage ?: if (a.lastSyncAt > 0) stringResource(R.string.up_to_date) else null
 }
 
 /**
@@ -534,7 +534,8 @@ private fun SyncPanel(album: AlbumEntity, modifier: Modifier = Modifier, onSync:
             } else {
                 stringResource(R.string.not_synced_yet)
             }
-            detail = nextSyncText(context, album, now)
+            // A sync that worked can still have something to say, e.g. that the album was not listed completely.
+            detail = album.syncMessage ?: nextSyncText(context, album, now)
         }
     }
     Box(modifier.fillMaxWidth()) {
@@ -552,7 +553,7 @@ private fun SyncPanel(album: AlbumEntity, modifier: Modifier = Modifier, onSync:
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = if (failed) c.error else c.onSurface)
                 if (detail != null) {
-                    Text(detail, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(detail, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 4, overflow = TextOverflow.Ellipsis)
                 }
                 if (running) {
                     Spacer(Modifier.height(8.dp))

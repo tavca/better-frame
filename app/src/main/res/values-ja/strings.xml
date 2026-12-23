@@ -346,6 +346,7 @@
     <string name="sync_downloading">%2$d 件中 %1$d 件をダウンロード中</string>
     <string name="sync_all_failed">ダウンロードはすべて失敗しました。最後のエラー: %1$s</string>
     <string name="sync_some_failed">%2$d 件中 %1$d 件のダウンロードに失敗しました。最後のエラー: %3$s</string>
+    <string name="sync_list_incomplete">アルバム全体を読み込めませんでした。この端末にある写真はそのまま残ります。</string>
     <string name="error_invalid_link">有効な http(s) リンクを入力してください</string>
     <string name="error_download_http">ダウンロードに失敗しました: HTTP %1$d</string>
     <string name="error_access_denied">アクセスが拒否されました（HTTP %1$d）。リンクまたはログイン情報を確認してください。</string>

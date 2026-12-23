@@ -354,6 +354,7 @@
     <string name="sync_downloading">%1$d van %2$d downloaden</string>
     <string name="sync_all_failed">Geen enkele download is gelukt. Laatste fout: %1$s</string>
     <string name="sync_some_failed">%1$d van %2$d downloads mislukt. Laatste fout: %3$s</string>
+    <string name="sync_list_incomplete">Het album kon niet volledig worden gelezen. Foto’s die al op dit apparaat staan, blijven behouden.</string>
     <string name="error_invalid_link">Voer een geldige http(s)-link in</string>
     <string name="error_download_http">Download mislukt: HTTP %1$d</string>
     <string name="error_access_denied">Toegang geweigerd (HTTP %1$d). Controleer de link of de inloggegevens.</string>

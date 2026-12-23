@@ -280,7 +280,7 @@ fun AlbumEditor(type: AlbumType, id: Long, onBack: () -> Unit) {
                                     R.string.test_found,
                                     res.getQuantityString(R.plurals.count_photos, items.size - videos, nf.format(items.size - videos)),
                                     res.getQuantityString(R.plurals.count_videos, videos, nf.format(videos)),
-                                )
+                                ) + source.warning?.let { "\n$it" }.orEmpty()
                                 if (name.isBlank()) source.suggestedName?.let { name = it }
                             } catch (e: Exception) {
                                 error = e.message ?: e.javaClass.simpleName
