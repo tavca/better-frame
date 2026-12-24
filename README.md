@@ -58,16 +58,20 @@ albums you already have: a Google Photos or iCloud link, your Nextcloud or NAS, 
 2. Open the file. Allow your browser or file manager to install apps if Android asks.
 3. Start Better Frame, tap **Add album**, choose a source, and press **Play album**.
 
+> [!IMPORTANT]
+> **Google Play Protect may block the back button version** on newer phones and tablets, without an
+> "Install anyway" option. Its [floating Back/Home button](#controls) needs an accessibility service, and Play
+> Protect can refuse downloaded apps that have one. Use the normal `better-frame-<version>.apk` there: it does
+> not contain that service, and is otherwise the same app.
+>
+> To switch versions, install the other file over the first. Your albums and settings stay.
+
 **No browser on the frame?** Turn on USB or network debugging and install from a computer with
 [ADB](https://developer.android.com/tools/adb):
 
 ```sh
 adb install better-frame-<version>-backbutton.apk
 ```
-
-The two differ only in the [floating Back/Home button](#controls) of the back button version. The button needs an
-accessibility service, and on newer devices Play Protect blocks downloaded apps that have one. To switch, install
-the other file over the first; your albums and settings stay.
 
 **Updates** come from this page. The app checks once a day and tells you, or installs them by itself at
 night (**Settings → Updates**). It checks every download's size, checksum and signing key first.
