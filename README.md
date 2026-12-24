@@ -99,6 +99,7 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 | ✨ **Transitions** | Crossfade, slide, zoom, Ken Burns or random. |
 | 🕐 **Overlays** | Clock and date, plus the photo's date, title and album. |
 | 🌙 **Night schedule** | Dim, black, or screen off with wake-up in the morning. |
+| ⏲️ **Sleep timer** | Black or screen off after 15 minutes to 4 hours without a touch or key press. |
 | 🏠 **Frame mode** | Start on boot, or use Better Frame as the home screen, with a searchable list of your other apps. |
 | 📌 **Pin a photo** | Keep one photo on screen until you go back to the slideshow. |
 | 🎨 **Material 3** | Light and dark mode, six accent colors, or your wallpaper's colors (Android 12+). |
@@ -122,7 +123,7 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 ## Set up a picture frame
 
 1. **Settings → Start-up**: turn on **Start when the device turns on**, or **Use as home screen** for a dedicated frame.
-2. **Settings → Night schedule**: choose when the screen goes dark.
+2. **Settings → Night and sleep timer**: choose when the screen goes dark.
 3. **Settings → Updates**: choose **Install automatically**. On Android 12+ this needs no tap.
 
 To leave the app on a frame without Back or Home buttons, use **Settings → Exit Better Frame**.
@@ -143,6 +144,7 @@ adb shell monkey -p io.github.tavca.betterframe -c android.intent.category.LAUNC
 | OK, play/pause | tap for the controls | pause / continue |
 | hold OK, ↑ / ↓, MENU | long press | open the albums |
 | any key at night | tap | wake for 30 minutes |
+| any key after the sleep timer | tap | continue (with "Screen off", most devices need the power button) |
 
 <details>
 <summary><b>Floating Back/Home button</b> (experimental)</summary>

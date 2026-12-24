@@ -253,6 +253,15 @@
     <string name="night_ends">La noche termina a las</string>
     <string name="at_night">Por la noche</string>
     <string name="night_info">De noche, pulsa cualquier tecla o toca la pantalla para ver fotos durante media hora. «Pantalla apagada» deja que el dispositivo se suspenda y lo despierta al terminar la noche; algunos dispositivos con PIN o patrón pueden necesitar desbloquearse.</string>
+    <string name="night_and_timer">Noche y temporizador</string>
+    <string name="sleep_timer">Temporizador de apagado</string>
+    <string name="timer_summary">Temporizador de apagado: %1$s</string>
+    <string name="timer_after">Apagar después de</string>
+    <string name="timer_never">Nunca</string>
+    <string name="timer_then">Al terminar el tiempo</string>
+    <string name="timer_black_desc">Pausar y mostrar una pantalla negra. Al tocar la pantalla o pulsar una tecla, la presentación continúa.</string>
+    <string name="timer_sleep_desc">Dejar que el dispositivo se suspenda. La mayoría solo se despierta con el botón de encendido.</string>
+    <string name="timer_info">El tiempo vuelve a empezar cada vez que tocas la pantalla o pulsas una tecla. Después, el marco queda apagado hasta que lo despiertes o hasta que termine la noche del horario nocturno.</string>
 
     <string name="start_on_boot">Iniciar al encender el dispositivo</string>
     <string name="start_on_boot_summary">Abre la presentación tras reiniciar</string>

@@ -259,6 +259,15 @@
     <string name="night_ends">Ночь заканчивается в</string>
     <string name="at_night">Ночью</string>
     <string name="night_info">Ночью нажмите любую кнопку или коснитесь экрана, чтобы полчаса смотреть фото. «Экран выключен» даёт устройству уснуть и будит его в конце ночи; некоторые устройства с PIN-кодом или графическим ключом может понадобиться разблокировать.</string>
+    <string name="night_and_timer">Ночь и таймер сна</string>
+    <string name="sleep_timer">Таймер сна</string>
+    <string name="timer_summary">Таймер сна: %1$s</string>
+    <string name="timer_after">Выключать через</string>
+    <string name="timer_never">Никогда</string>
+    <string name="timer_then">Когда время истечёт</string>
+    <string name="timer_black_desc">Приостановить и показать чёрный экран. Касание или любая кнопка продолжит слайд-шоу.</string>
+    <string name="timer_sleep_desc">Дать устройству уснуть. Большинство устройств можно разбудить только кнопкой питания.</string>
+    <string name="timer_info">Каждое касание и нажатие кнопки запускает отсчёт заново. Затем рамка остаётся выключенной, пока вы её не разбудите или пока ночной режим не завершит ночь.</string>
 
     <string name="start_on_boot">Запускать при включении устройства</string>
     <string name="start_on_boot_summary">Открывает слайд-шоу после перезагрузки</string>

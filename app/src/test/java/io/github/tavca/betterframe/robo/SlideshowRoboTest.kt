@@ -1,8 +1,12 @@
 package io.github.tavca.betterframe.robo
 
+import android.app.AlarmManager
+import android.content.Intent
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
@@ -10,21 +14,27 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.tavca.betterframe.BetterFrameApp
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumType
+import io.github.tavca.betterframe.data.AppSettings
 import io.github.tavca.betterframe.data.InfoMode
 import io.github.tavca.betterframe.data.MediaEntity
+import io.github.tavca.betterframe.data.NightMode
 import io.github.tavca.betterframe.data.ScaleMode
 import io.github.tavca.betterframe.data.ShuffleMode
 import io.github.tavca.betterframe.data.SortOrder
+import io.github.tavca.betterframe.data.TimerAction
 import io.github.tavca.betterframe.data.Transition
 import io.github.tavca.betterframe.settings.MenuActivity
 import io.github.tavca.betterframe.data.OverlayPosition
 import io.github.tavca.betterframe.slideshow.SlideLayer
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
+import io.github.tavca.betterframe.slideshow.WakeReceiver
 import io.github.tavca.betterframe.sync.MediaProcessor
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -278,6 +288,112 @@ class SlideshowRoboTest {
         }
     }
 
+    private val minute = 60_000L
+
+    private fun keepsScreenOn(act: SlideshowActivity) =
+        act.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON != 0
+
+    private fun isBlack(act: SlideshowActivity) = act.window.attributes.screenBrightness == 0f
+
+    private fun press(act: SlideshowActivity, key: Int) {
+        act.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, key))
+        act.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, key))
+    }
+
+    /** Runs [block] on a slideshow with one photo; [change] sets the timer and night schedule. */
+    private fun withSlideshow(change: (AppSettings) -> AppSettings, block: (SlideshowActivity) -> Unit) {
+        val id = albumWithPhotos(listOf(1920 to 1080))
+        runBlocking { app.settings.update { change(it.copy(currentAlbumId = id, slideSeconds = 3600, transition = Transition.NONE)) } }
+        ActivityScenario.launch(SlideshowActivity::class.java).use { sc ->
+            sc.onActivity { act ->
+                waitUntil { visibleLayer(act) != null }
+                block(act)
+            }
+            sc.moveToState(Lifecycle.State.DESTROYED)
+        }
+    }
+
+    private fun minuteOfDay(offset: Int): Int {
+        val cal = java.util.Calendar.getInstance()
+        return (cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE) + offset + 1440) % 1440
+    }
+
+    private fun wakeAlarms() = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms
+        .filter { a -> a.operation?.let { shadowOf(it).savedIntent.component?.className } == WakeReceiver::class.java.name }
+
+    @Test
+    fun withoutSleepTimerTheSlideshowKeepsRunning() = withSlideshow({ it }) { act ->
+        advanceClock(300 * minute)
+        assertFalse(isBlack(act))
+        assertTrue(keepsScreenOn(act))
+    }
+
+    @Test
+    fun sleepTimerBlacksOutAndInputStartsItAgain() = withSlideshow({ it.copy(timerMinutes = 15) }) { act ->
+        advanceClock(13 * minute)
+        assertFalse(isBlack(act))
+        press(act, KeyEvent.KEYCODE_INFO) // starts the time again
+        advanceClock(13 * minute)
+        assertFalse(isBlack(act))
+        advanceClock(3 * minute)
+        assertTrue(isBlack(act))
+        assertTrue(keepsScreenOn(act))
+        advanceClock(60 * minute)
+        assertTrue(isBlack(act))
+        // A key only wakes the frame; it does not also open the albums.
+        press(act, KeyEvent.KEYCODE_MENU)
+        assertFalse(isBlack(act))
+        assertNull(shadowOf(act).nextStartedActivity)
+        // And the timer runs again; a touch wakes too.
+        advanceClock(16 * minute)
+        assertTrue(isBlack(act))
+        val down = android.os.SystemClock.uptimeMillis()
+        for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+            act.dispatchTouchEvent(MotionEvent.obtain(down, down, action, 400f, 200f, 0))
+        }
+        assertFalse(isBlack(act))
+    }
+
+    @Test
+    fun sleepTimerLetsTheScreenTurnOffUntilSomeoneTurnsItOn() =
+        withSlideshow({ it.copy(timerMinutes = 15, timerAction = TimerAction.SLEEP) }) { act ->
+            assertTrue(keepsScreenOn(act))
+            advanceClock(16 * minute)
+            assertFalse(keepsScreenOn(act))
+            assertTrue(wakeAlarms().isEmpty()) // no night schedule, so nothing wakes it
+            act.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+            shadowOf(android.os.Looper.getMainLooper()).idle()
+            assertTrue(keepsScreenOn(act))
+            assertFalse(isBlack(act))
+        }
+
+    @Test
+    fun sleepTimerWithNightScheduleWakesAtTheEndOfTheNight() = withSlideshow({
+        it.copy(timerMinutes = 15, timerAction = TimerAction.SLEEP, nightEnabled = true,
+            nightStartMinutes = minuteOfDay(120), nightEndMinutes = minuteOfDay(180))
+    }) { act ->
+        assertTrue(wakeAlarms().isEmpty())
+        advanceClock(16 * minute)
+        assertFalse(keepsScreenOn(act))
+        assertEquals(1, wakeAlarms().size)
+        press(act, KeyEvent.KEYCODE_DPAD_CENTER)
+        assertTrue(keepsScreenOn(act))
+        assertTrue(wakeAlarms().isEmpty())
+    }
+
+    @Test
+    fun sleepTimerIsDarkerThanADimNightAndTheMorningEndsBoth() = withSlideshow({
+        it.copy(timerMinutes = 15, nightEnabled = true, nightMode = NightMode.DIM,
+            nightStartMinutes = minuteOfDay(-60), nightEndMinutes = minuteOfDay(40))
+    }) { act ->
+        assertEquals(0.01f, act.window.attributes.screenBrightness, 0.001f)
+        advanceClock(16 * minute)
+        assertTrue(isBlack(act))
+        // Robolectric does not move java.util.Calendar, so end the night by moving its end into the past.
+        runBlocking { app.settings.update { it.copy(nightEndMinutes = minuteOfDay(-5)) } }
+        waitUntil { act.window.attributes.screenBrightness < 0f }
+    }
+
     @Test
     fun rotatingRepositionsThePhoto() {
         val id = albumWithPhotos(listOf(1600 to 1200))
@@ -330,7 +446,7 @@ class SlideshowApi21RoboTest {
             val dir = app.sync.albumDir(id).apply { mkdirs() }
             val f = File(dir, "a.jpg").apply { writeBytes(ByteArray(10)) }
             app.db.media().insertAll(listOf(MediaEntity(albumId = id, remoteId = "a", localPath = f.absolutePath, width = 1920, height = 1080)))
-            app.settings.update { it.copy(currentAlbumId = id, showClock = true, transition = Transition.KEN_BURNS) }
+            app.settings.update { it.copy(currentAlbumId = id, showClock = true, transition = Transition.KEN_BURNS, timerMinutes = 15) }
             id
         }
         assertNotNull(id)
@@ -342,6 +458,11 @@ class SlideshowApi21RoboTest {
                 waitUntil { act.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) }
                 act.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT))
                 advanceClock(1_000)
+                // The sleep timer, and the screen coming on, work here too.
+                advanceClock(16 * 60_000L)
+                assertEquals(0f, act.window.attributes.screenBrightness, 0f)
+                act.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+                waitUntil { act.window.attributes.screenBrightness < 0f }
             }
         }
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->

@@ -259,6 +259,15 @@
     <string name="night_ends">Noc kończy się o</string>
     <string name="at_night">W nocy</string>
     <string name="night_info">W nocy naciśnij dowolny przycisk lub dotknij ekranu, aby przez pół godziny oglądać zdjęcia. „Ekran wyłączony” pozwala urządzeniu zasnąć i budzi je pod koniec nocy; niektóre urządzenia z PIN-em lub wzorem mogą wymagać odblokowania.</string>
+    <string name="night_and_timer">Noc i wyłącznik czasowy</string>
+    <string name="sleep_timer">Wyłącznik czasowy</string>
+    <string name="timer_summary">Wyłącznik czasowy: %1$s</string>
+    <string name="timer_after">Wyłącz po upływie</string>
+    <string name="timer_never">Nigdy</string>
+    <string name="timer_then">Gdy czas minie</string>
+    <string name="timer_black_desc">Wstrzymaj i pokaż czarny ekran. Dotknięcie ekranu lub naciśnięcie przycisku wznawia pokaz.</string>
+    <string name="timer_sleep_desc">Pozwól urządzeniu zasnąć. Większość urządzeń można wybudzić tylko przyciskiem zasilania.</string>
+    <string name="timer_info">Każde dotknięcie i naciśnięcie przycisku zaczyna odliczanie od nowa. Potem ramka pozostaje wyłączona, dopóki jej nie wybudzisz lub dopóki tryb nocny nie zakończy nocy.</string>
 
     <string name="start_on_boot">Uruchamiaj po włączeniu urządzenia</string>
     <string name="start_on_boot_summary">Otwiera pokaz slajdów po ponownym uruchomieniu</string>

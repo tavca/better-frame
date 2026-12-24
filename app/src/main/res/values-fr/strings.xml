@@ -253,6 +253,15 @@
     <string name="night_ends">La nuit se termine à</string>
     <string name="at_night">La nuit</string>
     <string name="night_info">La nuit, appuyez sur une touche ou touchez l’écran pour voir des photos pendant une demi-heure. « Écran éteint » laisse l’appareil se mettre en veille et le réveille à la fin de la nuit ; certains appareils avec code PIN ou schéma devront peut-être être déverrouillés.</string>
+    <string name="night_and_timer">Nuit et minuterie de veille</string>
+    <string name="sleep_timer">Minuterie de veille</string>
+    <string name="timer_summary">Minuterie de veille : %1$s</string>
+    <string name="timer_after">Éteindre après</string>
+    <string name="timer_never">Jamais</string>
+    <string name="timer_then">Une fois le temps écoulé</string>
+    <string name="timer_black_desc">Mettre en pause et afficher un écran noir. Toucher l’écran ou appuyer sur une touche relance le diaporama.</string>
+    <string name="timer_sleep_desc">Laisser l’appareil se mettre en veille. La plupart ne se réveillent qu’avec le bouton marche/arrêt.</string>
+    <string name="timer_info">Le décompte recommence à chaque toucher ou appui sur une touche. Le cadre reste ensuite éteint jusqu’à ce que vous le réveilliez ou que le mode nuit se termine.</string>
 
     <string name="start_on_boot">Démarrer à l’allumage de l’appareil</string>
     <string name="start_on_boot_summary">Ouvre le diaporama après un redémarrage</string>

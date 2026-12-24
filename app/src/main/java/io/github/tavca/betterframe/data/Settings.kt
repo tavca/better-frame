@@ -76,10 +76,17 @@ enum class InfoMode(@StringRes val label: Int) {
     ALWAYS(R.string.info_always),
 }
 
+/** From least to most off: when the night schedule and the sleep timer both apply, the later one wins. */
 enum class NightMode(@StringRes val label: Int, @StringRes val description: Int) {
     DIM(R.string.night_dim, R.string.night_dim_desc),
     BLACK(R.string.night_black, R.string.night_black_desc),
     SLEEP(R.string.night_sleep, R.string.night_sleep_desc),
+}
+
+/** What the sleep timer does when the time is up. */
+enum class TimerAction(@StringRes val label: Int, @StringRes val description: Int, val look: NightMode) {
+    BLACK(R.string.night_black, R.string.timer_black_desc, NightMode.BLACK),
+    SLEEP(R.string.night_sleep, R.string.timer_sleep_desc, NightMode.SLEEP),
 }
 
 enum class OrientationLock(@StringRes val label: Int) {
@@ -160,6 +167,10 @@ data class AppSettings(
     val nightStartMinutes: Int = 22 * 60,
     val nightEndMinutes: Int = 7 * 60,
     val nightMode: NightMode = NightMode.BLACK,
+
+    // Sleep timer: minutes without a touch or key press, 0 = never
+    val timerMinutes: Int = 0,
+    val timerAction: TimerAction = TimerAction.BLACK,
 
     // Startup
     val startOnBoot: Boolean = false,

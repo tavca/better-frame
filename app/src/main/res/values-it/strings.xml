@@ -253,6 +253,15 @@
     <string name="night_ends">La notte finisce alle</string>
     <string name="at_night">Di notte</string>
     <string name="night_info">Di notte, premi un tasto o tocca lo schermo per vedere le foto per mezz’ora. «Schermo spento» lascia andare in standby il dispositivo e lo riattiva alla fine della notte; alcuni dispositivi con PIN o sequenza potrebbero dover essere sbloccati.</string>
+    <string name="night_and_timer">Notte e timer di spegnimento</string>
+    <string name="sleep_timer">Timer di spegnimento</string>
+    <string name="timer_summary">Timer di spegnimento: %1$s</string>
+    <string name="timer_after">Spegni dopo</string>
+    <string name="timer_never">Mai</string>
+    <string name="timer_then">Allo scadere del tempo</string>
+    <string name="timer_black_desc">Metti in pausa e mostra uno schermo nero. Un tocco o un tasto fa riprendere la presentazione.</string>
+    <string name="timer_sleep_desc">Lascia andare in standby il dispositivo. Quasi tutti si riattivano solo con il tasto di accensione.</string>
+    <string name="timer_info">Il tempo riparte a ogni tocco o pressione di un tasto. Poi la cornice resta spenta finché non la riattivi o finché non finisce la modalità notte.</string>
 
     <string name="start_on_boot">Avvia all’accensione del dispositivo</string>
     <string name="start_on_boot_summary">Apre la presentazione dopo un riavvio</string>

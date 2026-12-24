@@ -241,6 +241,15 @@
     <string name="night_ends">夜间结束时间</string>
     <string name="at_night">夜间</string>
     <string name="night_info">夜间按任意键或触摸屏幕，可显示照片半小时。“关闭屏幕”会让设备休眠，并在夜间结束时唤醒；部分设置了 PIN 码或图案锁的设备可能需要解锁。</string>
+    <string name="night_and_timer">夜间与睡眠定时器</string>
+    <string name="sleep_timer">睡眠定时器</string>
+    <string name="timer_summary">睡眠定时器：%1$s</string>
+    <string name="timer_after">多久后关闭</string>
+    <string name="timer_never">从不</string>
+    <string name="timer_then">时间到后</string>
+    <string name="timer_black_desc">暂停并显示黑屏。触摸屏幕或按任意键即可继续播放幻灯片。</string>
+    <string name="timer_sleep_desc">让设备休眠。大多数设备需要按电源键才能唤醒。</string>
+    <string name="timer_info">每次触摸屏幕或按键都会重新计时。之后相框会保持关闭，直到您将其唤醒，或夜间计划的夜间时段结束。</string>
 
     <string name="start_on_boot">设备开机时启动</string>
     <string name="start_on_boot_summary">重启后打开幻灯片</string>

@@ -28,6 +28,7 @@ import io.github.tavca.betterframe.boot.BootReceiver
 import io.github.tavca.betterframe.data.CropFocus
 import io.github.tavca.betterframe.data.InfoMode
 import io.github.tavca.betterframe.data.NightMode
+import io.github.tavca.betterframe.data.TimerAction
 import io.github.tavca.betterframe.data.OrientationLock
 import io.github.tavca.betterframe.data.OverlayPosition
 import io.github.tavca.betterframe.data.OverlaySize
@@ -212,9 +213,10 @@ fun NightScreen(onBack: () -> Unit) {
     val (s, update) = rememberSettings()
     val times = (0 until 48).map { it * 30 }
     val canWake = rememberCanStartFromBackground()
-    PrefScaffold(stringResource(R.string.night_schedule), onBack) {
+    PrefScaffold(stringResource(R.string.night_and_timer), onBack) {
         if (s == null) return@PrefScaffold
-        item { SwitchRow(stringResource(R.string.night_schedule), stringResource(R.string.night_summary), s.nightEnabled) { v -> update { it.copy(nightEnabled = v) } } }
+        item { SectionHeader(stringResource(R.string.night_schedule)) }
+        item { SwitchRow(stringResource(R.string.night_summary), checked = s.nightEnabled) { v -> update { it.copy(nightEnabled = v) } } }
         item {
             ChoiceRow(stringResource(R.string.night_starts), times, s.nightStartMinutes, { formatMinutesOfDay(it) }, enabled = s.nightEnabled) { v ->
                 update { it.copy(nightStartMinutes = v) }
@@ -234,6 +236,22 @@ fun NightScreen(onBack: () -> Unit) {
         item {
             InfoText(stringResource(R.string.night_info))
         }
+        item { SectionHeader(stringResource(R.string.sleep_timer)) }
+        item {
+            ChoiceRow(stringResource(R.string.timer_after), listOf(0, 15, 30, 60, 120, 240), s.timerMinutes, {
+                if (it == 0) stringResource(R.string.timer_never) else formatSeconds(it * 60)
+            }) { v -> update { it.copy(timerMinutes = v) } }
+        }
+        item {
+            ChoiceRow(stringResource(R.string.timer_then), TimerAction.entries, s.timerAction, { stringResource(it.label) }, { stringResource(it.description) }, enabled = s.timerMinutes > 0) { v ->
+                update { it.copy(timerAction = v) }
+            }
+        }
+        // Only the end of the night wakes the frame by itself, and only then the permission is needed.
+        if (s.nightEnabled && s.nightMode != NightMode.SLEEP && s.timerMinutes > 0 && s.timerAction == TimerAction.SLEEP && !canWake) {
+            item { OverlayPermissionRow() }
+        }
+        item { InfoText(stringResource(R.string.timer_info)) }
     }
 }
 

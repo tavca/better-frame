@@ -148,6 +148,13 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null) {
     }
 }
 
+/** "22:00–07:00 · Sleep timer: 30 minutes", only the parts that are on, or "Off". */
+@Composable
+private fun nightAndTimerSummary(s: AppSettings): String = listOfNotNull(
+    if (s.nightEnabled) "${formatMinutesOfDay(s.nightStartMinutes)}–${formatMinutesOfDay(s.nightEndMinutes)}" else null,
+    if (s.timerMinutes > 0) stringResource(R.string.timer_summary, formatSeconds(s.timerMinutes * 60)) else null,
+).joinToString(" · ").ifEmpty { stringResource(R.string.off) }
+
 @Composable
 private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
     val (s, _) = rememberSettings()
@@ -163,9 +170,7 @@ private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
         item { NavRow(stringResource(R.string.videos), s?.let { stringResource(if (it.includeVideos) R.string.videos_included else R.string.photos_only) }, R.drawable.ic_movie) { nav.navigate("videos") } }
         item { NavRow(stringResource(R.string.overlays), s?.let { overlaySummary(it) }, R.drawable.ic_schedule) { nav.navigate("overlays") } }
         item {
-            NavRow(stringResource(R.string.night_schedule), s?.let {
-                if (it.nightEnabled) "${formatMinutesOfDay(it.nightStartMinutes)}–${formatMinutesOfDay(it.nightEndMinutes)} · ${stringResource(it.nightMode.label)}" else stringResource(R.string.off)
-            }, R.drawable.ic_bedtime) { nav.navigate("night") }
+            NavRow(stringResource(R.string.night_and_timer), s?.let { nightAndTimerSummary(it) }, R.drawable.ic_bedtime) { nav.navigate("night") }
         }
         item { SectionHeader(stringResource(R.string.section_device)) }
         item {

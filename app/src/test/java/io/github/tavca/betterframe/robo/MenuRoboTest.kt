@@ -36,6 +36,7 @@ import io.github.tavca.betterframe.data.MetaMemberEntity
 import io.github.tavca.betterframe.data.ScaleMode
 import io.github.tavca.betterframe.data.SyncState
 import io.github.tavca.betterframe.data.ThemeMode
+import io.github.tavca.betterframe.data.TimerAction
 import io.github.tavca.betterframe.settings.MenuActivity
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import kotlinx.coroutines.runBlocking
@@ -136,6 +137,23 @@ class MenuRoboTest {
         compose.onNodeWithText("Fill").assertExists()
         compose.onNodeWithText("Fit").performClick()
         compose.waitUntil(5_000) { runBlocking { app.settings.current().scaleMode == ScaleMode.FIT } }
+    }
+
+    @Test
+    fun nightAndSleepTimerShareAPage() {
+        compose.onNodeWithContentDescription("Settings").performClick()
+        waitForText("Night and sleep timer")
+        compose.onNodeWithText("Night and sleep timer").performScrollTo().performClick()
+        waitForText("Turn off after")
+        compose.onNodeWithText("Turn off after").performScrollTo().performClick()
+        compose.onNodeWithText("30 minutes").performClick()
+        compose.waitUntil(5_000) { runBlocking { app.settings.current().timerMinutes == 30 } }
+        compose.onNodeWithText("When time is up").performScrollTo().performClick()
+        compose.onNodeWithText("Screen off").performClick()
+        compose.waitUntil(5_000) { runBlocking { app.settings.current().timerAction == TimerAction.SLEEP } }
+        shot("settings-night-timer")
+        compose.onNodeWithContentDescription("Back").performClick()
+        waitForText("Sleep timer: 30 minutes")
     }
 
     @Test

@@ -247,6 +247,15 @@
     <string name="night_ends">Nacht endet um</string>
     <string name="at_night">Nachts</string>
     <string name="night_info">Drücke nachts eine Taste oder berühre den Bildschirm, um eine halbe Stunde lang Fotos zu zeigen. „Bildschirm aus“ lässt das Gerät schlafen und weckt es am Ende der Nacht; manche Geräte mit PIN oder Muster müssen dann entsperrt werden.</string>
+    <string name="night_and_timer">Nacht und Sleep-Timer</string>
+    <string name="sleep_timer">Sleep-Timer</string>
+    <string name="timer_summary">Sleep-Timer: %1$s</string>
+    <string name="timer_after">Ausschalten nach</string>
+    <string name="timer_never">Nie</string>
+    <string name="timer_then">Wenn die Zeit um ist</string>
+    <string name="timer_black_desc">Pausieren und einen schwarzen Bildschirm zeigen. Eine Berührung oder Taste setzt die Diashow fort.</string>
+    <string name="timer_sleep_desc">Das Gerät schlafen lassen. Die meisten Geräte lassen sich nur mit der Ein/Aus-Taste wecken.</string>
+    <string name="timer_info">Jede Berührung und jeder Tastendruck startet die Zeit neu. Danach bleibt der Rahmen aus, bis du ihn weckst oder der Nachtmodus die Nacht beendet.</string>
 
     <string name="start_on_boot">Beim Einschalten des Geräts starten</string>
     <string name="start_on_boot_summary">Öffnet die Diashow nach einem Neustart</string>

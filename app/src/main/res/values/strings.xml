@@ -271,6 +271,18 @@
     <string name="at_night">At night</string>
     <string name="night_info">Press any key or touch the screen at night to show photos for half an hour. \"Screen off\" lets the device go to sleep and wakes it at the end of the night; some devices with a PIN or pattern lock may need to be unlocked.</string>
 
+    <!-- Sleep timer -->
+    <string name="night_and_timer">Night and sleep timer</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <!-- %1$s: a duration, such as "30 minutes" -->
+    <string name="timer_summary">Sleep timer: %1$s</string>
+    <string name="timer_after">Turn off after</string>
+    <string name="timer_never">Never</string>
+    <string name="timer_then">When time is up</string>
+    <string name="timer_black_desc">Pause and show a black screen. Any touch or key continues the slideshow.</string>
+    <string name="timer_sleep_desc">Let the device go to sleep. Most devices need the power button to wake up.</string>
+    <string name="timer_info">The time starts again with every touch or key press. The frame then stays off until you wake it, or until the night schedule ends the night.</string>
+
     <!-- Start-up -->
     <string name="start_on_boot">Start when the device turns on</string>
     <string name="start_on_boot_summary">Opens the slideshow after a restart</string>

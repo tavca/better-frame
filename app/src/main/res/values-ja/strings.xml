@@ -241,6 +241,15 @@
     <string name="night_ends">夜の終了時刻</string>
     <string name="at_night">夜間の動作</string>
     <string name="night_info">夜間にキーを押すか画面に触れると、30 分間写真を表示します。「画面オフ」では端末をスリープさせ、夜の終わりに起こします。PIN やパターンでロックしている端末では、ロック解除が必要な場合があります。</string>
+    <string name="night_and_timer">夜間とスリープタイマー</string>
+    <string name="sleep_timer">スリープタイマー</string>
+    <string name="timer_summary">スリープタイマー：%1$s</string>
+    <string name="timer_after">オフにするまでの時間</string>
+    <string name="timer_never">しない</string>
+    <string name="timer_then">時間になったら</string>
+    <string name="timer_black_desc">一時停止して黒い画面を表示します。画面に触れるかキーを押すと、スライドショーを再開します。</string>
+    <string name="timer_sleep_desc">端末をスリープさせます。ほとんどの端末では、起こすのに電源ボタンが必要です。</string>
+    <string name="timer_info">画面に触れるかキーを押すたびに、時間を最初から数え直します。その後は、手動で起こすか、夜間スケジュールの夜が終わるまでオフのままです。</string>
 
     <string name="start_on_boot">端末の電源オン時に起動</string>
     <string name="start_on_boot_summary">再起動後にスライドショーを開きます</string>

@@ -247,6 +247,15 @@
     <string name="night_ends">Nacht eindigt om</string>
     <string name="at_night">’s Nachts</string>
     <string name="night_info">Druk ’s nachts op een toets of raak het scherm aan om een half uur foto’s te tonen. ‘Scherm uit’ laat het apparaat slapen en wekt het aan het eind van de nacht; sommige apparaten met pincode of patroon moeten dan worden ontgrendeld.</string>
+    <string name="night_and_timer">Nacht en slaaptimer</string>
+    <string name="sleep_timer">Slaaptimer</string>
+    <string name="timer_summary">Slaaptimer: %1$s</string>
+    <string name="timer_after">Uitzetten na</string>
+    <string name="timer_never">Nooit</string>
+    <string name="timer_then">Als de tijd om is</string>
+    <string name="timer_black_desc">Pauzeren en een zwart scherm tonen. Een aanraking of toets hervat de diavoorstelling.</string>
+    <string name="timer_sleep_desc">Het apparaat laten slapen. De meeste apparaten zijn alleen met de aan/uit-knop te wekken.</string>
+    <string name="timer_info">De tijd begint opnieuw bij elke aanraking of toetsdruk. Daarna blijft de lijst uit tot je hem wekt of tot het nachtschema de nacht beëindigt.</string>
 
     <string name="start_on_boot">Starten als het apparaat aangaat</string>
     <string name="start_on_boot_summary">Opent de diavoorstelling na een herstart</string>

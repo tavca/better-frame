@@ -253,6 +253,15 @@
     <string name="night_ends">A noite termina às</string>
     <string name="at_night">À noite</string>
     <string name="night_info">À noite, pressione qualquer tecla ou toque na tela para ver fotos por meia hora. “Tela desligada” deixa o dispositivo dormir e o acorda no fim da noite; alguns dispositivos com PIN ou padrão podem precisar ser desbloqueados.</string>
+    <string name="night_and_timer">Noite e timer de desligamento</string>
+    <string name="sleep_timer">Timer de desligamento</string>
+    <string name="timer_summary">Timer de desligamento: %1$s</string>
+    <string name="timer_after">Desligar após</string>
+    <string name="timer_never">Nunca</string>
+    <string name="timer_then">Quando o tempo acabar</string>
+    <string name="timer_black_desc">Pausar e mostrar uma tela preta. Um toque ou uma tecla retoma a apresentação.</string>
+    <string name="timer_sleep_desc">Deixar o dispositivo dormir. A maioria só acorda com o botão liga/desliga.</string>
+    <string name="timer_info">O tempo recomeça a cada toque ou tecla pressionada. Depois, o porta-retratos fica desligado até você acordá-lo ou até o modo noturno encerrar a noite.</string>
 
     <string name="start_on_boot">Iniciar quando o dispositivo ligar</string>
     <string name="start_on_boot_summary">Abre a apresentação depois de reiniciar</string>
