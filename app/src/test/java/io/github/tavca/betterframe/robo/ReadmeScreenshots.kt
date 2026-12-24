@@ -47,7 +47,7 @@ import java.time.ZoneId
  * Renders the README's screenshots (build/screenshots/readme-*.png) with real photos. Skipped unless a
  * folder is given:
  *
- *     ./gradlew testDebugUnitTest --tests '*ReadmeScreenshots*' -PdemoPhotos=/path/to/photos
+ *     ./gradlew testStandardDebugUnitTest --tests '*ReadmeScreenshots*' -PdemoPhotos=/path/to/photos
  *
  * The folder holds one subfolder per album. The files are named "<number> <title>.jpg"; the last one
  * is the newest and becomes the album's cover.

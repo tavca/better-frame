@@ -3,11 +3,18 @@
 You need JDK 17 or newer and Android SDK 35.
 
 ```sh
-./gradlew assembleDebug            # app/build/outputs/apk/debug/
-./gradlew testDebugUnitTest        # unit + Robolectric tests, writes screenshots to app/build/screenshots
-./gradlew lintDebug
-./gradlew assembleRelease          # signed with keystore.properties if present, else the debug key
+./gradlew assembleDebug                 # both editions, in app/build/outputs/apk/<edition>/debug/
+./gradlew testStandardDebugUnitTest     # unit + Robolectric tests, writes screenshots to app/build/screenshots
+./gradlew testFrameDebugUnitTest        # the same for the frame edition, with the tests of its button
+./gradlew lintStandardDebug lintFrameDebug
+./gradlew assembleRelease               # signed with keystore.properties if present, else the debug key
 ```
+
+There are two editions with the same package name and signing key, so one installs over the other:
+
+- **standard**, for phones, tablets and TVs.
+- **frame** adds the floating Back/Home button. That is an accessibility service (declared in `app/src/frame`), and
+  Play Protect blocks downloaded apps that have one.
 
 Library versions are pinned to the last releases that support Android 5.0 (API 21); see `gradle/libs.versions.toml`.
 
@@ -24,7 +31,8 @@ To sign release builds, create a `keystore.properties` file (ignored by git) wit
 
 ## The built-in updater
 
-The updater reads the newest release from a GitHub-style "latest release" API. It takes the `.apk` asset, checks its
+The updater reads the newest release from a GitHub-style "latest release" API. It takes the `.apk` asset of its own
+edition (`…-standard.apk` or `…-frame.apk`), checks its
 size, SHA-256 (where the server gives one), package name, version code and signing key, and installs it with Android's
 `PackageInstaller`. Configure it in `gradle.properties` or with `-P` on the command line:
 
@@ -43,8 +51,8 @@ Google Play does not allow apps to install updates themselves, so store builds m
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`, and write `docs/release-notes/<version>.md`.
 2. Push a tag `v<versionName>`.
 
-`.github/workflows/release.yml` then checks the tag, runs the tests and lint, builds the APK and publishes it with its
-`.sha256`. It needs the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The key must stay the
+`.github/workflows/release.yml` then checks the tag, runs the tests and lint, builds both APKs and publishes them with their
+`.sha256` files. It needs the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The key must stay the
 same for every release: Android refuses an update signed with another key.
 
 ## README screenshots
@@ -52,5 +60,5 @@ same for every release: Android refuses an update signed with another key.
 The screenshots are rendered by a test, with your own photos in one subfolder per album:
 
 ```sh
-./gradlew testDebugUnitTest --tests '*ReadmeScreenshots*' -PdemoPhotos=/path/to/photos
+./gradlew testStandardDebugUnitTest --tests '*ReadmeScreenshots*' -PdemoPhotos=/path/to/photos
 ```

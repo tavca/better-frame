@@ -63,6 +63,23 @@ android {
         }
     }
 
+    // Two editions of the same app; one installs over the other and keeps the albums.
+    flavorDimensions += "edition"
+    productFlavors {
+        // For phones, tablets and TVs.
+        create("standard") {
+            dimension = "edition"
+            isDefault = true
+            buildConfigField("boolean", "NAV_BUTTON", "false")
+        }
+        // For picture frames without navigation buttons: adds the floating Back/Home button. It is an
+        // accessibility service, and Play Protect blocks downloaded apps that have one.
+        create("frame") {
+            dimension = "edition"
+            buildConfigField("boolean", "NAV_BUTTON", "true")
+        }
+    }
+
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17

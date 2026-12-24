@@ -85,6 +85,22 @@ class ReleaseTest {
     }
 
     @Test
+    fun staysWithItsEdition() {
+        // In GitHub's order, by name.
+        val both = listOf("better-frame-0.9.0-frame.apk", "better-frame-0.9.0-frame.apk.sha256", "better-frame-0.9.0-standard.apk")
+            .map { GitAsset(it, 1, it) }
+        assertEquals("better-frame-0.9.0-frame.apk", Releases.pickApk(both, "frame")!!.name)
+        assertEquals("better-frame-0.9.0-standard.apk", Releases.pickApk(both, "standard")!!.name)
+        assertNull(Releases.pickApk(both.take(2), "standard"))
+        assertNull(Releases.pickApk(both.drop(2), "frame"))
+        // Releases with a single APK for everyone.
+        val one = listOf(GitAsset("better-frame-0.9.0.apk", 1, "one"))
+        assertEquals("one", Releases.pickApk(one, "frame")!!.downloadUrl)
+        assertEquals("one", Releases.pickApk(one, "standard")!!.downloadUrl)
+        assertEquals("one", Releases.pickApk(listOf(GitAsset("better-frame.apk", 1, "one")), "standard")!!.downloadUrl)
+    }
+
+    @Test
     fun apkRules() {
         val own = setOf("aa")
         assertNull(ApkCheck.check("io.github.tavca.betterframe", 4, own, "io.github.tavca.betterframe", 3, own))

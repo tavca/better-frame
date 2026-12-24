@@ -242,7 +242,7 @@ fun StartupScreen(onBack: () -> Unit) {
     val (s, update) = rememberSettings()
     val context = LocalContext.current
     val canStart = rememberCanStartFromBackground()
-    val navAllowed = rememberOnResume { NavButtonService.isAllowed(it) }
+    val navAllowed = BuildConfig.NAV_BUTTON && rememberOnResume { NavButtonService.isAllowed(it) }
     val pm = context.packageManager
     var isHome by remember { mutableStateOf(isHomeEnabled(context)) }
     PrefScaffold(stringResource(R.string.startup), onBack) {
@@ -264,12 +264,14 @@ fun StartupScreen(onBack: () -> Unit) {
                 if (v) runCatching { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }
             }
         }
-        item {
-            SwitchRow(stringResource(R.string.nav_button), stringResource(R.string.nav_button_summary), s.navButton) { v ->
-                update { it.copy(navButton = v) }
+        if (BuildConfig.NAV_BUTTON) {
+            item {
+                SwitchRow(stringResource(R.string.nav_button), stringResource(R.string.nav_button_summary), s.navButton) { v ->
+                    update { it.copy(navButton = v) }
+                }
             }
+            if (s.navButton && !navAllowed) item { NavButtonPermissionRow() }
         }
-        if (s.navButton && !navAllowed) item { NavButtonPermissionRow() }
         item {
             InfoText(stringResource(R.string.startup_info))
         }

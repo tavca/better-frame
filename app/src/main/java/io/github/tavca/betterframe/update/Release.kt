@@ -1,5 +1,6 @@
 package io.github.tavca.betterframe.update
 
+import io.github.tavca.betterframe.BuildConfig
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -46,11 +47,11 @@ object Releases {
     fun parse(text: String): GitRelease = json.decodeFromString(GitRelease.serializer(), text)
 
     /** The update this release offers to [currentVersion], or null if it is not newer or not usable. */
-    fun toUpdate(release: GitRelease, currentVersion: String): AvailableUpdate? {
+    fun toUpdate(release: GitRelease, currentVersion: String, edition: String = BuildConfig.FLAVOR): AvailableUpdate? {
         if (release.draft || release.prerelease) return null
         val version = release.tagName.trim().removePrefix("v").removePrefix("V")
         if (Version.compare(version, currentVersion) <= 0) return null
-        val apk = pickApk(release.assets) ?: throw NoApkException()
+        val apk = pickApk(release.assets, edition) ?: throw NoApkException()
         return AvailableUpdate(
             version = version,
             notes = release.body.orEmpty().trim(),
@@ -61,11 +62,22 @@ object Releases {
         )
     }
 
-    /** The APK to install: release assets may also hold an .aab, checksums or a build for another store. */
-    fun pickApk(assets: List<GitAsset>): GitAsset? {
+    private val EDITIONS = listOf("standard", "frame")
+
+    /**
+     * The APK to install: release assets may also hold an .aab, checksums or a build for another store.
+     * Never the other edition: a frame without buttons would lose its floating one, and a phone would
+     * get an app that Play Protect blocks.
+     */
+    fun pickApk(assets: List<GitAsset>, edition: String = BuildConfig.FLAVOR): GitAsset? {
+        // After a version number, because the app itself is called better-frame.
+        fun GitAsset.isFor(edition: String) = Regex("\\d.*-$edition\\.apk$", RegexOption.IGNORE_CASE).containsMatchIn(name)
         val apks = assets.filter { it.name.endsWith(".apk", ignoreCase = true) }
-        return apks.firstOrNull { a -> listOf("play", "debug", "unsigned").none { a.name.contains(it, ignoreCase = true) } }
-            ?: apks.firstOrNull()
+        return apks.firstOrNull { it.isFor(edition) }
+            ?: apks.filter { a -> EDITIONS.none { a.isFor(it) } }.let { unnamed ->
+                unnamed.firstOrNull { a -> listOf("play", "debug", "unsigned").none { a.name.contains(it, ignoreCase = true) } }
+                    ?: unnamed.firstOrNull()
+            }
     }
 
     class NoApkException : Exception("The release has no APK")

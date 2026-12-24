@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the frame edition: Play Protect blocks downloaded apps that have an accessibility service. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The floating Back/Home button. Does nothing until allowed in Android's accessibility settings. -->
+        <service
+            android:name="io.github.tavca.betterframe.nav.NavButtonService"
+            android:exported="true"
+            android:label="@string/nav_button_service"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/nav_button_service" />
+        </service>
+    </application>
+</manifest>

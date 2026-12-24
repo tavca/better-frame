@@ -62,23 +62,27 @@ jobs:
           } > keystore.properties
 
       - name: Unit and Robolectric tests
-        run: ./gradlew testDebugUnitTest
+        run: ./gradlew testStandardDebugUnitTest testFrameDebugUnitTest
 
       - name: Lint
-        run: ./gradlew lintDebug
+        run: ./gradlew lintStandardDebug lintFrameDebug
 
-      - name: Build the APK
+      - name: Build the APKs
         run: >
           ./gradlew assembleRelease
           -Pbetterframe.selfUpdate=true
           -Pbetterframe.updateUrl=https://api.github.com/repos/${{ github.repository }}/releases/latest
 
-      - name: Collect the APK
+      # The updater finds its edition by the end of the name. Up to 0.8.0 it takes the first APK by name,
+      # which must stay the frame edition, so that frames keep their floating button.
+      - name: Collect the APKs
         run: |
-          apk="better-frame-$VERSION.apk"
-          cp app/build/outputs/apk/release/app-release.apk "$apk"
-          sha256sum "$apk" > "$apk.sha256"
-          cat "$apk.sha256"
+          for edition in frame standard; do
+            apk="better-frame-$VERSION-$edition.apk"
+            cp "app/build/outputs/apk/$edition/release/app-$edition-release.apk" "$apk"
+            sha256sum "$apk" > "$apk.sha256"
+            cat "$apk.sha256"
+          done
 
       - name: Publish the release
         env:
@@ -86,7 +90,7 @@ jobs:
         run: |
           notes="docs/release-notes/$VERSION.md"
           if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --notes-from-tag; fi
-          gh release create "$GITHUB_REF_NAME" "better-frame-$VERSION.apk" "better-frame-$VERSION.apk.sha256" \
+          gh release create "$GITHUB_REF_NAME" better-frame-"$VERSION"-*.apk better-frame-"$VERSION"-*.apk.sha256 \
             --title "Better Frame $VERSION" --verify-tag "$@"
 
       - name: Keep the test screenshots
