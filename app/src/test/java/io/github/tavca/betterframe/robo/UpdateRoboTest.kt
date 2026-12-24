@@ -13,6 +13,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.testing.WorkManagerTestInitHelper
 import io.github.tavca.betterframe.BetterFrameApp
+import io.github.tavca.betterframe.BuildConfig
 import io.github.tavca.betterframe.R
 import io.github.tavca.betterframe.data.UpdateMode
 import io.github.tavca.betterframe.settings.MenuActivity
@@ -67,7 +68,7 @@ class UpdaterRoboTest {
     private fun release(tag: String, digest: String? = "sha256:${sha256(apk)}", size: Long = apk.size.toLong()) = """
         {"tag_name":"$tag","name":"Better Frame","body":"## New\n- **Faster** grid","draft":false,"prerelease":false,
          "html_url":"${server.url("/release")}",
-         "assets":[{"name":"better-frame.apk","size":$size,${digest?.let { "\"digest\":\"$it\"," } ?: ""}
+         "assets":[{"name":"better-frame-9.0.0${if (BuildConfig.NAV_BUTTON) "-backbutton" else ""}.apk","size":$size,${digest?.let { "\"digest\":\"$it\"," } ?: ""}
            "browser_download_url":"${server.url("/download/better-frame.apk")}"}]}
     """.trimIndent()
 

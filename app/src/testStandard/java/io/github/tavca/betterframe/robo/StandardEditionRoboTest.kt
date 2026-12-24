@@ -48,7 +48,7 @@ class StandardEditionRoboTest {
 
     @Test
     fun doesNotOfferTheButton() {
-        // Even if it was turned on in the frame edition before.
+        // Even if it was turned on in the back button edition before.
         runBlocking { app.settings.update { it.copy(navButton = true) } }
         fun shown(text: String) = compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         ActivityScenario.launch(MenuActivity::class.java).use {

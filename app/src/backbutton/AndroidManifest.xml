@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only in the frame edition: Play Protect blocks downloaded apps that have an accessibility service. -->
+<!-- Only in the back button edition: Play Protect blocks downloaded apps that have an accessibility service. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <!-- The floating Back/Home button. Does nothing until allowed in Android's accessibility settings. -->

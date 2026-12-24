@@ -53,8 +53,8 @@ albums you already have: a Google Photos or iCloud link, your Nextcloud or NAS, 
 ## Install
 
 1. On the device, open the [**latest release**](https://github.com/tavca/better-frame/releases/latest) and download the file for it:
-   - `better-frame-<version>-standard.apk` for phones, tablets and TVs
-   - `better-frame-<version>-frame.apk` for picture frames without Back and Home buttons
+   - `better-frame-<version>.apk` for phones, tablets and TVs
+   - `better-frame-<version>-backbutton.apk` for picture frames without Back and Home buttons
 2. Open the file. Allow your browser or file manager to install apps if Android asks.
 3. Start Better Frame, tap **Add album**, choose a source, and press **Play album**.
 
@@ -62,10 +62,10 @@ albums you already have: a Google Photos or iCloud link, your Nextcloud or NAS, 
 [ADB](https://developer.android.com/tools/adb):
 
 ```sh
-adb install better-frame-<version>-frame.apk
+adb install better-frame-<version>-backbutton.apk
 ```
 
-The two differ only in the [floating Back/Home button](#controls) of the frame version. The button needs an
+The two differ only in the [floating Back/Home button](#controls) of the back button version. The button needs an
 accessibility service, and on newer devices Play Protect blocks downloaded apps that have one. To switch, install
 the other file over the first; your albums and settings stay.
 
@@ -76,7 +76,7 @@ night (**Settings → Updates**). It checks every download's size, checksum and 
 <summary>Verify the APK</summary>
 
 Each release includes a `.sha256` file. Releases are signed with the certificate below
-(`apksigner verify --print-certs better-frame-<version>-standard.apk`):
+(`apksigner verify --print-certs better-frame-<version>.apk`):
 
 ```
 SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
@@ -145,7 +145,7 @@ adb shell monkey -p io.github.tavca.betterframe -c android.intent.category.LAUNC
 
 <br>
 
-Only in the frame version (`…-frame.apk`). For frames without navigation buttons, **Settings → Start-up → Floating navigation button** puts a small
+Only in the back button version (`…-backbutton.apk`). For frames without navigation buttons, **Settings → Start-up → Floating navigation button** puts a small
 draggable dot over other apps, with Back and Home. Android then asks you to allow "Better Frame
 navigation button" on its accessibility page.
 

@@ -27,10 +27,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Unit and Robolectric tests
-        run: ./gradlew testStandardDebugUnitTest testFrameDebugUnitTest
+        run: ./gradlew testStandardDebugUnitTest testBackbuttonDebugUnitTest
 
       - name: Lint
-        run: ./gradlew lintStandardDebug lintFrameDebug
+        run: ./gradlew lintStandardDebug lintBackbuttonDebug
 
       - name: Debug build
         run: ./gradlew assembleDebug

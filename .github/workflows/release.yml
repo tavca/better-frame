@@ -62,10 +62,10 @@ jobs:
           } > keystore.properties
 
       - name: Unit and Robolectric tests
-        run: ./gradlew testStandardDebugUnitTest testFrameDebugUnitTest
+        run: ./gradlew testStandardDebugUnitTest testBackbuttonDebugUnitTest
 
       - name: Lint
-        run: ./gradlew lintStandardDebug lintFrameDebug
+        run: ./gradlew lintStandardDebug lintBackbuttonDebug
 
       - name: Build the APKs
         run: >
@@ -73,13 +73,14 @@ jobs:
           -Pbetterframe.selfUpdate=true
           -Pbetterframe.updateUrl=https://api.github.com/repos/${{ github.repository }}/releases/latest
 
-      # The updater finds its edition by the end of the name. Up to 0.8.0 it takes the first APK by name,
-      # which must stay the frame edition, so that frames keep their floating button.
+      # The updater finds its edition by "backbutton" in the name. Up to 0.8.0 it takes the first APK in
+      # GitHub's order by name, which must stay that one, so that frames keep their floating button.
       - name: Collect the APKs
         run: |
-          for edition in frame standard; do
-            apk="better-frame-$VERSION-$edition.apk"
-            cp "app/build/outputs/apk/$edition/release/app-$edition-release.apk" "$apk"
+          out=app/build/outputs/apk
+          cp "$out/standard/release/app-standard-release.apk" "better-frame-$VERSION.apk"
+          cp "$out/backbutton/release/app-backbutton-release.apk" "better-frame-$VERSION-backbutton.apk"
+          for apk in "better-frame-$VERSION.apk" "better-frame-$VERSION-backbutton.apk"; do
             sha256sum "$apk" > "$apk.sha256"
             cat "$apk.sha256"
           done
@@ -90,7 +91,7 @@ jobs:
         run: |
           notes="docs/release-notes/$VERSION.md"
           if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --notes-from-tag; fi
-          gh release create "$GITHUB_REF_NAME" better-frame-"$VERSION"-*.apk better-frame-"$VERSION"-*.apk.sha256 \
+          gh release create "$GITHUB_REF_NAME" better-frame-"$VERSION"*.apk better-frame-"$VERSION"*.apk.sha256 \
             --title "Better Frame $VERSION" --verify-tag "$@"
 
       - name: Keep the test screenshots

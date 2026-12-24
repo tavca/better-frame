@@ -74,7 +74,7 @@ android {
         }
         // For picture frames without navigation buttons: adds the floating Back/Home button. It is an
         // accessibility service, and Play Protect blocks downloaded apps that have one.
-        create("frame") {
+        create("backbutton") {
             dimension = "edition"
             buildConfigField("boolean", "NAV_BUTTON", "true")
         }

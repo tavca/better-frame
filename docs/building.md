@@ -5,15 +5,15 @@ You need JDK 17 or newer and Android SDK 35.
 ```sh
 ./gradlew assembleDebug                 # both editions, in app/build/outputs/apk/<edition>/debug/
 ./gradlew testStandardDebugUnitTest     # unit + Robolectric tests, writes screenshots to app/build/screenshots
-./gradlew testFrameDebugUnitTest        # the same for the frame edition, with the tests of its button
-./gradlew lintStandardDebug lintFrameDebug
+./gradlew testBackbuttonDebugUnitTest   # the same for the back button edition, with the tests of its button
+./gradlew lintStandardDebug lintBackbuttonDebug
 ./gradlew assembleRelease               # signed with keystore.properties if present, else the debug key
 ```
 
 There are two editions with the same package name and signing key, so one installs over the other:
 
 - **standard**, for phones, tablets and TVs.
-- **frame** adds the floating Back/Home button. That is an accessibility service (declared in `app/src/frame`), and
+- **backbutton**, for picture frames without navigation buttons, adds the floating Back/Home button. That is an accessibility service (declared in `app/src/backbutton`), and
   Play Protect blocks downloaded apps that have one.
 
 Library versions are pinned to the last releases that support Android 5.0 (API 21); see `gradle/libs.versions.toml`.
@@ -32,7 +32,7 @@ To sign release builds, create a `keystore.properties` file (ignored by git) wit
 ## The built-in updater
 
 The updater reads the newest release from a GitHub-style "latest release" API. It takes the `.apk` asset of its own
-edition (`…-standard.apk` or `…-frame.apk`), checks its
+edition (`…-backbutton.apk`, or the one without that ending), checks its
 size, SHA-256 (where the server gives one), package name, version code and signing key, and installs it with Android's
 `PackageInstaller`. Configure it in `gradle.properties` or with `-P` on the command line:
 

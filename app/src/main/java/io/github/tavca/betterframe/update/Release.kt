@@ -62,7 +62,8 @@ object Releases {
         )
     }
 
-    private val EDITIONS = listOf("standard", "frame")
+    /** The edition whose files are marked in their name: better-frame-<version>-backbutton.apk. */
+    private const val BACK_BUTTON = "backbutton"
 
     /**
      * The APK to install: release assets may also hold an .aab, checksums or a build for another store.
@@ -70,14 +71,11 @@ object Releases {
      * get an app that Play Protect blocks.
      */
     fun pickApk(assets: List<GitAsset>, edition: String = BuildConfig.FLAVOR): GitAsset? {
-        // After a version number, because the app itself is called better-frame.
-        fun GitAsset.isFor(edition: String) = Regex("\\d.*-$edition\\.apk$", RegexOption.IGNORE_CASE).containsMatchIn(name)
-        val apks = assets.filter { it.name.endsWith(".apk", ignoreCase = true) }
-        return apks.firstOrNull { it.isFor(edition) }
-            ?: apks.filter { a -> EDITIONS.none { a.isFor(it) } }.let { unnamed ->
-                unnamed.firstOrNull { a -> listOf("play", "debug", "unsigned").none { a.name.contains(it, ignoreCase = true) } }
-                    ?: unnamed.firstOrNull()
-            }
+        val apks = assets.filter {
+            it.name.endsWith(".apk", ignoreCase = true) && it.name.contains(BACK_BUTTON, ignoreCase = true) == (edition == BACK_BUTTON)
+        }
+        return apks.firstOrNull { a -> listOf("play", "debug", "unsigned").none { a.name.contains(it, ignoreCase = true) } }
+            ?: apks.firstOrNull()
     }
 
     class NoApkException : Exception("The release has no APK")
