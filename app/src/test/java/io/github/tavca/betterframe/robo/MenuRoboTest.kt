@@ -148,6 +148,7 @@ class MenuRoboTest {
         compose.onNodeWithText("Turn off after").performScrollTo().performClick()
         compose.onNodeWithText("30 minutes").performClick()
         compose.waitUntil(5_000) { runBlocking { app.settings.current().timerMinutes == 30 } }
+        waitForText("30 minutes") // on the page too: until then, the next row is still disabled
         compose.onNodeWithText("When time is up").performScrollTo().performClick()
         compose.onNodeWithText("Screen off").performClick()
         compose.waitUntil(5_000) { runBlocking { app.settings.current().timerAction == TimerAction.SLEEP } }
