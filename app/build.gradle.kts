@@ -30,8 +30,8 @@ android {
         applicationId = "io.github.tavca.betterframe"
         minSdk = 21
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.9.0"
+        versionCode = 12
+        versionName = "0.10.0"
         vectorDrawables.useSupportLibrary = false
         buildConfigField("boolean", "SELF_UPDATE", (selfUpdate && updateUrl.isNotBlank()).toString())
         buildConfigField("String", "UPDATE_URL", "\"$updateUrl\"")
