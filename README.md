@@ -17,7 +17,7 @@ No account. No subscription. No cloud in between.
 <a href="https://github.com/tavca/better-frame/releases/latest"><img src="docs/images/download-apk.svg" height="54" align="middle" alt="Download the APK from GitHub"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tavca/better-frame"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="80" align="middle" alt="Get it on Obtainium"></a>
 
-<img src="docs/images/hero.webp" width="820" alt="A picture frame playing a Better Frame slideshow with clock and photo info">
+<img src="docs/images/hero.webp" width="820" alt="A picture frame showing a Better Frame slideshow and a dashboard in turn">
 
 [Install](#install) · [Dashboard and launcher](#more-than-a-photo-frame) · [Features](#features) · [Screenshots](#screenshots) · [Album sources](#album-sources) · [Set up a frame](#set-up-a-picture-frame) · [Build](docs/building.md)
 
@@ -43,12 +43,18 @@ can start when the device turns on.
 
 <div align="center">
 
-| Dashboard | Launcher |
-|:---:|:---:|
-| <img src="docs/images/dashboard.webp" width="410" alt="A dashboard page with a large clock, a month calendar and today's plans"> | <img src="docs/images/launcher.webp" width="410" alt="A launcher page with a clock and a grid of apps"> |
-| [`dashboard.html`](docs/examples/dashboard.html) | [`launcher.html`](docs/examples/launcher.html) (shown with made-up apps) |
+| Slideshow | Dashboard | Launcher |
+|:---:|:---:|:---:|
+| <img src="docs/images/slideshow-controls.webp" width="270" alt="A slideshow with clock, photo info and the controls at the bottom"> | <img src="docs/images/dashboard.webp" width="270" alt="A dashboard page with a large clock, a month calendar and today's plans"> | <img src="docs/images/launcher.webp" width="270" alt="A launcher page with a clock and a grid of apps"> |
+| [Album sources](#album-sources) | [`dashboard.html`](docs/examples/dashboard.html) | [`launcher.html`](docs/examples/launcher.html) (shown with made-up apps) |
 
 </div>
+
+### A slideshow
+
+Play your albums from Google Photos, iCloud, WebDAV, a feed or a folder on the device, or combine several into
+one. Photos are cropped to fit or shown on a blurred background, with transitions, videos, and a clock and
+photo info if you like. Tap for the controls to pause, go back or forward, or open the library.
 
 ### A dashboard
 
