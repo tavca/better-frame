@@ -378,7 +378,7 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
 }
 
 /** Lets a grid item reach past the grid's side padding, edge to edge. */
-private fun Modifier.bleed(side: Dp): Modifier = layout { measurable, constraints ->
+fun Modifier.bleed(side: Dp): Modifier = layout { measurable, constraints ->
     val extra = side.roundToPx() * 2
     val width = constraints.maxWidth + extra
     val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
@@ -387,7 +387,7 @@ private fun Modifier.bleed(side: Dp): Modifier = layout { measurable, constraint
 
 /** Light status bar icons over a photo or a dark theme, dark ones otherwise; back to the theme's when left. */
 @Composable
-private fun StatusBarIcons(light: Boolean) {
+fun StatusBarIcons(light: Boolean) {
     val view = LocalView.current
     val themeDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     DisposableEffect(light, themeDark) {
@@ -399,7 +399,7 @@ private fun StatusBarIcons(light: Boolean) {
 }
 
 @Composable
-private fun RoundButton(@DrawableRes icon: Int, description: String, overPhoto: Boolean, onClick: () -> Unit) {
+fun RoundButton(@DrawableRes icon: Int, description: String, overPhoto: Boolean, onClick: () -> Unit) {
     IconButton(
         onClick = onClick,
         colors = IconButtonDefaults.iconButtonColors(

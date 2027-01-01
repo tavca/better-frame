@@ -98,6 +98,10 @@ interface SiteDao {
     @Update
     suspend fun update(site: SiteEntity)
 
+    /** Only the settings, so saving them never undoes a new name or address. */
+    @Query("UPDATE sites SET config = :config WHERE id = :id")
+    suspend fun setConfig(id: Long, config: String)
+
     @Query("DELETE FROM sites WHERE id = :id")
     suspend fun delete(id: Long)
 }

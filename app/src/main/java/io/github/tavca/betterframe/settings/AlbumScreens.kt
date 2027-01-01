@@ -68,7 +68,7 @@ import java.text.NumberFormat
 @Composable
 fun AddAlbumScreen(nav: NavHostController, onBack: () -> Unit) {
     val first = rememberInitialFocus()
-    PrefScaffold(stringResource(R.string.add_album), onBack) {
+    PrefScaffold(stringResource(R.string.add), onBack) {
         item { SectionHeader(stringResource(R.string.where_are_photos)) }
         AlbumType.entries.filter { it != AlbumType.META }.forEachIndexed { i, type ->
             item {
@@ -81,6 +81,12 @@ fun AddAlbumScreen(nav: NavHostController, onBack: () -> Unit) {
         item {
             NavRow(stringResource(R.string.type_meta), stringResource(R.string.meta_album_summary), albumTypeIcon(AlbumType.META)) {
                 nav.navigate("edit/${AlbumType.META}/0") { popUpTo("add") { inclusive = true } }
+            }
+        }
+        item { SectionHeader(stringResource(R.string.section_websites)) }
+        item {
+            NavRow(stringResource(R.string.website), stringResource(R.string.website_description), R.drawable.ic_globe) {
+                nav.navigate("siteEdit/0") { popUpTo("add") { inclusive = true } }
             }
         }
     }

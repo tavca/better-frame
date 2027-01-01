@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="empty_hint">Коснитесь экрана или нажмите OK или MENU на пульте, чтобы открыть альбомы.</string>
-    <string name="open_albums">Альбомы</string>
+    <string name="open_albums">Библиотека</string>
     <string name="album_empty_title">Пока нечего показать</string>
     <string name="album_syncing">Загрузка фото для «%1$s»…</string>
     <string name="album_no_items">В альбоме «%1$s» пока нет фото на этом устройстве. Откройте альбомы, чтобы синхронизировать его снова или выбрать другой.</string>
@@ -78,7 +78,7 @@
     <string name="album_sort_updated">Недавно обновлённые</string>
     <string name="album_sort_updated_desc">Сначала альбомы с новыми фото</string>
     <string name="album_sort_added">Недавно добавленные</string>
-    <string name="album_sort_added_desc">Сначала новые альбомы</string>
+    <string name="album_sort_added_desc">Сначала новые</string>
     <string name="album_sort_name">Название</string>
     <string name="album_sort_name_desc">От А до Я</string>
     <string name="album_sort_count">Больше всего фото</string>
@@ -123,12 +123,12 @@
     <string name="resume_website">Вернуться к сайту</string>
     <string name="play_album">Показать альбом</string>
     <string name="welcome_title">Добро пожаловать в Better Frame</string>
-    <string name="welcome_body">Добавьте альбом, чтобы начать слайд-шоу: папку на этом устройстве, общую ссылку Google Фото или iCloud, сервер WebDAV или ленту JSON или RSS.</string>
+    <string name="welcome_body">Добавьте альбом или сайт, чтобы заполнить экран: фото из папки, Google Фото, iCloud, WebDAV, JSON или RSS, календарь или панель мониторинга.</string>
     <string name="change_sorting">Изменить сортировку</string>
     <string name="now_playing">Сейчас показывается</string>
     <string name="syncing">Синхронизация…</string>
     <string name="sync_failed">Ошибка синхронизации</string>
-    <string name="add_album">Добавить альбом</string>
+    <string name="add">Добавить</string>
     <string name="no_photos_yet">Пока нет фото</string>
     <plurals name="count_photos">
         <item quantity="one">%s фото</item>
@@ -495,7 +495,7 @@
     <string name="no_apps_found">Приложения не найдены</string>
     <string name="app_open_failed">Не удалось открыть %1$s</string>
     <!-- Websites -->
-    <string name="section_albums">Альбомы</string>
+    <string name="section_library">Библиотека</string>
     <string name="section_websites">Веб-сайты</string>
     <string name="add_website">Добавить сайт</string>
     <string name="edit_website">Изменить сайт</string>
@@ -589,4 +589,6 @@
     <string name="countdown_retry">Новая попытка через %1$d с</string>
     <string name="countdown_sleep">Таймер сна через %1$d с</string>
     <string name="countdown_night">Ночной режим через %1$d с</string>
+    <string name="site_added">Добавлено</string>
+    <string name="website_description">Календарь, панель мониторинга или HTML-файлы на этом устройстве</string>
 </resources>

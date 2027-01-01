@@ -20,6 +20,7 @@ import io.github.tavca.betterframe.data.AlbumType
 import io.github.tavca.betterframe.data.AppSettings
 import io.github.tavca.betterframe.data.SiteEntity
 import io.github.tavca.betterframe.data.SiteKind
+import io.github.tavca.betterframe.data.settings
 import io.github.tavca.betterframe.settings.MenuActivity
 import io.github.tavca.betterframe.settings.webAddress
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
@@ -38,7 +39,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
-/** The menu: the websites section, the PIN lock and returning automatically. */
+/** The menu: websites in the library, the PIN lock and returning automatically. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h860dp-xhdpi")
 class LockRoboTest {
@@ -107,28 +108,41 @@ class LockRoboTest {
     }
 
     @Test
-    fun websitesHaveTheirOwnSection() {
+    fun websitesShareTheLibraryWithAlbums() {
+        runBlocking { app.db.albums().insert(AlbumEntity(name = "Holidays", type = AlbumType.JSON)) }
         addSite()
         waitForText("Calendar")
-        compose.onNodeWithText("Websites").assertExists()
-        compose.onNodeWithText("Albums").assertExists()
+        compose.onNodeWithText("Holidays").assertExists()
+        compose.onNodeWithText("Library").assertExists()
+        compose.onNodeWithText("Websites").assertDoesNotExist()
         compose.onNodeWithText("calendar.example.com").assertExists()
         compose.onNodeWithText("Now playing").assertExists()
         shot("overview-websites")
         compose.onNodeWithText("Calendar").performClick()
-        waitForText("Open in fullscreen")
+        waitForText("Resume website")
         shot("website-page")
-        compose.onNodeWithText("Edit website").performClick()
-        waitForText("Ways to leave")
-        shot("website-editor")
+        // The settings are on the page itself and saved as they are changed.
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Button in a corner"))
+        shot("website-page-settings")
+        compose.onNodeWithText("Button in a corner").performClick()
+        compose.waitUntil(5_000) { runBlocking { !app.db.sites().all().single().settings.exitButton } }
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Run your own JavaScript"))
-        shot("website-editor-functions")
+        compose.onNodeWithText("Run your own JavaScript").performClick()
+        compose.waitUntil(5_000) { runBlocking { app.db.sites().all().single().settings.scriptEnabled } }
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("JavaScript"))
+        compose.onNodeWithText("JavaScript").performTextInput("reload()")
+        compose.waitUntil(5_000) { runBlocking { app.db.sites().all().single().settings.script == "reload()" } }
+        shot("website-page-script")
     }
 
     @Test
     fun addingAWebsiteAndOpeningIt() {
-        waitForText("Add website")
-        compose.onNodeWithText("Add website").performScrollTo().performClick()
+        waitForText("Add")
+        compose.onNodeWithText("Add").performScrollTo().performClick()
+        waitForText("Where are the photos?")
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Website"))
+        shot("add-choices")
+        compose.onNodeWithText("Website").performClick()
         waitForText("Address")
         compose.onNodeWithText("Address").performTextInput("dash.example.com/home")
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Save"))
@@ -138,8 +152,7 @@ class LockRoboTest {
         assertEquals("https://dash.example.com/home", site.address)
         assertEquals("dash.example.com", site.name)
 
-        waitForText("dash.example.com")
-        compose.onNodeWithText("dash.example.com", substring = false, useUnmergedTree = false).performClick()
+        // Saving leads straight to the new website's page.
         waitForText("Open in fullscreen")
         compose.onNodeWithText("Open in fullscreen").performClick()
         compose.waitUntil(5_000) { runBlocking { app.settings.current().currentSiteId == site.id } }
@@ -196,7 +209,9 @@ class LockRoboTest {
 
         // Adding and deleting are behind it too; opening is not.
         compose.onNodeWithText("Calendar").performClick()
-        waitForText("Open in fullscreen")
+        waitForText("Resume website")
+        assertTrue(gone("Ways to leave"))
+        compose.onNodeWithContentDescription("More options").performClick()
         compose.onNodeWithText("Delete website").performClick()
         waitForText("Enter the PIN")
         compose.onNodeWithText("PIN").performTextInput("2580")

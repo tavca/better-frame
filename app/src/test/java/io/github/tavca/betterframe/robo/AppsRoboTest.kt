@@ -108,7 +108,7 @@ class AppsRoboTest {
     private fun inApps(block: (ActivityScenario<MenuActivity>) -> Unit) {
         turnOnHomeMode()
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->
-            compose.waitForText("Add album")
+            compose.waitForText("Add")
             compose.onNodeWithContentDescription("Apps").performClick()
             compose.waitForText("Weather")
             block(sc)
@@ -118,7 +118,7 @@ class AppsRoboTest {
     @Test
     fun noButtonWhenNotTheHomeScreen() {
         ActivityScenario.launch(MenuActivity::class.java).use {
-            compose.waitForText("Add album")
+            compose.waitForText("Add")
             assertTrue(compose.onAllNodesWithContentDescription("Apps").fetchSemanticsNodes().isEmpty())
         }
     }
@@ -127,7 +127,7 @@ class AppsRoboTest {
     fun buttonInTheOverviewOfTheHomeScreen() {
         turnOnHomeMode()
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->
-            compose.waitForText("Add album")
+            compose.waitForText("Add")
             compose.onNodeWithContentDescription("Apps").assertExists()
             compose.settle()
             sc.onActivity { screenshot(it.window.decorView, "overview-home-mode") }
@@ -207,7 +207,7 @@ class AppsTvRoboTest {
         installApps()
         turnOnHomeMode()
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->
-            waitForFocus(hasText("Add album"))
+            waitForFocus(hasText("Add"))
             press(Key.DirectionUp)
             repeat(3) {
                 if (!hasFocus(hasContentDescription("Apps"))) press(Key.DirectionLeft)

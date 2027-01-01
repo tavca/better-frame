@@ -77,7 +77,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import java.io.File
 import java.net.IDN
 import java.util.UUID
 import kotlin.math.abs
@@ -383,9 +382,7 @@ class WebsiteActivity : ComponentActivity(), PageHost {
 
     private fun saveIcon(id: Long, icon: Bitmap) {
         val copy = icon.copy(Bitmap.Config.ARGB_8888, false) ?: return
-        app.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { iconFile(app, id).apply { parentFile?.mkdirs() }.outputStream().use { copy.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-        }
+        app.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { SiteIcon.save(app, id, copy) } }
     }
 
     private fun destroyWebView() {
@@ -715,9 +712,6 @@ class WebsiteActivity : ComponentActivity(), PageHost {
 
         fun intent(context: Context, siteId: Long): Intent =
             Intent(context, WebsiteActivity::class.java).putExtra(EXTRA_SITE, siteId)
-
-        /** Where a site's page icon is kept, for the overview. */
-        fun iconFile(context: Context, siteId: Long): File = File(context.filesDir, "sites/$siteId.png")
 
         /** "scheme://host[:port]" of a web address, or null for anything else. */
         fun originOf(url: String?): String? {

@@ -105,7 +105,7 @@ class MenuRoboTest {
         compose.onNodeWithText("5 photos").assertExists() // the meta album counts its members
         compose.onNodeWithText("Syncing…").assertExists()
         compose.onNodeWithText("Sync failed").assertExists()
-        compose.onNodeWithText("Add album").performScrollTo().assertExists()
+        compose.onNodeWithText("Add").performScrollTo().assertExists()
         compose.onNodeWithText("Family").performScrollTo()
         settle()
         shot("overview")
@@ -121,7 +121,7 @@ class MenuRoboTest {
     fun firstLaunchWelcomes() {
         waitForText("Welcome to Better Frame")
         shot("overview-first-launch")
-        compose.onNodeWithText("Add album").performClick()
+        compose.onNodeWithText("Add").performClick()
         waitForText("Where are the photos?")
         compose.onNodeWithText("Meta album").performScrollTo().assertExists()
     }
@@ -159,8 +159,8 @@ class MenuRoboTest {
 
     @Test
     fun addJsonAlbum() {
-        waitForText("Add album")
-        compose.onNodeWithText("Add album").performClick()
+        waitForText("Add")
+        compose.onNodeWithText("Add").performClick()
         compose.onNodeWithText("JSON feed").performClick()
         compose.onNodeWithText("Link").performTextInput("https://example.com/photos.json")
         compose.onNodeWithText("Album name").performTextInput("Website")
@@ -357,8 +357,8 @@ class MenuRemoteControlRoboTest {
     @Test
     fun addAlbumWithDpad() {
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->
-            // No albums: the Add album tile has focus.
-            compose.waitUntil(5_000) { focusedHasText("Add album") }
+            // No albums: the Add tile has focus.
+            compose.waitUntil(5_000) { focusedHasText("Add") }
             press(Key.DirectionCenter)
             compose.waitUntil(5_000) { compose.onAllNodesWithText("Where are the photos?").fetchSemanticsNodes().isNotEmpty() }
             compose.waitUntil(5_000) { focusedHasText("Device folder") }
@@ -402,7 +402,7 @@ class MenuGermanRoboTest {
         compose.onNodeWithText("3 Fotos").assertExists()
         compose.onNodeWithText("Wird synchronisiert …").assertExists()
         compose.onNodeWithText("Zuletzt aktualisiert").assertExists()
-        compose.onNodeWithText("Album hinzufügen").performScrollTo().assertExists()
+        compose.onNodeWithText("Hinzufügen").performScrollTo().assertExists()
         compose.onNodeWithText("Family").performScrollTo()
         shot("overview-de")
 
@@ -414,7 +414,7 @@ class MenuGermanRoboTest {
         shot("album-photos-de")
         compose.onNodeWithContentDescription("Zurück").performClick()
 
-        waitForText("Album hinzufügen")
+        waitForText("Hinzufügen")
         compose.onNodeWithContentDescription("Einstellungen").performClick()
         waitForText("Wiedergabe")
         compose.onNodeWithText("Uhr und Fotoinfos").assertExists()
@@ -436,7 +436,7 @@ class MenuJapaneseRoboTest {
         WorkManagerTestInitHelper.initializeTestWorkManager(app)
         seedAlbums(app)
         compose.waitUntil(5_000) { compose.onAllNodesWithText("写真 3 枚").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("アルバムを追加").performScrollTo().assertExists()
+        compose.onNodeWithText("追加").performScrollTo().assertExists()
         compose.onNodeWithText("Family").performScrollTo()
         repeat(10) { Thread.sleep(50); compose.waitForIdle() }
         compose.activityRule.scenario.onActivity { screenshot(it.window.decorView, "overview-ja") }

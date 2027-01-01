@@ -52,7 +52,7 @@ class StandardEditionRoboTest {
         runBlocking { app.settings.update { it.copy(navButton = true) } }
         fun shown(text: String) = compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         ActivityScenario.launch(MenuActivity::class.java).use {
-            compose.waitUntil(5_000) { shown("Add album") }
+            compose.waitUntil(5_000) { shown("Add") }
             compose.onNodeWithContentDescription("Settings").performClick()
             compose.waitUntil(5_000) { shown("Playback") }
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Start-up"))

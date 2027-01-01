@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="empty_hint">Tocca lo schermo o premi OK o MENU sul telecomando per aprire gli album.</string>
-    <string name="open_albums">Album</string>
+    <string name="open_albums">Raccolta</string>
     <string name="album_empty_title">Ancora niente da mostrare</string>
     <string name="album_syncing">Download delle foto di «%1$s»…</string>
     <string name="album_no_items">L’album «%1$s» non ha ancora foto su questo dispositivo. Apri gli album per sincronizzarlo di nuovo o sceglierne un altro.</string>
@@ -75,7 +75,7 @@
     <string name="album_sort_updated">Aggiornati di recente</string>
     <string name="album_sort_updated_desc">Prima gli album con foto nuove</string>
     <string name="album_sort_added">Aggiunti di recente</string>
-    <string name="album_sort_added_desc">Prima gli album più nuovi</string>
+    <string name="album_sort_added_desc">Prima le più recenti</string>
     <string name="album_sort_name">Nome</string>
     <string name="album_sort_name_desc">Dalla A alla Z</string>
     <string name="album_sort_count">Più foto</string>
@@ -120,12 +120,12 @@
     <string name="resume_website">Riprendi il sito web</string>
     <string name="play_album">Riproduci album</string>
     <string name="welcome_title">Benvenuto in Better Frame</string>
-    <string name="welcome_body">Aggiungi un album per avviare una presentazione: una cartella di questo dispositivo, un link condiviso di Google Foto o iCloud, un server WebDAV o un feed JSON o RSS.</string>
+    <string name="welcome_body">Aggiungi un album o un sito web per riempire lo schermo: foto da una cartella, Google Foto, iCloud, WebDAV, JSON o RSS, oppure un calendario o una dashboard.</string>
     <string name="change_sorting">Cambia ordinamento</string>
     <string name="now_playing">In riproduzione</string>
     <string name="syncing">Sincronizzazione…</string>
     <string name="sync_failed">Sync non riuscita</string>
-    <string name="add_album">Aggiungi album</string>
+    <string name="add">Aggiungi</string>
     <string name="no_photos_yet">Ancora nessuna foto</string>
     <plurals name="count_photos">
         <item quantity="one">%s foto</item>
@@ -487,7 +487,7 @@
     <string name="no_apps_found">Nessuna app trovata</string>
     <string name="app_open_failed">Impossibile aprire %1$s</string>
     <!-- Websites -->
-    <string name="section_albums">Album</string>
+    <string name="section_library">Raccolta</string>
     <string name="section_websites">Siti web</string>
     <string name="add_website">Aggiungi sito web</string>
     <string name="edit_website">Modifica sito web</string>
@@ -581,4 +581,6 @@
     <string name="countdown_retry">Nuovo tentativo tra %1$d s</string>
     <string name="countdown_sleep">Timer di spegnimento tra %1$d s</string>
     <string name="countdown_night">Modalità notte tra %1$d s</string>
+    <string name="site_added">Aggiunto</string>
+    <string name="website_description">Un calendario, una dashboard o file HTML su questo dispositivo</string>
 </resources>

@@ -1,8 +1,9 @@
 # Websites
 
 Besides albums, Better Frame can show a website in fullscreen: a calendar, a dashboard, or your own HTML page.
-Add one under **Websites** on the overview. Like an album, the one you opened last comes back with **Resume** and
-starts when the device turns on.
+Add one with **Add → Website** on the overview, where it sits in the library next to your albums. Like an album, the
+one you opened last comes back with **Resume** and starts when the device turns on. Its page has the button to open it
+and all its settings, which are saved as you change them.
 
 The source can be
 

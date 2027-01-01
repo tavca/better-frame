@@ -227,7 +227,7 @@ class NavButtonSettingsRoboTest {
 
     private fun inStartup(block: (ActivityScenario<MenuActivity>) -> Unit) {
         ActivityScenario.launch(MenuActivity::class.java).use { sc ->
-            compose.waitUntil(5_000) { shown("Add album") }
+            compose.waitUntil(5_000) { shown("Add") }
             compose.onNodeWithContentDescription("Settings").performClick()
             compose.waitUntil(5_000) { shown("Playback") }
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Start-up"))

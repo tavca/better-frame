@@ -120,9 +120,9 @@ class SlideshowRoboTest {
                 root.dispatchTouchEvent(android.view.MotionEvent.obtain(down, down, android.view.MotionEvent.ACTION_DOWN, 400f, 200f, 0))
                 root.dispatchTouchEvent(android.view.MotionEvent.obtain(down, down + 50, android.view.MotionEvent.ACTION_UP, 400f, 200f, 0))
                 advanceClock(400)
-                waitUntil { texts(act).any { it == "Albums" } }
+                waitUntil { texts(act).any { it == "Library" } }
                 screenshot(act.window.decorView, "slideshow-controls")
-                val albums = (act.window.decorView as ViewGroup).find(android.widget.Button::class.java).first { it.isShown && it.text == "Albums" }
+                val albums = (act.window.decorView as ViewGroup).find(android.widget.Button::class.java).first { it.isShown && it.text == "Library" }
                 albums.performClick()
                 assertEquals(MenuActivity::class.java.name, shadowOf(act).nextStartedActivity.component!!.className)
             }

@@ -2,16 +2,9 @@ package io.github.tavca.betterframe.settings
 
 import android.content.res.Configuration
 import android.content.res.Resources
-import android.graphics.BitmapFactory
 import android.net.Uri
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import io.github.tavca.betterframe.data.SiteEntity
 import io.github.tavca.betterframe.data.SiteKind
-import io.github.tavca.betterframe.web.WebsiteActivity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -87,6 +80,36 @@ fun sortAlbums(albums: List<AlbumWithCount>, sort: AlbumSort): List<AlbumWithCou
     }
 }
 
+/** One tile of the library: an album or a website. */
+sealed interface LibraryItem {
+    val key: String
+    val name: String
+
+    data class Album(val album: AlbumWithCount) : LibraryItem {
+        override val key get() = "album${album.album.id}"
+        override val name get() = album.album.name
+    }
+
+    data class Site(val site: SiteEntity) : LibraryItem {
+        override val key get() = "site${site.id}"
+        override val name get() = site.name
+    }
+}
+
+/** Albums and websites in one order. A website has no photos: it counts as updated when it was added. */
+fun sortLibrary(albums: List<AlbumWithCount>, sites: List<SiteEntity>, sort: AlbumSort): List<LibraryItem> {
+    val items = albums.map { LibraryItem.Album(it) } + sites.map { LibraryItem.Site(it) }
+    val byName = compareBy<LibraryItem, String>(String.CASE_INSENSITIVE_ORDER) { it.name }
+    fun newestFirst(key: (LibraryItem) -> Long) = items.sortedWith(compareByDescending<LibraryItem> { key(it) }.then(byName))
+    return when (sort) {
+        AlbumSort.UPDATED -> newestFirst { if (it is LibraryItem.Album) it.album.latest else (it as LibraryItem.Site).site.createdAt }
+        AlbumSort.ADDED -> newestFirst { if (it is LibraryItem.Album) it.album.album.createdAt else (it as LibraryItem.Site).site.createdAt }
+        AlbumSort.NAME -> items.sortedWith(byName)
+        // Websites come after every album, also the empty ones.
+        AlbumSort.COUNT -> newestFirst { if (it is LibraryItem.Album) it.album.itemCount.toLong() else -1L }
+    }
+}
+
 /** "248 photos", "1,032 photos · 14 videos", "No photos yet" (null when there are no items, if [empty] is null). */
 fun countText(res: Resources, items: Int, videos: Int, empty: String? = res.getString(R.string.no_photos_yet)): String? {
     val nf = NumberFormat.getIntegerInstance()
@@ -119,16 +142,23 @@ fun OverviewScreen(nav: NavHostController) {
     val (s, update) = rememberSettings()
     val albums by remember { app.db.albums().observeWithCounts() }.collectAsStateWithLifecycle(initialValue = null)
     val sort = s?.albumSort ?: AlbumSort.UPDATED
-    val sorted = remember(albums, sort) { albums?.let { sortAlbums(it, sort) } }
     val sites by remember { app.db.sites().observeAll() }.collectAsStateWithLifecycle(initialValue = null)
+    val sorted = remember(albums, sites, sort) {
+        val a = albums
+        val w = sites
+        if (a == null || w == null) null else sortLibrary(a, w, sort)
+    }
     val currentSite = s?.currentSiteId ?: 0L
     val currentId = if (currentSite == 0L) s?.currentAlbumId ?: 0L else 0L
     val resumable = s?.let { canResume(it, albums, sites) } == true
     val blocked = app.startGuard.blocked
     val resumeLabel = stringResource(if (currentSite != 0L) R.string.resume_website else R.string.resume_slideshow)
     val first = rememberInitialFocus()
-    val focusSite = currentSite.takeIf { id -> sites?.any { it.id == id } == true }
-    val focusTarget = sorted?.takeIf { focusSite == null }?.let { list -> list.firstOrNull { it.album.id == currentId } ?: list.firstOrNull() }?.album?.id
+    fun playing(item: LibraryItem) = when (item) {
+        is LibraryItem.Album -> item.album.album.id == currentId
+        is LibraryItem.Site -> item.site.id == currentSite
+    }
+    val focusKey = sorted?.let { list -> list.firstOrNull(::playing) ?: list.firstOrNull() }?.key
     val tv = isTelevision()
     val wide = isWide()
     val context = LocalContext.current
@@ -166,8 +196,6 @@ fun OverviewScreen(nav: NavHostController) {
         },
     ) { padding ->
         val list = sorted ?: return@Scaffold
-        val siteList = sites ?: return@Scaffold
-        val empty = list.isEmpty() && siteList.isEmpty()
         val minCell: Dp = when {
             tv -> 180.dp
             wide -> 200.dp
@@ -184,28 +212,21 @@ fun OverviewScreen(nav: NavHostController) {
                 UpdateCard { nav.navigate("updates") }
             }
             if (blocked) item(span = { GridItemSpan(maxLineSpan) }, key = "safety") { SafetyCard() }
-            if (empty) item(span = { GridItemSpan(maxLineSpan) }, key = "welcome") { WelcomeCard() }
-            item(span = { GridItemSpan(maxLineSpan) }, key = "albums") { SectionHeader(stringResource(R.string.section_albums)) }
+            if (list.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }, key = "welcome") { WelcomeCard() }
+            item(span = { GridItemSpan(maxLineSpan) }, key = "library") { SectionHeader(stringResource(R.string.section_library)) }
             if (list.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }, key = "header") {
                 SortChip(sort) { chosen -> update { it.copy(albumSort = chosen) } }
             }
-            items(list, key = { it.album.id }) { a ->
-                AlbumCard(
-                    a,
-                    playing = a.album.id == currentId,
-                    focusRequester = if (a.album.id == focusTarget) first else null,
-                ) { nav.navigate("album/${a.album.id}") }
-            }
-            item(key = "add") {
-                AddTile(stringResource(R.string.add_album), if (list.isEmpty() && focusSite == null) first else null) { nav.navigate("add") }
-            }
-            item(span = { GridItemSpan(maxLineSpan) }, key = "websites") { SectionHeader(stringResource(R.string.section_websites)) }
-            items(siteList, key = { "site${it.id}" }) { site ->
-                SiteCard(site, playing = site.id == currentSite, focusRequester = if (site.id == focusSite) first else null) {
-                    nav.navigate("site/${site.id}")
+            items(list, key = { it.key }) { item ->
+                val focus = first.takeIf { item.key == focusKey }
+                when (item) {
+                    is LibraryItem.Album -> AlbumCard(item.album, playing(item), focus) { nav.navigate("album/${item.album.album.id}") }
+                    is LibraryItem.Site -> SiteCard(item.site, playing(item), focus) { nav.navigate("site/${item.site.id}") }
                 }
             }
-            item(key = "addSite") { AddTile(stringResource(R.string.add_website), null) { nav.navigate("siteEdit/0") } }
+            item(key = "add") {
+                AddTile(stringResource(R.string.add), if (list.isEmpty()) first else null) { nav.navigate("add") }
+            }
         }
     }
 }
@@ -335,11 +356,7 @@ private fun SafetyCard() {
 @Composable
 private fun SiteCard(site: SiteEntity, playing: Boolean, focusRequester: FocusRequester?, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    val context = LocalContext.current
-    var icon by remember(site.id) { mutableStateOf<ImageBitmap?>(null) }
-    LaunchedEffect(site.id) {
-        icon = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(WebsiteActivity.iconFile(context, site.id).path)?.asImageBitmap() }
-    }
+    val icon = rememberSiteIcon(site)
     var mod = Modifier.fillMaxWidth()
     if (focusRequester != null) mod = mod.focusRequester(focusRequester)
     Surface(
@@ -352,8 +369,7 @@ private fun SiteCard(site: SiteEntity, playing: Boolean, focusRequester: FocusRe
                 Modifier.fillMaxWidth().aspectRatio(4f / 3f).background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
-                val image = icon
-                if (image != null) Image(image, contentDescription = null, modifier = Modifier.size(64.dp))
+                if (icon != null) Image(icon, contentDescription = null, modifier = Modifier.size(64.dp))
                 else Icon(painterResource(R.drawable.ic_globe), contentDescription = null, tint = MaterialTheme.colorScheme.outline,
                     modifier = Modifier.size(40.dp))
                 if (playing) NowPlaying(Modifier.align(Alignment.BottomStart))

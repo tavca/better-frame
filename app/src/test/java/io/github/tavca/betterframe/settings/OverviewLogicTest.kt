@@ -2,6 +2,8 @@ package io.github.tavca.betterframe.settings
 
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumSort
+import io.github.tavca.betterframe.data.SiteEntity
+import io.github.tavca.betterframe.data.SiteKind
 import io.github.tavca.betterframe.data.AlbumType
 import io.github.tavca.betterframe.data.AlbumWithCount
 import io.github.tavca.betterframe.data.MediaEntity
@@ -94,5 +96,16 @@ class OverviewLogicTest {
         }
         assertEquals("Dezember 2025", header("de"))
         assertEquals("2025年12月", header("ja"))
+    }
+
+    @Test
+    fun websitesAreSortedAmongTheAlbums() {
+        val site = SiteEntity(id = 1, name = "aaa calendar", kind = SiteKind.WEB, address = "https://example.com", createdAt = Long.MAX_VALUE)
+        fun names(sort: AlbumSort) = sortLibrary(albums, listOf(site), sort).map { it.name }
+        assertEquals("aaa calendar", names(AlbumSort.NAME).first())
+        assertEquals("aaa calendar", names(AlbumSort.ADDED).first())
+        assertEquals("aaa calendar", names(AlbumSort.UPDATED).first())
+        assertEquals("aaa calendar", names(AlbumSort.COUNT).last())
+        assertEquals(sortAlbums(albums, AlbumSort.NAME).map { it.album.name }, names(AlbumSort.NAME).drop(1))
     }
 }

@@ -207,7 +207,12 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null, initial: AppSettings
                 Gate { SiteScreen(entry.arguments!!.getLong("id"), nav, back) }
             }
             composable("siteEdit/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
-                Gate(true) { SiteEditor(entry.arguments!!.getLong("id"), back) }
+                Gate(true) {
+                    SiteEditor(entry.arguments!!.getLong("id"), back) { added ->
+                        // A new website: its page takes the form's place.
+                        nav.navigate("site/$added") { popUpTo("siteEdit/{id}") { inclusive = true } }
+                    }
+                }
             }
             composable("apps") { Gate { AppsScreen(back) } }
             composable("settings") { Gate(true) { SettingsHomeScreen(nav, back) } }

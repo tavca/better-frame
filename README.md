@@ -124,7 +124,7 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 
 ## Websites
 
-Add a website under **Websites** on the overview to show it in fullscreen. To leave it, use the corner button, hold
+Add a website with **Add → Website** on the overview to show it in fullscreen. To leave it, use the corner button, hold
 the screen or OK for 2 seconds, or press Back. If all else fails, restart the app or device 4 times within 30
 minutes. [More about websites](docs/websites.md).
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="empty_hint">画面をタップするか、リモコンの OK または MENU を押してアルバムを開きます。</string>
-    <string name="open_albums">アルバム</string>
+    <string name="open_albums">ライブラリ</string>
     <string name="album_empty_title">まだ表示するものがありません</string>
     <string name="album_syncing">「%1$s」の写真をダウンロード中…</string>
     <string name="album_no_items">アルバム「%1$s」の写真はまだこの端末にありません。アルバムを開いて再同期するか、別のアルバムを選んでください。</string>
@@ -69,7 +69,7 @@
     <string name="album_sort_updated">最近更新</string>
     <string name="album_sort_updated_desc">新しい写真があるアルバムが先</string>
     <string name="album_sort_added">最近追加</string>
-    <string name="album_sort_added_desc">新しいアルバムが先</string>
+    <string name="album_sort_added_desc">新しい順</string>
     <string name="album_sort_name">名前</string>
     <string name="album_sort_name_desc">A から Z</string>
     <string name="album_sort_count">写真の多い順</string>
@@ -114,12 +114,12 @@
     <string name="resume_website">ウェブサイトに戻る</string>
     <string name="play_album">アルバムを再生</string>
     <string name="welcome_title">Better Frame へようこそ</string>
-    <string name="welcome_body">アルバムを追加してスライドショーを始めましょう。この端末のフォルダ、Google フォトや iCloud の共有リンク、WebDAV サーバー、JSON や RSS フィードを使えます。</string>
+    <string name="welcome_body">アルバムかウェブサイトを追加して画面に表示しましょう。フォルダー、Google フォト、iCloud、WebDAV、JSON、RSS の写真や、カレンダー、ダッシュボードを表示できます。</string>
     <string name="change_sorting">並べ替えを変更</string>
     <string name="now_playing">再生中</string>
     <string name="syncing">同期中…</string>
     <string name="sync_failed">同期に失敗しました</string>
-    <string name="add_album">アルバムを追加</string>
+    <string name="add">追加</string>
     <string name="no_photos_yet">写真はまだありません</string>
     <plurals name="count_photos">
         <item quantity="other">写真 %s 枚</item>
@@ -471,7 +471,7 @@
     <string name="no_apps_found">アプリが見つかりません</string>
     <string name="app_open_failed">%1$s を開けませんでした</string>
     <!-- Websites -->
-    <string name="section_albums">アルバム</string>
+    <string name="section_library">ライブラリ</string>
     <string name="section_websites">ウェブサイト</string>
     <string name="add_website">ウェブサイトを追加</string>
     <string name="edit_website">ウェブサイトを編集</string>
@@ -565,4 +565,6 @@
     <string name="countdown_retry">%1$d 秒後に再試行します</string>
     <string name="countdown_sleep">スリープタイマーまで %1$d 秒</string>
     <string name="countdown_night">夜間スケジュールまで %1$d 秒</string>
+    <string name="site_added">追加日</string>
+    <string name="website_description">カレンダー、ダッシュボード、この端末のHTMLファイル</string>
 </resources>

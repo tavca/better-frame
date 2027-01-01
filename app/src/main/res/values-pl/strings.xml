@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="empty_hint">Dotknij ekranu albo naciśnij OK lub MENU na pilocie, aby otworzyć albumy.</string>
-    <string name="open_albums">Albumy</string>
+    <string name="open_albums">Biblioteka</string>
     <string name="album_empty_title">Na razie nie ma nic do pokazania</string>
     <string name="album_syncing">Pobieranie zdjęć z albumu „%1$s”…</string>
     <string name="album_no_items">Album „%1$s” nie ma jeszcze zdjęć na tym urządzeniu. Otwórz albumy, aby go ponownie zsynchronizować lub wybrać inny.</string>
@@ -78,7 +78,7 @@
     <string name="album_sort_updated">Ostatnio zaktualizowane</string>
     <string name="album_sort_updated_desc">Najpierw albumy z nowymi zdjęciami</string>
     <string name="album_sort_added">Ostatnio dodane</string>
-    <string name="album_sort_added_desc">Najpierw najnowsze albumy</string>
+    <string name="album_sort_added_desc">Najnowsze najpierw</string>
     <string name="album_sort_name">Nazwa</string>
     <string name="album_sort_name_desc">Od A do Z</string>
     <string name="album_sort_count">Najwięcej zdjęć</string>
@@ -123,12 +123,12 @@
     <string name="resume_website">Wznów stronę</string>
     <string name="play_album">Odtwórz album</string>
     <string name="welcome_title">Witaj w Better Frame</string>
-    <string name="welcome_body">Dodaj album, aby rozpocząć pokaz slajdów: folder na tym urządzeniu, udostępniony link Zdjęć Google lub iCloud, serwer WebDAV albo kanał JSON lub RSS.</string>
+    <string name="welcome_body">Dodaj album lub stronę, aby wypełnić ekran: zdjęcia z folderu, Zdjęć Google, iCloud, WebDAV, JSON lub RSS albo kalendarz czy pulpit.</string>
     <string name="change_sorting">Zmień sortowanie</string>
     <string name="now_playing">Odtwarzany</string>
     <string name="syncing">Synchronizowanie…</string>
     <string name="sync_failed">Błąd synchronizacji</string>
-    <string name="add_album">Dodaj album</string>
+    <string name="add">Dodaj</string>
     <string name="no_photos_yet">Brak zdjęć</string>
     <plurals name="count_photos">
         <item quantity="one">%s zdjęcie</item>
@@ -495,7 +495,7 @@
     <string name="no_apps_found">Nie znaleziono aplikacji</string>
     <string name="app_open_failed">Nie udało się otworzyć: %1$s</string>
     <!-- Websites -->
-    <string name="section_albums">Albumy</string>
+    <string name="section_library">Biblioteka</string>
     <string name="section_websites">Strony internetowe</string>
     <string name="add_website">Dodaj stronę</string>
     <string name="edit_website">Edytuj stronę</string>
@@ -589,4 +589,6 @@
     <string name="countdown_retry">Ponowna próba za %1$d s</string>
     <string name="countdown_sleep">Wyłącznik czasowy za %1$d s</string>
     <string name="countdown_night">Tryb nocny za %1$d s</string>
+    <string name="site_added">Dodano</string>
+    <string name="website_description">Kalendarz, pulpit lub pliki HTML na tym urządzeniu</string>
 </resources>

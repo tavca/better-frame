@@ -195,7 +195,7 @@ class ReadmeScreenshots {
                 root.dispatchTouchEvent(MotionEvent.obtain(down, down, MotionEvent.ACTION_DOWN, 900f, 500f, 0))
                 root.dispatchTouchEvent(MotionEvent.obtain(down, down + 50, MotionEvent.ACTION_UP, 900f, 500f, 0))
                 advanceClock(400)
-                waitUntil { decor.find(TextView::class.java).any { it.isShown && it.text == "Albums" } }
+                waitUntil { decor.find(TextView::class.java).any { it.isShown && it.text == "Library" } }
                 screenshot(decor, "readme-slideshow-controls")
             }
         }

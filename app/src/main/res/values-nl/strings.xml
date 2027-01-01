@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="empty_hint">Tik op het scherm of druk op OK of MENU op de afstandsbediening om de albums te openen.</string>
-    <string name="open_albums">Albums</string>
+    <string name="open_albums">Bibliotheek</string>
     <string name="album_empty_title">Nog niets te tonen</string>
     <string name="album_syncing">Foto’s voor ‘%1$s’ worden gedownload…</string>
     <string name="album_no_items">Het album ‘%1$s’ heeft nog geen foto’s op dit apparaat. Open de albums om het opnieuw te synchroniseren of kies een ander.</string>
@@ -72,7 +72,7 @@
     <string name="album_sort_updated">Recent bijgewerkt</string>
     <string name="album_sort_updated_desc">Albums met nieuwe foto’s eerst</string>
     <string name="album_sort_added">Recent toegevoegd</string>
-    <string name="album_sort_added_desc">Nieuwste albums eerst</string>
+    <string name="album_sort_added_desc">Nieuwste eerst</string>
     <string name="album_sort_name">Naam</string>
     <string name="album_sort_name_desc">A tot Z</string>
     <string name="album_sort_count">Meeste foto’s</string>
@@ -117,12 +117,12 @@
     <string name="resume_website">Website hervatten</string>
     <string name="play_album">Album afspelen</string>
     <string name="welcome_title">Welkom bij Better Frame</string>
-    <string name="welcome_body">Voeg een album toe om een diavoorstelling te starten: een map op dit apparaat, een gedeelde Google Foto’s- of iCloud-link, een WebDAV-server, of een JSON- of RSS-feed.</string>
+    <string name="welcome_body">Voeg een album of website toe om het scherm te vullen: foto’s uit een map, Google Foto’s, iCloud, WebDAV, JSON of RSS, of een agenda of dashboard.</string>
     <string name="change_sorting">Sortering wijzigen</string>
     <string name="now_playing">Wordt afgespeeld</string>
     <string name="syncing">Synchroniseren…</string>
     <string name="sync_failed">Synchronisatie mislukt</string>
-    <string name="add_album">Album toevoegen</string>
+    <string name="add">Toevoegen</string>
     <string name="no_photos_yet">Nog geen foto’s</string>
     <plurals name="count_photos">
         <item quantity="one">%s foto</item>
@@ -479,7 +479,7 @@
     <string name="no_apps_found">Geen apps gevonden</string>
     <string name="app_open_failed">Kan %1$s niet openen</string>
     <!-- Websites -->
-    <string name="section_albums">Albums</string>
+    <string name="section_library">Bibliotheek</string>
     <string name="section_websites">Websites</string>
     <string name="add_website">Website toevoegen</string>
     <string name="edit_website">Website bewerken</string>
@@ -573,4 +573,6 @@
     <string name="countdown_retry">Nieuwe poging over %1$d s</string>
     <string name="countdown_sleep">Slaaptimer over %1$d s</string>
     <string name="countdown_night">Nachtschema over %1$d s</string>
+    <string name="site_added">Toegevoegd</string>
+    <string name="website_description">Een agenda, een dashboard of HTML-bestanden op dit apparaat</string>
 </resources>

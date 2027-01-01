@@ -4,7 +4,7 @@
 
     <!-- Slideshow -->
     <string name="empty_hint">Tap the screen, or press OK or MENU on your remote, to open the albums.</string>
-    <string name="open_albums">Albums</string>
+    <string name="open_albums">Library</string>
     <string name="album_empty_title">Nothing to show yet</string>
     <string name="album_syncing">Downloading photos for \"%1$s\"…</string>
     <string name="album_no_items">The album \"%1$s\" has no photos on this device yet. Open the albums to sync it again or choose another one.</string>
@@ -81,7 +81,7 @@
     <string name="album_sort_updated">Recently updated</string>
     <string name="album_sort_updated_desc">Albums with new photos first</string>
     <string name="album_sort_added">Recently added</string>
-    <string name="album_sort_added_desc">Newest albums first</string>
+    <string name="album_sort_added_desc">Newest first</string>
     <string name="album_sort_name">Name</string>
     <string name="album_sort_name_desc">A to Z</string>
     <string name="album_sort_count">Most photos</string>
@@ -133,12 +133,12 @@
     <string name="resume_website">Resume website</string>
     <string name="play_album">Play album</string>
     <string name="welcome_title">Welcome to Better Frame</string>
-    <string name="welcome_body">Add an album to start a slideshow: a folder on this device, a Google Photos or iCloud shared link, a WebDAV server, or a JSON or RSS feed.</string>
+    <string name="welcome_body">Add an album or a website to fill the screen: photos from a folder, Google Photos, iCloud, WebDAV, JSON or RSS, or a calendar or dashboard.</string>
     <string name="change_sorting">Change sorting</string>
     <string name="now_playing">Now playing</string>
     <string name="syncing">Syncing…</string>
     <string name="sync_failed">Sync failed</string>
-    <string name="add_album">Add album</string>
+    <string name="add">Add</string>
     <string name="no_photos_yet">No photos yet</string>
     <plurals name="count_photos">
         <item quantity="one">%s photo</item>
@@ -511,7 +511,7 @@
     <string name="app_open_failed">Could not open %1$s</string>
 
     <!-- Websites -->
-    <string name="section_albums">Albums</string>
+    <string name="section_library">Library</string>
     <string name="section_websites">Websites</string>
     <string name="add_website">Add website</string>
     <string name="edit_website">Edit website</string>
@@ -605,4 +605,6 @@
     <string name="countdown_retry">Trying again in %1$d s</string>
     <string name="countdown_sleep">Sleep timer in %1$d s</string>
     <string name="countdown_night">Night mode in %1$d s</string>
+    <string name="site_added">Added</string>
+    <string name="website_description">A calendar, a dashboard or HTML files on this device</string>
 </resources>
