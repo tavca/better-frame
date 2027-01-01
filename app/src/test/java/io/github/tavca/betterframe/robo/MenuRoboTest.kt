@@ -159,6 +159,7 @@ class MenuRoboTest {
 
     @Test
     fun addJsonAlbum() {
+        waitForText("Add album")
         compose.onNodeWithText("Add album").performClick()
         compose.onNodeWithText("JSON feed").performClick()
         compose.onNodeWithText("Link").performTextInput("https://example.com/photos.json")

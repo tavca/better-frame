@@ -117,12 +117,13 @@ class MenuActivity : ComponentActivity() {
             app.updater.startInstall()
         }
         // The theme is needed for the first frame: read it now (a small file) so dark mode does not flash light.
-        val initialTheme = runBlocking { withTimeoutOrNull(500) { app.settings.current() } } ?: AppSettings()
+        val initial = runBlocking { withTimeoutOrNull(500) { app.settings.current() } }
+        val initialTheme = initial ?: AppSettings()
         setContent {
             val theme by app.settings.settings.collectAsStateWithLifecycle(initialTheme)
             BetterFrameTheme(theme.themeMode, theme.accent) {
                 CompositionLocalProvider(LocalApp provides app, LocalPlay provides play, LocalSession provides session) {
-                    MenuNav(onClose = { finish() }, openRoute = route.takeIf { savedInstanceState == null })
+                    MenuNav(onClose = { finish() }, openRoute = route.takeIf { savedInstanceState == null }, initial = initial)
                 }
             }
         }
@@ -150,7 +151,7 @@ fun rememberSettings(): Pair<AppSettings?, ((AppSettings) -> AppSettings) -> Uni
 }
 
 @Composable
-fun MenuNav(onClose: () -> Unit, openRoute: String? = null) {
+fun MenuNav(onClose: () -> Unit, openRoute: String? = null, initial: AppSettings? = null) {
     val nav = rememberNavController()
     val back: () -> Unit = { if (!nav.popBackStack()) onClose() }
     LaunchedEffect(openRoute) {
@@ -159,10 +160,11 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null) {
     val app = LocalApp.current
     val play = LocalPlay.current
     val session = LocalSession.current
-    val (s, _) = rememberSettings()
+    // Known from the start, so the lock does not hold back the first frame. Never defaults: those are unlocked.
+    val s by app.settings.settings.collectAsStateWithLifecycle(initialValue = initial)
     val albums by remember { app.db.albums().observeWithCounts() }.collectAsStateWithLifecycle(initialValue = null)
     val sites by remember { app.db.sites().observeAll() }.collectAsStateWithLifecycle(initialValue = null)
-    val canResume = s != null && !app.startGuard.blocked && canResume(s, albums, sites)
+    val canResume = s?.let { !app.startGuard.blocked && canResume(it, albums, sites) } == true
     val updatePhase by app.updater.phase.collectAsStateWithLifecycle()
 
     /** A screen that needs the PIN, if the lock asks for it. */
