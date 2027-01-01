@@ -2,6 +2,7 @@ package io.github.tavca.betterframe.web
 
 import io.github.tavca.betterframe.data.SiteConfig
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -24,6 +25,9 @@ class PageFunctionsTest {
         override fun setVolume(value: Float) { calls += "volume $value" }
         override fun deviceInfo() = JsonObject(mapOf("online" to JsonPrimitive(true)))
         override fun setOrientation(orientation: String) = orientation == "auto"
+        override suspend fun apps() = JsonArray(listOf(JsonPrimitive("one")))
+        override suspend fun appIcon(id: String, size: Int) = if (id == "nope") null else "icon $id $size"
+        override suspend fun launchApp(id: String) = (id != "nope").also { calls += "launch $id" }
     }
 
     private val host = Host()
@@ -34,12 +38,14 @@ class PageFunctionsTest {
     private val everything = SiteConfig(
         exitScript = true, allowControl = true, allowBrightness = true, allowScreen = true,
         allowSound = true, allowDeviceInfo = true, allowOrientation = true,
+        allowAppList = true, allowAppLaunch = true,
     )
 
     @Test
     fun nothingWorksUntilItIsTurnedOn() {
         listOf("exit", "playSlideshow", "openWebsite", "reload", "getBrightness", "setBrightness", "keepScreenOn", "blackScreen",
-            "getVolume", "setVolume", "deviceInfo", "setOrientation").forEach {
+            "getVolume", "setVolume", "deviceInfo", "setOrientation",
+            "getApps", "getAppIcon", "launchApp").forEach {
             val reply = call(SiteConfig(), it, """["x"]""")
             assertTrue("$it: $reply", reply.contains("\"ok\":false"))
         }
@@ -64,6 +70,20 @@ class PageFunctionsTest {
         assertTrue(call(everything, "playSlideshow", """["nope"]""").contains("No such album"))
         assertTrue(call(everything, "format").contains("Unknown function"))
         assertEquals("""{"id":7,"ok":true,"result":0.5}""", call(everything, "getVolume"))
+    }
+
+    @Test
+    fun appsAreListedShownAndOpened() {
+        assertEquals("""{"id":7,"ok":true,"result":["one"]}""", call(everything, "getApps"))
+        assertTrue(call(everything, "getAppIcon", """["a/b"]""").contains("icon a/b 96"))
+        assertTrue(call(everything, "getAppIcon", """["a/b",9999]""").contains("icon a/b 512"))
+        assertTrue(call(everything, "getAppIcon", """["nope"]""").contains("No such app"))
+        assertTrue(call(everything, "launchApp").contains("needs the id"))
+        assertTrue(call(everything, "launchApp", """["nope"]""").contains("No such app"))
+        // Seeing the apps does not allow opening them.
+        assertTrue(call(SiteConfig(allowAppList = true), "launchApp", """["a/b"]""").contains("not turned on"))
+        assertTrue(call(everything, "launchApp", """["a/b"]""").contains("\"ok\":true"))
+        assertEquals(listOf("launch nope", "launch a/b"), host.calls)
     }
 
     @Test

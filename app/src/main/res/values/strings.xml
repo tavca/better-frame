@@ -556,6 +556,9 @@
     <string name="allow_device">Device information</string>
     <string name="allow_device_summary">Battery, charging, network, model</string>
     <string name="allow_orientation">Screen orientation</string>
+    <string name="allow_app_list">List installed apps</string>
+    <string name="allow_app_list_summary">The website sees their names, versions and icons</string>
+    <string name="allow_app_launch">Open apps</string>
     <string name="section_script">Own script</string>
     <string name="own_script">Run your own JavaScript</string>
     <string name="own_script_summary">After each page of this website has loaded</string>

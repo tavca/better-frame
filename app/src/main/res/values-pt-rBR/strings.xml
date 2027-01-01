@@ -532,6 +532,9 @@
     <string name="allow_device">Informações do dispositivo</string>
     <string name="allow_device_summary">Bateria, carregamento, rede, modelo</string>
     <string name="allow_orientation">Orientação da tela</string>
+    <string name="allow_app_list">Listar os apps instalados</string>
+    <string name="allow_app_list_summary">O site vê os nomes, as versões e os ícones</string>
+    <string name="allow_app_launch">Abrir apps</string>
     <string name="section_script">Script próprio</string>
     <string name="own_script">Executar seu próprio JavaScript</string>
     <string name="own_script_summary">Depois que cada página deste site é carregada</string>

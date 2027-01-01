@@ -524,6 +524,9 @@
     <string name="allow_device">Geräteinformationen</string>
     <string name="allow_device_summary">Akku, Ladezustand, Netzwerk, Modell</string>
     <string name="allow_orientation">Bildschirmausrichtung</string>
+    <string name="allow_app_list">Installierte Apps auflisten</string>
+    <string name="allow_app_list_summary">Die Website sieht ihre Namen, Versionen und Symbole</string>
+    <string name="allow_app_launch">Apps öffnen</string>
     <string name="section_script">Eigenes Skript</string>
     <string name="own_script">Eigenes JavaScript ausführen</string>
     <string name="own_script_summary">Nachdem eine Seite dieser Website geladen ist</string>

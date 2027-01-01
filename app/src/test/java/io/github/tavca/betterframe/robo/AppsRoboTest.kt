@@ -54,7 +54,7 @@ private fun turnOnHomeMode() = app.packageManager.setComponentEnabledSetting(
 )
 
 /** Installs a fake app with one activity that has the given launcher categories. */
-private fun install(pkg: String, label: String, color: Int, vararg categories: String, settings: Boolean = false) {
+internal fun install(pkg: String, label: String, color: Int, vararg categories: String, settings: Boolean = false) {
     val component = ComponentName(pkg, "$pkg.Main")
     val info = ApplicationInfo().apply {
         packageName = pkg

@@ -516,6 +516,9 @@
     <string name="allow_device">设备信息</string>
     <string name="allow_device_summary">电池、充电、网络、型号</string>
     <string name="allow_orientation">屏幕方向</string>
+    <string name="allow_app_list">列出已安装的应用</string>
+    <string name="allow_app_list_summary">网站可以看到它们的名称、版本和图标</string>
+    <string name="allow_app_launch">打开应用</string>
     <string name="section_script">自定义脚本</string>
     <string name="own_script">运行你自己的 JavaScript</string>
     <string name="own_script_summary">在此网站的每个页面加载完成后</string>

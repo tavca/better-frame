@@ -27,6 +27,11 @@ interface PageHost {
     fun setVolume(value: Float)
     fun deviceInfo(): JsonObject
     fun setOrientation(orientation: String): Boolean
+    suspend fun apps(): JsonArray
+    /** The app's icon as a data URL, or null if there is no such app. */
+    suspend fun appIcon(id: String, size: Int): String?
+    /** False if there is no such app; throws [PageError] if it cannot be opened now. */
+    suspend fun launchApp(id: String): Boolean
 }
 
 class PageError(message: String) : Exception(message)
@@ -56,6 +61,7 @@ class PageFunctions(private val config: SiteConfig, private val host: PageHost) 
             ?: throw PageError("$method needs a number from 0 to 1")
         fun flag() = arg()?.booleanOrNull ?: throw PageError("$method needs true or false")
         fun text() = arg()?.contentOrNull ?: throw PageError("$method needs a name")
+        fun app() = arg()?.contentOrNull ?: throw PageError("$method needs the id of an app")
         fun need(allowed: Boolean) {
             if (!allowed) throw PageError("$method is not turned on for this website")
         }
@@ -83,8 +89,22 @@ class PageFunctions(private val config: SiteConfig, private val host: PageHost) 
                 need(config.allowOrientation)
                 if (!host.setOrientation(text())) throw PageError("Use auto, landscape or portrait")
             }
+            "getApps" -> { need(config.allowAppList); return host.apps() }
+            "getAppIcon" -> {
+                need(config.allowAppList)
+                val size = (args.getOrNull(1) as? JsonPrimitive)?.takeIf { !it.isString }?.doubleOrNull?.toInt()
+                return JsonPrimitive(host.appIcon(app(), (size ?: ICON_SIZE).coerceIn(16, 512)) ?: throw PageError("No such app"))
+            }
+            "launchApp" -> {
+                need(config.allowAppLaunch)
+                if (!host.launchApp(app())) throw PageError("No such app")
+            }
             else -> throw PageError("Unknown function $method")
         }
         return JsonNull
+    }
+
+    private companion object {
+        const val ICON_SIZE = 96
     }
 }

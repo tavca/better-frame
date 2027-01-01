@@ -55,6 +55,9 @@ data class SiteConfig(
     val allowSound: Boolean = false,
     val allowDeviceInfo: Boolean = false,
     val allowOrientation: Boolean = false,
+    /** See which apps are installed, with their icons. */
+    val allowAppList: Boolean = false,
+    val allowAppLaunch: Boolean = false,
 
     // The user's own script, run after the page has loaded
     val scriptEnabled: Boolean = false,
@@ -65,7 +68,8 @@ data class SiteConfig(
 
     /** Whether the page gets the betterFrame object at all. */
     val hasFunctions: Boolean
-        get() = exitScript || allowControl || allowBrightness || allowScreen || allowSound || allowDeviceInfo || allowOrientation
+        get() = exitScript || allowControl || allowBrightness || allowScreen || allowSound || allowDeviceInfo || allowOrientation ||
+            allowAppList || allowAppLaunch
 
     fun encode(): String = json.encodeToString(serializer(), this)
 

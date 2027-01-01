@@ -524,6 +524,9 @@
     <string name="allow_device">Apparaatinformatie</string>
     <string name="allow_device_summary">Batterij, opladen, netwerk, model</string>
     <string name="allow_orientation">Schermstand</string>
+    <string name="allow_app_list">Geïnstalleerde apps opvragen</string>
+    <string name="allow_app_list_summary">De website ziet hun namen, versies en pictogrammen</string>
+    <string name="allow_app_launch">Apps openen</string>
     <string name="section_script">Eigen script</string>
     <string name="own_script">Je eigen JavaScript uitvoeren</string>
     <string name="own_script_summary">Nadat een pagina van deze website is geladen</string>

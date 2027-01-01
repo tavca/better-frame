@@ -53,6 +53,9 @@ the function is not turned on.
 | Volume | `getVolume()`, `setVolume(value)` | media volume, 0 to 1 |
 | Device information | `deviceInfo()` | `{ online, charging, battery, model, androidVersion }`; no `battery` without one |
 | Screen orientation | `setOrientation(o)` | `"auto"`, `"landscape"` or `"portrait"` |
+| List installed apps | `getApps()` | the apps on the device, see below |
+| | `getAppIcon(id, size?)` | the app's icon as a PNG data URL, 96 pixels unless you ask for 16 to 512 |
+| Open apps | `launchApp(id)` | open the app |
 
 On current Android versions `window.betterFrame` exists before the page's scripts run. On old WebViews it arrives
 a little later, with a `betterframeready` event:
@@ -63,6 +66,63 @@ function whenReady(run) {
   else window.addEventListener('betterframeready', run, { once: true });
 }
 ```
+
+## Apps: a launcher made of a web page
+
+With the two app functions a page can be the device's launcher. Make Better Frame the home screen
+(**Settings → Use as home screen**), leave the website open, and Home brings the page back.
+
+`getApps()` gives the device's settings first, then the other apps by name, each like this:
+
+```json
+{
+  "id": "com.example.player/com.example.player.MainActivity",
+  "name": "Player",
+  "packageName": "com.example.player",
+  "isSettings": false,
+  "version": "2.1",
+  "versionCode": 21,
+  "installedAt": 1767225600000,
+  "updatedAt": 1769904000000,
+  "system": false,
+  "category": "video"
+}
+```
+
+`category` is there only when the app declares one (Android 8 and later): `game`, `audio`, `video`, `image`,
+`social`, `news`, `maps` or `productivity`. `getAppIcon` and `launchApp` take the `id`, or a package name.
+Better Frame itself is not in the list.
+
+A small launcher, with both toggles on:
+
+```html
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 24px; background: #111; color: #eee; font: 16px sans-serif;
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px }
+  button { background: none; border: 0; color: inherit; font: inherit; padding: 12px }
+  img { display: block; width: 64px; height: 64px; margin: 0 auto 8px }
+</style>
+<body>
+<script>
+  async function show() {
+    for (const app of await betterFrame.getApps()) {
+      const button = document.createElement('button');
+      const icon = new Image();
+      button.append(icon, app.name);
+      button.onclick = () => betterFrame.launchApp(app.id);
+      document.body.append(button);
+      betterFrame.getAppIcon(app.id).then(url => icon.src = url);
+    }
+  }
+  if (window.betterFrame) show();
+  else window.addEventListener('betterframeready', show, { once: true });
+</script>
+```
+
+For a launcher you probably want to turn the ways to leave that you do not need off, the Back key first.
 
 ## Your own script
 

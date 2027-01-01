@@ -363,6 +363,9 @@ private fun LazyListScope.siteSettings(config: SiteConfig, change: (SiteConfig) 
     row("s12") { SwitchRow(stringResource(R.string.allow_device), stringResource(R.string.allow_device_summary), config.allowDeviceInfo) { change(config.copy(allowDeviceInfo = it)) } }
     row("s13") { SwitchRow(stringResource(R.string.allow_orientation), null, config.allowOrientation) { change(config.copy(allowOrientation = it)) } }
 
+    row("s19") { SwitchRow(stringResource(R.string.allow_app_list), stringResource(R.string.allow_app_list_summary), config.allowAppList) { change(config.copy(allowAppList = it)) } }
+    row("s20") { SwitchRow(stringResource(R.string.allow_app_launch), null, config.allowAppLaunch) { change(config.copy(allowAppLaunch = it)) } }
+
     row("s14") { SectionHeader(stringResource(R.string.section_script)) }
     row("s15") {
         SwitchRow(stringResource(R.string.own_script), stringResource(R.string.own_script_summary), config.scriptEnabled) { change(config.copy(scriptEnabled = it)) }

@@ -1,6 +1,11 @@
 package io.github.tavca.betterframe.robo
 
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.assertNull
 import android.database.sqlite.SQLiteDatabase
 import android.os.Looper
 import android.view.KeyEvent
@@ -179,6 +184,37 @@ class WebsiteRoboTest {
             touch(act, MotionEvent.ACTION_UP)
             advanceClock(500)
             assertEquals(null, warning())
+        }
+    }
+
+    @Test
+    fun aPageSeesAndOpensTheInstalledApps() {
+        install("com.example.weather", "Weather", 0xFF3F8AE0.toInt(), Intent.CATEGORY_LAUNCHER)
+        repeat(3) { StartGuard(app).autoStart() }
+        withSite(addSite()) { act ->
+            fun <T> await(block: suspend () -> T): T {
+                var result: Result<T>? = null
+                act.lifecycleScope.launch { result = runCatching { block() } }
+                waitUntil { result != null }
+                return result!!.getOrThrow()
+            }
+            val listed = await { act.apps() }.single().jsonObject
+            assertEquals("Weather", listed.getValue("name").jsonPrimitive.content)
+            assertEquals("com.example.weather", listed.getValue("packageName").jsonPrimitive.content)
+            val id = listed.getValue("id").jsonPrimitive.content
+            assertTrue(await { act.appIcon(id, 48) }!!.startsWith("data:image/png;base64,"))
+            assertNull(await { act.appIcon("com.example.gone", 48) })
+            assertFalse(await { act.launchApp("com.example.gone") })
+
+            // Opened by the page on its own: the restart count stays, or a page could keep resetting it.
+            assertTrue(await { act.launchApp(id) })
+            assertEquals("com.example.weather", shadowOf(act).nextStartedActivity.component!!.packageName)
+            assertFalse(StartGuard(app).autoStart())
+            // Opened with a tap: someone is using the device.
+            touch(act, MotionEvent.ACTION_DOWN)
+            touch(act, MotionEvent.ACTION_UP)
+            assertTrue(await { act.launchApp("com.example.weather") })
+            assertTrue(StartGuard(app).autoStart())
         }
     }
 

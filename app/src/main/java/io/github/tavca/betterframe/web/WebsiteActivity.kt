@@ -68,6 +68,7 @@ import io.github.tavca.betterframe.slideshow.WakeReceiver
 import io.github.tavca.betterframe.ui.CountdownView
 import io.github.tavca.betterframe.ui.HoldRing
 import io.github.tavca.betterframe.ui.secondsLeft
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -75,6 +76,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.net.IDN
@@ -122,6 +124,8 @@ class WebsiteActivity : ComponentActivity(), PageHost {
     /** A touch or key that only woke the screen; its release must not reach the page either. */
     private var swallowTouch = false
     private var swallowKey = 0
+    /** When the screen or a key was last used (elapsedRealtime). */
+    private var lastInput = -USER_ACTION_MS
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -382,7 +386,7 @@ class WebsiteActivity : ComponentActivity(), PageHost {
 
     private fun saveIcon(id: Long, icon: Bitmap) {
         val copy = icon.copy(Bitmap.Config.ARGB_8888, false) ?: return
-        app.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { SiteIcon.save(app, id, copy) } }
+        app.appScope.launch(Dispatchers.IO) { runCatching { SiteIcon.save(app, id, copy) } }
     }
 
     private fun destroyWebView() {
@@ -484,6 +488,21 @@ class WebsiteActivity : ComponentActivity(), PageHost {
         return true
     }
 
+    override suspend fun apps() = withContext(Dispatchers.IO) { PageApps.list(this@WebsiteActivity) }
+
+    override suspend fun appIcon(id: String, size: Int) = withContext(Dispatchers.IO) { PageApps.icon(this@WebsiteActivity, id, size) }
+
+    override suspend fun launchApp(id: String): Boolean {
+        val found = withContext(Dispatchers.IO) { PageApps.find(this@WebsiteActivity, id) } ?: return false
+        // A page that is not on screen must not make apps pop up.
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) throw PageError("The website is not on screen")
+        runCatching { startActivity(found.intent) }.onFailure { throw PageError("${found.label} could not be opened") }
+        // Someone chose this, so coming back is no sign of trouble, even if Android had closed us meanwhile.
+        // Without a touch or key a page could use this to keep resetting the safety exit.
+        if (SystemClock.elapsedRealtime() - lastInput < USER_ACTION_MS) app.startGuard.userStarted()
+        return true
+    }
+
     // ---------------------------------------------------------------- leaving
 
     /** To the overview. The site stays the current one, so "Resume" and the next start bring it back. */
@@ -532,6 +551,7 @@ class WebsiteActivity : ComponentActivity(), PageHost {
             return true
         }
         darkness.input()
+        lastInput = SystemClock.elapsedRealtime()
         if (config.exitLongPress) {
             val slop = ViewConfiguration.get(this).scaledTouchSlop * 2
             when (ev.actionMasked) {
@@ -560,6 +580,7 @@ class WebsiteActivity : ComponentActivity(), PageHost {
             return true
         }
         darkness.input()
+        lastInput = SystemClock.elapsedRealtime()
         if (config.exitHoldOk && code in OK_KEYS) {
             // Held back until released: a short press then still clicks in the page.
             if (down) {
@@ -703,6 +724,8 @@ class WebsiteActivity : ComponentActivity(), PageHost {
     companion object {
         const val EXTRA_SITE = "site"
         const val HOLD_MS = 2_000L
+        /** How long after a touch or key something a page does still counts as the user's doing. */
+        const val USER_ACTION_MS = 5_000L
         const val FIRST_RETRY_MS = 10_000L
         const val MAX_RETRY_MS = 60_000L
 

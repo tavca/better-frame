@@ -516,6 +516,9 @@
     <string name="allow_device">端末情報</string>
     <string name="allow_device_summary">バッテリー、充電、ネットワーク、モデル</string>
     <string name="allow_orientation">画面の向き</string>
+    <string name="allow_app_list">インストール済みアプリの一覧</string>
+    <string name="allow_app_list_summary">ウェブサイトにアプリの名前、バージョン、アイコンが見えます</string>
+    <string name="allow_app_launch">アプリを開く</string>
     <string name="section_script">独自スクリプト</string>
     <string name="own_script">独自の JavaScript を実行</string>
     <string name="own_script_summary">このウェブサイトの各ページの読み込み後</string>

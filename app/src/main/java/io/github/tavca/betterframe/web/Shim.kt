@@ -12,6 +12,7 @@ object Shim {
     private val methods = listOf(
         "exit", "playSlideshow", "openWebsite", "reload", "getBrightness", "setBrightness",
         "keepScreenOn", "blackScreen", "getVolume", "setVolume", "deviceInfo", "setOrientation",
+        "getApps", "getAppIcon", "launchApp",
     )
 
     /** For current WebViews: injected before the page's own scripts, only into the website's origin. */

@@ -540,6 +540,9 @@
     <string name="allow_device">Сведения об устройстве</string>
     <string name="allow_device_summary">Батарея, зарядка, сеть, модель</string>
     <string name="allow_orientation">Ориентация экрана</string>
+    <string name="allow_app_list">Список установленных приложений</string>
+    <string name="allow_app_list_summary">Сайт видит их названия, версии и значки</string>
+    <string name="allow_app_launch">Открывать приложения</string>
     <string name="section_script">Свой скрипт</string>
     <string name="own_script">Выполнять свой JavaScript</string>
     <string name="own_script_summary">После загрузки каждой страницы этого сайта</string>
