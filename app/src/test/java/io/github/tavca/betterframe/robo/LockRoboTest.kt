@@ -60,6 +60,21 @@ class LockRoboTest {
         }
     }
 
+    /**
+     * Lets time pass for the menu's timers: they wait on the compose clock and measure with the
+     * system's, so both have to move together.
+     */
+    private fun elapse(ms: Long) {
+        var left = ms
+        while (left > 0) {
+            val step = minOf(left, 500L)
+            advanceClock(step)
+            compose.mainClock.advanceTimeBy(step)
+            left -= step
+        }
+        compose.waitForIdle()
+    }
+
     private fun gone(text: String) = compose.onAllNodesWithText(text).fetchSemanticsNodes().isEmpty()
 
     private fun shot(name: String) {
@@ -85,8 +100,7 @@ class LockRoboTest {
     /** Waits for the menu to open something; its timers run on the compose clock as well as the system's. */
     private fun assertResumes() {
         compose.waitUntil(5_000) {
-            advanceClock(100)
-            compose.mainClock.advanceTimeBy(300)
+            elapse(100)
             started() != null
         }
         assertEquals(SlideshowActivity::class.java.name, startedName)
@@ -165,7 +179,7 @@ class LockRoboTest {
         set { it.copy(lockHash = PinLock.hash("2580"), lockOverview = true) }
         waitForText("Enter the PIN")
         waitForText("Closes in", substring = true)
-        advanceClock(31_000)
+        elapse(31_000)
         assertResumes()
     }
 
@@ -177,7 +191,7 @@ class LockRoboTest {
         compose.onNodeWithContentDescription("Settings").performClick()
         waitForText("Enter the PIN")
         assertTrue(gone("Playback"))
-        advanceClock(31_000)
+        elapse(31_000)
         waitForText("Calendar")
 
         // Adding and deleting are behind it too; opening is not.
@@ -197,11 +211,11 @@ class LockRoboTest {
         addSite()
         set { it.copy(autoReturnSeconds = 30) }
         waitForText("Calendar")
-        advanceClock(22_000)
+        elapse(22_000)
         waitForText("Returning in", substring = true)
         shot("overview-returning")
         assertNull(started())
-        advanceClock(9_000)
+        elapse(9_000)
         assertResumes()
     }
 
@@ -210,15 +224,13 @@ class LockRoboTest {
         runBlocking { app.db.albums().insert(AlbumEntity(name = "Empty", type = AlbumType.JSON)) }
         set { it.copy(autoReturnSeconds = 30) }
         waitForText("Empty")
-        advanceClock(40_000)
-        compose.waitForIdle()
+        elapse(40_000)
         assertNull(started())
 
         repeat(4) { app.startGuard.crashed() }
         addSite()
         waitForText("Calendar")
-        advanceClock(40_000)
-        compose.waitForIdle()
+        elapse(40_000)
         assertNull(started())
         assertFalse(gone("Calendar"))
     }
