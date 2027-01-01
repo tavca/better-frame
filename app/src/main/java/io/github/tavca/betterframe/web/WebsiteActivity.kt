@@ -201,7 +201,7 @@ class WebsiteActivity : ComponentActivity(), PageHost {
 
     /** The page the site starts with. */
     private fun homeUrl(site: SiteEntity, config: SiteConfig): String = when (site.kind) {
-        SiteKind.WEB -> site.address
+        SiteKind.WEB -> if (DataUrl.isData(site.address)) LocalFiles.pageUrl(site.id, "") else site.address
         SiteKind.LOCAL -> LocalFiles.pageUrl(
             site.id,
             if (config.folder) config.startPage.ifBlank { "index.html" }
@@ -250,12 +250,8 @@ class WebsiteActivity : ComponentActivity(), PageHost {
         CookieManager.getInstance().setAcceptThirdPartyCookies(view, true)
         val home = homeUrl(site, config)
         val origin = originOf(home)
-        val assets = if (site.kind == SiteKind.LOCAL) {
-            WebViewAssetLoader.Builder()
-                .setDomain(LocalFiles.host(site.id))
-                .addPathHandler("/", LocalFiles(this, Uri.parse(site.address), config.folder))
-                .build()
-        } else null
+        val files = if (site.kind == SiteKind.LOCAL) LocalFiles(this, Uri.parse(site.address), config.folder) else DataUrl.parse(site.address)
+        val assets = files?.let { WebViewAssetLoader.Builder().setDomain(LocalFiles.host(site.id)).addPathHandler("/", it).build() }
         view.webViewClient = Client(assets, origin)
         view.webChromeClient = object : WebChromeClient() {
             override fun onReceivedIcon(view: WebView?, icon: Bitmap?) {

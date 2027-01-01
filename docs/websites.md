@@ -8,6 +8,8 @@ and all its settings, which are saved as you change them.
 The source can be
 
 - a web address (`http://` or `https://`),
+- a `data:` URL that holds the whole page, such as `data:text/html,<h1>Hello</h1>` or a `;base64` one, typed or
+  pasted into the address field (up to 500,000 characters),
 - one HTML file on the device, or
 - a folder on the device, with the page to start with (`index.html` if you leave it empty). Use a folder when
   the page has its own stylesheets, scripts or pictures.
@@ -123,6 +125,9 @@ A small launcher, with both toggles on:
 ```
 
 For a launcher you probably want to turn the ways to leave that you do not need off, the Back key first.
+
+A page from a `data:` URL gets the functions and your own script like any other. It runs under a private
+address of its own, so it can also keep things in `localStorage`. A `#` in it is part of the page.
 
 ## Your own script
 

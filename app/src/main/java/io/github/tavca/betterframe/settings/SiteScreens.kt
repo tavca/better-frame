@@ -39,6 +39,7 @@ import io.github.tavca.betterframe.data.SiteConfig
 import io.github.tavca.betterframe.data.SiteEntity
 import io.github.tavca.betterframe.data.SiteKind
 import io.github.tavca.betterframe.data.settings
+import io.github.tavca.betterframe.web.DataUrl
 import io.github.tavca.betterframe.web.LocalFiles
 import io.github.tavca.betterframe.web.WebsiteActivity
 import androidx.compose.foundation.Image
@@ -94,9 +95,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** "calendar.example.com" becomes "https://calendar.example.com"; null if it is no web address. */
+/**
+ * "calendar.example.com" becomes "https://calendar.example.com", a data: URL stays as it is; null if it
+ * is neither.
+ */
 fun webAddress(input: String): String? {
     val text = input.trim()
+    // The page itself, so it may well contain spaces.
+    if (DataUrl.isData(text)) return text.takeIf { it.length <= DataUrl.MAX_LENGTH && DataUrl.parse(it) != null }
     if (text.isEmpty() || text.any(Char::isWhitespace)) return null
     val url = if ("://" in text) text else "https://$text"
     return url.takeIf { WebsiteActivity.originOf(it) != null }
@@ -113,10 +119,15 @@ fun rememberSiteIcon(site: SiteEntity): ImageBitmap? {
     return icon
 }
 
+/** Where a web page comes from, in short. */
+fun siteHost(address: String): String =
+    if (DataUrl.isData(address)) address.substringBefore(',').take(40) else Uri.parse(address).host.orEmpty()
+
 /** A picked file or folder by name, a web address as it is. */
 @Composable
 private fun shownAddress(site: SiteEntity): String {
-    if (site.kind == SiteKind.WEB) return site.address
+    // A data: URL is a whole page: its beginning is enough.
+    if (site.kind == SiteKind.WEB) return if (DataUrl.isData(site.address) && site.address.length > 80) site.address.take(80) + "…" else site.address
     val context = LocalContext.current
     val uri = Uri.parse(site.address)
     val fallback = uri.lastPathSegment.orEmpty()
@@ -317,7 +328,7 @@ private fun SiteHero(site: SiteEntity, height: Dp, tv: Boolean, wide: Boolean, o
                 letterSpacing = (-0.5).sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(8.dp))
-            val from = if (site.kind == SiteKind.WEB) Uri.parse(site.address).host.orEmpty() else stringResource(R.string.on_device)
+            val from = if (site.kind == SiteKind.WEB) siteHost(site.address) else stringResource(R.string.on_device)
             Text("${stringResource(R.string.website)} · $from", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(if (tv) 16.dp else 22.dp))

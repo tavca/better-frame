@@ -363,7 +363,7 @@ private fun SiteCard(site: SiteEntity, playing: Boolean, focusRequester: FocusRe
             Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
                 Text(site.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    if (site.kind == SiteKind.WEB) Uri.parse(site.address).host.orEmpty() else stringResource(R.string.on_device),
+                    if (site.kind == SiteKind.WEB) siteHost(site.address) else stringResource(R.string.on_device),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )

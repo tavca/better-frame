@@ -25,6 +25,7 @@ import io.github.tavca.betterframe.data.SiteEntity
 import io.github.tavca.betterframe.data.SiteKind
 import io.github.tavca.betterframe.data.TimerAction
 import io.github.tavca.betterframe.settings.MenuActivity
+import io.github.tavca.betterframe.web.DataUrl
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import io.github.tavca.betterframe.ui.CountdownView
 import io.github.tavca.betterframe.web.WebsiteActivity
@@ -84,6 +85,19 @@ class WebsiteRoboTest {
         withSite(addSite()) { act ->
             assertEquals("https://calendar.example.com/week", shadowOf(act.webView!!).lastLoadedUrl)
         }
+    }
+
+    @Test
+    fun aDataUrlIsShownUnderThePrivateAddressOfTheSite() {
+        val id = addSite(SiteConfig(allowBrightness = true), url = "data:text/html,<h1>Hi</h1>")
+        withSite(id) { act ->
+            assertEquals("https://site$id.appassets.androidplatform.net/", shadowOf(act.webView!!).lastLoadedUrl)
+        }
+        fun read(url: String) = DataUrl.parse(url)!!.let { Triple(it.mimeType, it.charset, String(it.content)) }
+        assertEquals(Triple("text/html", "utf-8", "<p style='color:#fff'>Grüße 100%</p>"), read("data:text/html,<p style='color:#fff'>Gr%C3%BC%C3%9Fe 100%</p>"))
+        assertEquals(Triple("text/html", "utf-8", "<b>x</b>"), read("data:text/html;charset=utf-8;base64,PGI+eDwvYj4="))
+        assertEquals("text/plain", read("data:,hello").first)
+        assertEquals(404, DataUrl.parse("data:,x")!!.handle("favicon.ico").statusCode)
     }
 
     @Test
