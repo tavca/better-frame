@@ -233,9 +233,12 @@ fun SiteScreen(id: Long, nav: NavHostController, onBack: () -> Unit) {
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 // TVs have a Back key; the header's first stop there is the open button.
                 if (!tv) RoundButton(R.drawable.ic_arrow_back, stringResource(R.string.back), false, onBack) else Spacer(Modifier.size(44.dp))
-                Box {
-                    RoundButton(R.drawable.ic_more_vert, stringResource(R.string.more_options), false) { menu = true }
-                    moreMenu()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ReturnRing()
+                    Box {
+                        RoundButton(R.drawable.ic_more_vert, stringResource(R.string.more_options), false) { menu = true }
+                        moreMenu()
+                    }
                 }
             }
         } else {
@@ -249,8 +252,12 @@ fun SiteScreen(id: Long, nav: NavHostController, onBack: () -> Unit) {
                     }
                     Text(current?.name.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(start = 8.dp))
-                    IconButton(onClick = open, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
-                        Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = openLabel)
+                    if (playing && session.returnLeft != null) {
+                        ReturnRing()
+                    } else {
+                        IconButton(onClick = open, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
+                            Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = openLabel)
+                        }
                     }
                     Box {
                         IconButton(onClick = { menu = true }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {

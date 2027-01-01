@@ -599,7 +599,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Return automatically</string>
     <string name="auto_return_summary">Back to the slideshow or website after %1$s without input</string>
-    <string name="countdown_return">Returning in %1$d s</string>
     <string name="countdown_close">Closes in %1$d s</string>
     <string name="lock_wait">Try again in %1$d s</string>
     <string name="countdown_retry">Trying again in %1$d s</string>
@@ -607,4 +606,5 @@
     <string name="countdown_night">Night mode in %1$d s</string>
     <string name="site_added">Added</string>
     <string name="website_description">A calendar, a dashboard or HTML files on this device</string>
+    <string name="resume">Resume</string>
 </resources>

@@ -142,6 +142,7 @@ fun UpdatesScreen(onBack: () -> Unit) {
                         Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
                     }
                 },
+                actions = { ReturnRing() },
             )
         },
     ) { padding ->

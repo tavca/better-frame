@@ -1,6 +1,15 @@
 package io.github.tavca.betterframe.settings
 
 import android.os.SystemClock
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +52,9 @@ class MenuSession : ViewModel() {
 
     /** An action waiting for the PIN, such as deleting. */
     var pending by mutableStateOf<(() -> Unit)?>(null)
+
+    /** How much of the time until the menu returns by itself is left, 1 to 0; null while it will not. */
+    var returnLeft by mutableStateOf<Float?>(null)
 
     /** How many PIN screens are showing; they run their own timer. */
     var lockShowing by mutableStateOf(0)
@@ -104,30 +116,56 @@ fun CountdownBar(text: String?, fraction: Float, modifier: Modifier = Modifier) 
 
 /**
  * Goes back to what was playing once nobody has done anything for [seconds], so someone who got into
- * the menu by accident does not have to find the way out.
+ * the menu by accident does not have to find the way out. [ReturnRing] shows how long that still takes.
  */
 @Composable
-fun AutoReturn(seconds: Int, modifier: Modifier = Modifier, onReturn: () -> Unit) {
+fun AutoReturn(seconds: Int, onReturn: () -> Unit) {
     val session = LocalSession.current
     val owner = LocalLifecycleOwner.current
     val total = seconds * 1000L
-    var left by remember { mutableLongStateOf(total) }
     val input = session.lastInput
+    DisposableEffect(session) { onDispose { session.returnLeft = null } }
     LaunchedEffect(owner, input, total) {
-        left = total
+        session.returnLeft = 1f
         // Only while the menu is in front: not behind a system picker.
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val end = SystemClock.elapsedRealtime() + total
             while (true) {
-                left = end - SystemClock.elapsedRealtime()
+                val left = end - SystemClock.elapsedRealtime()
+                session.returnLeft = (left.toFloat() / total).coerceIn(0f, 1f)
                 if (left <= 0) break
                 delay(minOf(left, 250L))
             }
             onReturn()
         }
     }
-    val text = stringResource(R.string.countdown_return, secondsLeft(left)).takeIf { left <= LAST_SECONDS_MS }
-    CountdownBar(text, left.toFloat() / total, modifier)
 }
 
-private const val LAST_SECONDS_MS = 10_000L
+/**
+ * The header's play button, which goes back to what was playing. While the menu will do that by itself,
+ * a ring around it runs out. With [onlyCounting] the button is there only then.
+ */
+@Composable
+fun ReturnRing(modifier: Modifier = Modifier, onlyCounting: Boolean = true) {
+    val session = LocalSession.current
+    val play = LocalPlay.current
+    val counting by remember(session) { derivedStateOf { session.returnLeft != null } }
+    if (onlyCounting && !counting) return
+    val label = stringResource(R.string.resume)
+    Box(modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        if (counting) {
+            CircularProgressIndicator(
+                progress = { session.returnLeft ?: 0f },
+                modifier = Modifier.size(36.dp).testTag(RETURN_RING),
+                strokeWidth = 2.5.dp,
+                trackColor = MaterialTheme.colorScheme.outlineVariant,
+                gapSize = 0.dp,
+            )
+        }
+        IconButton(onClick = { play.play(0) }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
+            Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = label, modifier = Modifier.size(22.dp))
+        }
+    }
+}
+
+const val RETURN_RING = "returnRing"

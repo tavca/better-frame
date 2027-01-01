@@ -559,7 +559,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">自動で戻る</string>
     <string name="auto_return_summary">%1$s 間操作がないと、スライドショーかウェブサイトに戻ります</string>
-    <string name="countdown_return">%1$d 秒後に戻ります</string>
     <string name="countdown_close">%1$d 秒後に閉じます</string>
     <string name="lock_wait">%1$d 秒後にもう一度お試しください</string>
     <string name="countdown_retry">%1$d 秒後に再試行します</string>
@@ -567,4 +566,5 @@
     <string name="countdown_night">夜間スケジュールまで %1$d 秒</string>
     <string name="site_added">追加日</string>
     <string name="website_description">カレンダー、ダッシュボード、この端末のHTMLファイル</string>
+    <string name="resume">再開</string>
 </resources>

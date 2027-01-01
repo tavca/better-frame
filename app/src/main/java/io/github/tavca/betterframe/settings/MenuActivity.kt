@@ -25,10 +25,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.unit.dp
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -235,7 +231,7 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null, initial: AppSettings
     }
     val seconds = s?.autoReturnSeconds ?: 0
     if (seconds > 0 && canResume && !updatePhase.busy() && session.lockShowing == 0) {
-        AutoReturn(seconds, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp)) { play.resume() }
+        AutoReturn(seconds) { play.resume() }
     }
     }
 }

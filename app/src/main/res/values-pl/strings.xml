@@ -583,7 +583,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Automatyczny powrót</string>
     <string name="auto_return_summary">Powrót do pokazu slajdów lub strony po %1$s bezczynności</string>
-    <string name="countdown_return">Powrót za %1$d s</string>
     <string name="countdown_close">Zamknięcie za %1$d s</string>
     <string name="lock_wait">Spróbuj ponownie za %1$d s</string>
     <string name="countdown_retry">Ponowna próba za %1$d s</string>
@@ -591,4 +590,5 @@
     <string name="countdown_night">Tryb nocny za %1$d s</string>
     <string name="site_added">Dodano</string>
     <string name="website_description">Kalendarz, pulpit lub pliki HTML na tym urządzeniu</string>
+    <string name="resume">Wznów</string>
 </resources>

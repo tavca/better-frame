@@ -575,7 +575,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Revenir automatiquement</string>
     <string name="auto_return_summary">Retour au diaporama ou au site web après %1$s sans action</string>
-    <string name="countdown_return">Retour dans %1$d s</string>
     <string name="countdown_close">Fermeture dans %1$d s</string>
     <string name="lock_wait">Réessayez dans %1$d s</string>
     <string name="countdown_retry">Nouvel essai dans %1$d s</string>
@@ -583,4 +582,5 @@
     <string name="countdown_night">Mode nuit dans %1$d s</string>
     <string name="site_added">Ajouté</string>
     <string name="website_description">Un calendrier, un tableau de bord ou des fichiers HTML de cet appareil</string>
+    <string name="resume">Reprendre</string>
 </resources>

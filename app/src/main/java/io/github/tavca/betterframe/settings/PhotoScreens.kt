@@ -307,9 +307,12 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
             ) {
                 // TVs have a Back key; the header's first stop there is Play.
                 if (!tv) RoundButton(R.drawable.ic_arrow_back, stringResource(R.string.back), overPhoto, onBack) else Spacer(Modifier.size(44.dp))
-                Box {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ReturnRing()
+                    Box {
                     RoundButton(R.drawable.ic_more_vert, stringResource(R.string.more_options), overPhoto) { menu = true }
                     moreMenu()
+                    }
                 }
             }
         } else {
@@ -328,7 +331,9 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(start = 8.dp),
                     )
-                    if (hasPhotos) {
+                    if (playing && session.returnLeft != null) {
+                        ReturnRing()
+                    } else if (hasPhotos) {
                         FilledTonalButton(
                             onClick = startPlaying,
                             colors = ButtonDefaults.filledTonalButtonColors(

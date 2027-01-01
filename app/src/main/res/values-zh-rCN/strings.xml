@@ -559,7 +559,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">自动返回</string>
     <string name="auto_return_summary">无操作 %1$s 后返回幻灯片或网站</string>
-    <string name="countdown_return">%1$d 秒后返回</string>
     <string name="countdown_close">%1$d 秒后关闭</string>
     <string name="lock_wait">请在 %1$d 秒后重试</string>
     <string name="countdown_retry">%1$d 秒后重试</string>
@@ -567,4 +566,5 @@
     <string name="countdown_night">夜间计划将在 %1$d 秒后开始</string>
     <string name="site_added">添加时间</string>
     <string name="website_description">日历、仪表板或本设备上的 HTML 文件</string>
+    <string name="resume">继续播放</string>
 </resources>

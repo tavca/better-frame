@@ -88,7 +88,10 @@ fun PrefScaffold(
                         Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
                     }
                 },
-                actions = { actions() },
+                actions = {
+                    actions()
+                    ReturnRing()
+                },
             )
         },
     ) { padding ->

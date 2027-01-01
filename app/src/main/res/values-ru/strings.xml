@@ -583,7 +583,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Автоматический возврат</string>
     <string name="auto_return_summary">Возврат к слайд-шоу или сайту через %1$s без действий</string>
-    <string name="countdown_return">Возврат через %1$d с</string>
     <string name="countdown_close">Закроется через %1$d с</string>
     <string name="lock_wait">Повторите через %1$d с</string>
     <string name="countdown_retry">Новая попытка через %1$d с</string>
@@ -591,4 +590,5 @@
     <string name="countdown_night">Ночной режим через %1$d с</string>
     <string name="site_added">Добавлено</string>
     <string name="website_description">Календарь, панель мониторинга или HTML-файлы на этом устройстве</string>
+    <string name="resume">Продолжить</string>
 </resources>

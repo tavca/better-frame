@@ -567,7 +567,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Automatisch zurückkehren</string>
     <string name="auto_return_summary">Nach %1$s ohne Eingabe zurück zur Diashow oder Website</string>
-    <string name="countdown_return">Zurück in %1$d s</string>
     <string name="countdown_close">Schließt in %1$d s</string>
     <string name="lock_wait">Neuer Versuch in %1$d s möglich</string>
     <string name="countdown_retry">Neuer Versuch in %1$d s</string>
@@ -575,4 +574,5 @@
     <string name="countdown_night">Nachtmodus in %1$d s</string>
     <string name="site_added">Hinzugefügt</string>
     <string name="website_description">Ein Kalender, ein Dashboard oder HTML-Dateien auf diesem Gerät</string>
+    <string name="resume">Fortsetzen</string>
 </resources>

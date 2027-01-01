@@ -575,7 +575,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Voltar automaticamente</string>
     <string name="auto_return_summary">Voltar à apresentação ou ao site após %1$s sem interação</string>
-    <string name="countdown_return">Voltando em %1$d s</string>
     <string name="countdown_close">Fecha em %1$d s</string>
     <string name="lock_wait">Tente novamente em %1$d s</string>
     <string name="countdown_retry">Tentando novamente em %1$d s</string>
@@ -583,4 +582,5 @@
     <string name="countdown_night">Modo noturno em %1$d s</string>
     <string name="site_added">Adicionado</string>
     <string name="website_description">Um calendário, um painel ou arquivos HTML neste dispositivo</string>
+    <string name="resume">Retomar</string>
 </resources>

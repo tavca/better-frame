@@ -29,7 +29,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -152,7 +151,6 @@ fun OverviewScreen(nav: NavHostController) {
     val currentId = if (currentSite == 0L) s?.currentAlbumId ?: 0L else 0L
     val resumable = s?.let { canResume(it, albums, sites) } == true
     val blocked = app.startGuard.blocked
-    val resumeLabel = stringResource(if (currentSite != 0L) R.string.resume_website else R.string.resume_slideshow)
     val first = rememberInitialFocus()
     fun playing(item: LibraryItem) = when (item) {
         is LibraryItem.Album -> item.album.album.id == currentId
@@ -169,19 +167,7 @@ fun OverviewScreen(nav: NavHostController) {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    if (resumable) {
-                        if (wide) {
-                            FilledTonalButton(onClick = { play.play(0) }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
-                                Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null)
-                                Spacer(Modifier.size(8.dp))
-                                Text(resumeLabel)
-                            }
-                        } else {
-                            IconButton(onClick = { play.play(0) }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
-                                Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = resumeLabel)
-                            }
-                        }
-                    }
+                    if (resumable) ReturnRing(onlyCounting = false)
                     // As the home screen, Better Frame is also the way to the other apps.
                     if (isHome) {
                         IconButton(onClick = { nav.navigate("apps") }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {

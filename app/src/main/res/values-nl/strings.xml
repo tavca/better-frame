@@ -567,7 +567,6 @@
     <!-- Auto return and countdowns -->
     <string name="auto_return">Automatisch terugkeren</string>
     <string name="auto_return_summary">Na %1$s zonder invoer terug naar de diavoorstelling of website</string>
-    <string name="countdown_return">Terug over %1$d s</string>
     <string name="countdown_close">Sluit over %1$d s</string>
     <string name="lock_wait">Probeer opnieuw over %1$d s</string>
     <string name="countdown_retry">Nieuwe poging over %1$d s</string>
@@ -575,4 +574,5 @@
     <string name="countdown_night">Nachtschema over %1$d s</string>
     <string name="site_added">Toegevoegd</string>
     <string name="website_description">Een agenda, een dashboard of HTML-bestanden op dit apparaat</string>
+    <string name="resume">Hervatten</string>
 </resources>

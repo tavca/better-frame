@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -22,6 +23,7 @@ import io.github.tavca.betterframe.data.SiteEntity
 import io.github.tavca.betterframe.data.SiteKind
 import io.github.tavca.betterframe.data.settings
 import io.github.tavca.betterframe.settings.MenuActivity
+import io.github.tavca.betterframe.settings.RETURN_RING
 import io.github.tavca.betterframe.settings.webAddress
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import io.github.tavca.betterframe.util.PinLock
@@ -227,10 +229,15 @@ class LockRoboTest {
         set { it.copy(autoReturnSeconds = 30) }
         waitForText("Calendar")
         elapse(22_000)
-        waitForText("Returning in", substring = true)
+        compose.onNodeWithTag(RETURN_RING, useUnmergedTree = true).assertExists()
         shot("overview-returning")
+        // The other screens show it too, and count afresh after the touch that got there.
+        compose.onNodeWithContentDescription("Settings").performClick()
+        waitForText("Playback")
+        compose.onNodeWithTag(RETURN_RING, useUnmergedTree = true).assertExists()
+        shot("settings-returning")
         assertNull(started())
-        elapse(9_000)
+        elapse(31_000)
         assertResumes()
     }
 
@@ -241,6 +248,8 @@ class LockRoboTest {
         waitForText("Empty")
         elapse(40_000)
         assertNull(started())
+        compose.onNodeWithTag(RETURN_RING, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Resume").assertDoesNotExist()
 
         repeat(4) { app.startGuard.crashed() }
         addSite()
