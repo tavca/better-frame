@@ -30,8 +30,8 @@ android {
         applicationId = "io.github.tavca.betterframe"
         minSdk = 21
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.10.0"
+        versionCode = 13
+        versionName = "0.11.0"
         vectorDrawables.useSupportLibrary = false
         buildConfigField("boolean", "SELF_UPDATE", (selfUpdate && updateUrl.isNotBlank()).toString())
         buildConfigField("String", "UPDATE_URL", "\"$updateUrl\"")
@@ -153,6 +153,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.exifinterface)
+    implementation(libs.androidx.webkit)
 
     testImplementation(libs.junit)
     testImplementation(libs.kxml2)

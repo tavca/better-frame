@@ -30,7 +30,7 @@ albums you already have: a Google Photos or iCloud link, your Nextcloud or NAS, 
 
 - 📴 **Offline first.** Photos are downloaded once at screen size. The slideshow never waits for the network.
 - 🪶 **Made for weak hardware.** About 3 MB, Android 5.0 and up, sparing with memory and processor.
-- 🔒 **Private.** No account, ads or tracking. The app only contacts the albums you add, and GitHub for updates.
+- 🔒 **Private.** No account, ads or tracking. The app only contacts the albums and websites you add, and GitHub for updates.
 - 📺 **Works everywhere.** Touch, TV remote or keyboard, in portrait and landscape.
 
 ## Screenshots
@@ -100,6 +100,8 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 | 🕐 **Overlays** | Clock and date, plus the photo's date, title and album. |
 | 🌙 **Night schedule** | Dim, black, or screen off with wake-up in the morning. |
 | ⏲️ **Sleep timer** | Black or screen off after 15 minutes to 4 hours without a touch or key press. |
+| 🌐 **Websites** | Calendars, dashboards or local HTML in fullscreen, with optional [functions](docs/websites.md) for the page. |
+| 🔐 **Lock** | A PIN or password for the overview and the settings. |
 | 🏠 **Frame mode** | Start on boot, or use Better Frame as the home screen, with a searchable list of your other apps. |
 | 📌 **Pin a photo** | Keep one photo on screen until you go back to the slideshow. |
 | 🎨 **Material 3** | Light and dark mode, six accent colors, or your wallpaper's colors (Android 12+). |
@@ -119,6 +121,12 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 > [!NOTE]
 > Google Photos and iCloud albums are read the way their public share pages do it. These are not
 > official interfaces, so they can change or stop working.
+
+## Websites
+
+Add a website under **Websites** on the overview to show it in fullscreen. To leave it, use the corner button, hold
+the screen or OK for 2 seconds, or press Back. If all else fails, restart the app or device 4 times within 30
+minutes. [More about websites](docs/websites.md).
 
 ## Set up a picture frame
 
