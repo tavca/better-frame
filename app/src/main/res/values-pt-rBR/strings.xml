@@ -560,6 +560,8 @@
     <string name="lock_overview_summary">Perguntar antes de mostrar álbuns e sites</string>
     <string name="lock_settings">Bloquear as configurações</string>
     <string name="lock_settings_summary">Perguntar antes das configurações e antes de adicionar, alterar ou excluir</string>
+    <string name="lock_apps">Bloquear a lista de apps</string>
+    <string name="lock_apps_summary">Pedir antes dos outros apps, das configurações do Android, da inicialização e de sair</string>
     <string name="lock_info">Isto bloqueia as telas do próprio Better Frame, não o botão Início nem as configurações do sistema Android. Se você esquecer, limpe os dados do app nas configurações do Android; os álbuns e sites serão removidos.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">Digite o PIN</string>
@@ -586,4 +588,9 @@
     <string name="site_added">Adicionado</string>
     <string name="website_description">Um calendário, um painel ou arquivos HTML neste dispositivo</string>
     <string name="resume">Retomar</string>
+    <string name="kiosk">Modo quiosque</string>
+    <string name="kiosk_summary">Fixar o Better Frame na tela: Início, Recentes e notificações ficam bloqueados</string>
+    <string name="kiosk_info">O Android pergunta antes de fixar. O gesto para soltar continua funcionando; para ele pedir um PIN, ative isso nas configurações de segurança do Android, em fixar tela. Abrir outro app pelo Better Frame solta a tela até você voltar.</string>
+    <string name="resume_pause">Retomar após pausa</string>
+    <string name="resume_pause_summary">Uma apresentação pausada continua após %1$s sem interação</string>
 </resources>

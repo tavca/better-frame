@@ -544,6 +544,8 @@
     <string name="lock_overview_summary">显示相册和网站前要求验证</string>
     <string name="lock_settings">锁定设置</string>
     <string name="lock_settings_summary">进入设置以及添加、更改或删除前要求验证</string>
+    <string name="lock_apps">锁定应用列表</string>
+    <string name="lock_apps_summary">打开其他应用、Android 设置、启动设置和退出前先验证</string>
     <string name="lock_info">这只锁定 Better Frame 自身的界面，不会锁定 Android 的主屏幕按钮或系统设置。如果忘记了，请在 Android 设置中清除应用数据；相册和网站会随之删除。</string>
     <string name="pin">PIN 码</string>
     <string name="enter_pin">输入 PIN 码</string>
@@ -570,4 +572,9 @@
     <string name="site_added">添加时间</string>
     <string name="website_description">日历、仪表板或本设备上的 HTML 文件</string>
     <string name="resume">继续播放</string>
+    <string name="kiosk">展台模式</string>
+    <string name="kiosk_summary">将 Better Frame 固定在屏幕上：主屏幕、最近任务和通知均被屏蔽</string>
+    <string name="kiosk_info">固定前 Android 会先询问。取消固定的手势仍然有效；如需在取消时输入 PIN 码，请在 Android 安全设置的屏幕固定中开启。从 Better Frame 打开其他应用会暂时取消固定，返回后恢复。</string>
+    <string name="resume_pause">暂停后自动继续</string>
+    <string name="resume_pause_summary">暂停的幻灯片在 %1$s 无操作后继续播放</string>
 </resources>

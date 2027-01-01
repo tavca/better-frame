@@ -39,7 +39,8 @@ class UpdateReceiver : BroadcastReceiver() {
                 app.updater.onInstallWaitingForUser()
                 // Ask right away only when someone is using the app; a frame at night gets a notification.
                 val shown = interactive && app.isInForeground() &&
-                    runCatching { app.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+                    // From the screen itself, which gives up its kiosk pin for it.
+                    runCatching { (app.resumedActivity ?: app).startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
                 if (!shown) UpdateNotifier.showConfirm(app, version, confirm)
             }
             PackageInstaller.STATUS_SUCCESS -> app.updater.onInstallResult(null)

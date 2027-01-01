@@ -196,6 +196,12 @@ fun LockSettingsScreen(onBack: () -> Unit) {
                     update { it.copy(lockSettings = v) }
                 }
             }
+            item {
+                SwitchRow(stringResource(R.string.lock_apps), stringResource(R.string.lock_apps_summary), s.lockApps) { v ->
+                    session.unlocked = true
+                    update { it.copy(lockApps = v) }
+                }
+            }
             item { NavRow(stringResource(R.string.change_to_pin), null, R.drawable.ic_edit) { dialog = LockDialog.CHANGE_PIN } }
             item { NavRow(stringResource(R.string.change_to_password), null, R.drawable.ic_edit) { dialog = LockDialog.CHANGE_PASSWORD } }
             item { NavRow(stringResource(R.string.remove_lock), null, R.drawable.ic_delete) { dialog = LockDialog.REMOVE } }
@@ -215,7 +221,7 @@ fun LockSettingsScreen(onBack: () -> Unit) {
             onDismiss = { dialog = null },
         ) { secret ->
             session.unlocked = true
-            if (secret == null) update { it.copy(lockHash = "", lockOverview = false, lockSettings = false) }
+            if (secret == null) update { it.copy(lockHash = "", lockOverview = false, lockSettings = false, lockApps = false) }
             else update { it.copy(lockHash = PinLock.hash(secret), lockNumeric = secret.all(Char::isDigit) && open in listOf(LockDialog.NEW_PIN, LockDialog.CHANGE_PIN)) }
             dialog = null
         }

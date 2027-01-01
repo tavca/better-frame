@@ -584,6 +584,8 @@
     <string name="lock_overview_summary">Ask before showing albums and websites</string>
     <string name="lock_settings">Lock the settings</string>
     <string name="lock_settings_summary">Ask before settings, and before adding, changing or deleting</string>
+    <string name="lock_apps">Lock the app list</string>
+    <string name="lock_apps_summary">Ask before the other apps, Android\'s settings, Start-up and Exit</string>
     <string name="lock_info">This locks Better Frame\'s own screens, not Android\'s Home button or system settings. If you forget it, clear the app\'s data in Android\'s settings; albums and websites are then removed.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">Enter the PIN</string>
@@ -610,4 +612,9 @@
     <string name="site_added">Added</string>
     <string name="website_description">A calendar, a dashboard or HTML files on this device</string>
     <string name="resume">Resume</string>
+    <string name="kiosk">Kiosk mode</string>
+    <string name="kiosk_summary">Pin Better Frame to the screen: Home, Recents and notifications are blocked</string>
+    <string name="kiosk_info">Android asks before it pins. Its unpin gesture still works; to have it ask for a PIN, turn that on under screen pinning in Android\'s security settings. Opening another app from Better Frame releases the pin until you come back.</string>
+    <string name="resume_pause">Resume after a pause</string>
+    <string name="resume_pause_summary">A paused slideshow carries on after %1$s without input</string>
 </resources>

@@ -560,6 +560,8 @@
     <string name="lock_overview_summary">Chiedi prima di mostrare album e siti web</string>
     <string name="lock_settings">Blocca le impostazioni</string>
     <string name="lock_settings_summary">Chiedi prima delle impostazioni e prima di aggiungere, modificare o eliminare</string>
+    <string name="lock_apps">Blocca l’elenco delle app</string>
+    <string name="lock_apps_summary">Chiedi prima delle altre app, delle impostazioni Android, dell’avvio e di Esci</string>
     <string name="lock_info">Questo blocca le schermate di Better Frame, non il tasto Home né le impostazioni di sistema di Android. Se lo dimentichi, cancella i dati dell’app nelle impostazioni di Android; album e siti web vengono rimossi.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">Inserisci il PIN</string>
@@ -586,4 +588,9 @@
     <string name="site_added">Aggiunto</string>
     <string name="website_description">Un calendario, una dashboard o file HTML su questo dispositivo</string>
     <string name="resume">Riprendi</string>
+    <string name="kiosk">Modalità kiosk</string>
+    <string name="kiosk_summary">Blocca Better Frame sullo schermo: Home, Recenti e notifiche sono disattivati</string>
+    <string name="kiosk_info">Android chiede prima di bloccare. Il gesto per sbloccare funziona ancora; perché richieda un PIN, attivalo nelle impostazioni di sicurezza di Android, sotto il blocco su schermo. Aprendo un’altra app da Better Frame il blocco si toglie fino al ritorno.</string>
+    <string name="resume_pause">Riprendi dopo una pausa</string>
+    <string name="resume_pause_summary">Una presentazione in pausa riprende dopo %1$s senza input</string>
 </resources>

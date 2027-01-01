@@ -155,6 +155,9 @@ data class AppSettings(
     val videoPlayToEnd: Boolean = true,
     val videoMuted: Boolean = true,
 
+    // A paused slideshow carries on after this long without input, 0 = stays paused
+    val resumePauseSeconds: Int = 0,
+
     // Overlays
     val showClock: Boolean = false,
     val showDate: Boolean = true,
@@ -176,6 +179,8 @@ data class AppSettings(
 
     // Startup
     val startOnBoot: Boolean = false,
+    /** Pins Better Frame to the screen (Android's screen pinning). */
+    val kiosk: Boolean = false,
 
     // Back from the menu to what was playing after this long without input, 0 = never
     val autoReturnSeconds: Int = 0,
@@ -185,6 +190,7 @@ data class AppSettings(
     val lockNumeric: Boolean = true,
     val lockOverview: Boolean = false,
     val lockSettings: Boolean = false,
+    val lockApps: Boolean = false,
 
     // Floating Back/Home button over other apps, and where it rests (0 = top, 1 = bottom)
     val navButton: Boolean = false,

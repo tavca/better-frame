@@ -544,6 +544,8 @@
     <string name="lock_overview_summary">アルバムとウェブサイトを表示する前に確認</string>
     <string name="lock_settings">設定をロック</string>
     <string name="lock_settings_summary">設定を開く前と、追加・変更・削除の前に確認</string>
+    <string name="lock_apps">アプリ一覧をロック</string>
+    <string name="lock_apps_summary">他のアプリ、Android の設定、起動設定、終了の前に確認します</string>
     <string name="lock_info">これは Better Frame の画面をロックするもので、Android のホームボタンやシステム設定はロックしません。忘れた場合は、Android の設定でアプリのデータを消去してください。アルバムとウェブサイトは削除されます。</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">PIN を入力</string>
@@ -570,4 +572,9 @@
     <string name="site_added">追加日</string>
     <string name="website_description">カレンダー、ダッシュボード、この端末のHTMLファイル</string>
     <string name="resume">再開</string>
+    <string name="kiosk">キオスクモード</string>
+    <string name="kiosk_summary">Better Frame を画面に固定し、ホーム、最近のアプリ、通知をブロックします</string>
+    <string name="kiosk_info">固定する前に Android が確認します。固定解除の操作は引き続き使えます。解除時に PIN を求めるには、Android のセキュリティ設定の画面固定で有効にしてください。Better Frame から他のアプリを開くと、戻るまで固定は解除されます。</string>
+    <string name="resume_pause">一時停止後に再開</string>
+    <string name="resume_pause_summary">一時停止したスライドショーは、操作がないまま %1$s 経つと再開します</string>
 </resources>

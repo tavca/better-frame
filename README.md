@@ -94,6 +94,17 @@ Leave a website with a corner button, by holding the screen or OK for 2 seconds,
 each can be turned off. One safety exit is always on: if the app or device starts a slideshow or website by
 itself 4 times within 30 minutes, the overview opens instead.
 
+### Safe for your grandma 👵
+
+Grandma taps everything. Twice. Then she calls you because the photos are "gone".
+
+A few settings make the app more break-proof:
+
+- **Lock**: a PIN for the overview, the settings or the app list.
+- **Kiosk mode**: Android's Home and Recents buttons and the notifications do nothing.
+- **Return automatically**: a menu left open goes back to the photos.
+- **Resume after a pause**: a stray tap does not stop the slideshow for good.
+
 ## Screenshots
 
 <div align="center">
@@ -168,8 +179,9 @@ SHA-256: a2a6967bd4ac2f5481b57bf72d6226cb95bed41ca272c975560b9ab3296d7b76
 | 🚀 **Web launcher** | A web page can list your apps with their icons and open them. |
 | 🧰 **Page functions** | Let a page control brightness, screen, volume, orientation and Better Frame, also with your own script. |
 | 🛟 **Safety exit** | After 4 automatic starts within 30 minutes, the overview opens instead. Always on. |
-| 🔐 **Lock** | A PIN or password for the overview, the settings, or both. |
+| 🔐 **Lock** | A PIN or password for the overview, the settings and the app list. |
 | ↩️ **Automatic return** | Goes back to the slideshow or website when a menu is left alone, with a countdown ring. |
+| 📍 **Kiosk mode** | Pins the app to the screen with Android's screen pinning. |
 | 🏠 **Frame mode** | Start on boot, or use Better Frame as the home screen, with a searchable list of your other apps. |
 | 📌 **Pin a photo** | Keep one photo on screen until you go back to the slideshow. |
 | 🎨 **Material 3** | Light and dark mode, six accent colors, or your wallpaper's colors (Android 12+). |
@@ -251,7 +263,7 @@ adb shell settings put secure accessibility_enabled 1
 ## Good to know
 
 - On Android 10+, start on boot and the morning wake-up need the "Display over other apps" permission. If the device has no such setting, use Better Frame as the home screen.
-- The lock protects Better Frame's own screens, not Android's Home button or system settings.
+- The lock protects Better Frame's own screens, not Android's Home button or system settings; kiosk mode blocks the Home button.
 - Some services, Google among them, do not allow signing in inside an app's built-in browser. Use their public or embed link.
 - WebDAV passwords are encrypted with the Android Keystore on Android 6+. On Android 5 only the app sandbox protects them.
 

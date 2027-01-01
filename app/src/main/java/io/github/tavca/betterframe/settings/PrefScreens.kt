@@ -51,6 +51,12 @@ fun PlaybackScreen(onBack: () -> Unit) {
         item {
             ChoiceRow(stringResource(R.string.order), ShuffleMode.entries, s.shuffle, { stringResource(it.label) }, { stringResource(it.description) }) { v -> update { it.copy(shuffle = v) } }
         }
+        item {
+            ChoiceRow(stringResource(R.string.resume_pause), listOf(0, 30, 60, 300, 900, 3600), s.resumePauseSeconds,
+                { if (it == 0) stringResource(R.string.off) else formatSeconds(it) },
+                summary = if (s.resumePauseSeconds == 0) stringResource(R.string.off)
+                else stringResource(R.string.resume_pause_summary, formatSeconds(s.resumePauseSeconds))) { v -> update { it.copy(resumePauseSeconds = v) } }
+        }
         if (s.shuffle == ShuffleMode.SEQUENTIAL) item {
             ChoiceRow(stringResource(R.string.sort_by), SortOrder.entries, s.sortOrder, { stringResource(it.label) }) { v -> update { it.copy(sortOrder = v) } }
         }
@@ -271,6 +277,12 @@ fun StartupScreen(onBack: () -> Unit) {
             }
         }
         if (s.startOnBoot && !canStart) item { OverlayPermissionRow() }
+        item {
+            SwitchRow(stringResource(R.string.kiosk), stringResource(R.string.kiosk_summary), s.kiosk) { v ->
+                update { it.copy(kiosk = v) }
+            }
+        }
+        if (s.kiosk) item { InfoText(stringResource(R.string.kiosk_info)) }
         item {
             SwitchRow(stringResource(R.string.use_as_home), stringResource(R.string.use_as_home_summary), isHome) { v ->
                 pm.setComponentEnabledSetting(

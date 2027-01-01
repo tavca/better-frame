@@ -104,6 +104,7 @@ fun filterApps(apps: List<AppEntry>, query: String): List<AppEntry> {
 @Composable
 fun AppsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val session = LocalSession.current
     val tv = isTelevision()
     var apps by remember { mutableStateOf<List<AppEntry>?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -127,7 +128,11 @@ fun AppsScreen(onBack: () -> Unit) {
             PrefRow(
                 app.label,
                 focusRequester = if (i == 0) first else null,
-                onClick = { openApp(context, app) },
+                onClick = {
+                    openApp(context, app)
+                    // Back from that app, the PIN is asked again.
+                    session.unlocked = false
+                },
                 leading = { AppIcon(app) },
             )
         }

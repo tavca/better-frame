@@ -59,6 +59,8 @@ class BetterFrameApp : Application() {
 
     fun isInForeground() = resumed != null
 
+    val resumedActivity: Activity? get() = resumed
+
     /** "slideshow" (also for a website) or "menu" for the activity on screen, else null. */
     fun relaunchTarget(): String? = when (resumed) {
         // A website reopens through the slideshow screen, which hands over to it.

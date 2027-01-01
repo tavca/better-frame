@@ -46,6 +46,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import io.github.tavca.betterframe.BetterFrameApp
+import io.github.tavca.betterframe.util.KioskActivity
 import io.github.tavca.betterframe.R
 import io.github.tavca.betterframe.boot.StartGuard
 import io.github.tavca.betterframe.settings.isHomeEnabled
@@ -82,7 +83,7 @@ import kotlin.random.Random
  * The full-screen slideshow. Built from plain Views (no Compose) to keep it light on weak
  * picture-frame hardware: two image layers that cross over, and a video view created on demand.
  */
-class SlideshowActivity : ComponentActivity() {
+class SlideshowActivity : KioskActivity() {
     private val app get() = application as BetterFrameApp
 
     private lateinit var root: FrameLayout
@@ -129,6 +130,7 @@ class SlideshowActivity : ComponentActivity() {
     private var showing: PlayRow? = null
     private var paused = false
     private var advanceJob: Job? = null
+    private var resumePauseJob: Job? = null
     private var loadJob: Job? = null
     private var infoJob: Job? = null
     private var controlsJob: Job? = null
@@ -494,11 +496,12 @@ class SlideshowActivity : ComponentActivity() {
 
     private fun togglePause() {
         paused = !paused
+        restartPauseTimer()
         if (paused) {
             advanceJob?.cancel()
             player?.pause()
             layers[front].image.animate().cancel()
-        } else {
+        } else if (!slideshowStopped) {
             player?.play()
             if (showing?.media?.isVideo != true || !settings.videoPlayToEnd) scheduleAdvance()
         }
@@ -506,6 +509,17 @@ class SlideshowActivity : ComponentActivity() {
         playPause.contentDescription = getString(if (paused) R.string.ctrl_play else R.string.ctrl_pause)
         showBadge(getString(if (paused) R.string.paused else R.string.ctrl_play), sticky = paused)
         showing?.let { showInfo(it, force = true) }
+    }
+
+    /** With "Resume after a pause" on, a forgotten pause ends by itself; any input starts the time over. */
+    private fun restartPauseTimer() {
+        resumePauseJob?.cancel()
+        val seconds = settings.resumePauseSeconds
+        if (!paused || seconds == 0) return
+        resumePauseJob = lifecycleScope.launch {
+            delay(seconds * 1000L)
+            if (paused) togglePause()
+        }
     }
 
     // ---------------------------------------------------------------- video
@@ -678,6 +692,7 @@ class SlideshowActivity : ComponentActivity() {
     override fun onUserInteraction() {
         super.onUserInteraction()
         darkness.input()
+        restartPauseTimer()
     }
 
     @SuppressLint("RestrictedApi") // Lint false positive for ComponentActivity.dispatchKeyEvent.
@@ -830,6 +845,7 @@ class SlideshowActivity : ComponentActivity() {
         if (power.isInteractive) darkness.input()
         handedOver = false
         darkness.evaluate()
+        restartPauseTimer()
         if (showing != null && !paused && !slideshowStopped) {
             player?.play()
             if (showing?.media?.isVideo != true || !settings.videoPlayToEnd) scheduleAdvance()
@@ -839,6 +855,7 @@ class SlideshowActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         advanceJob?.cancel()
+        resumePauseJob?.cancel()
         player?.pause()
         flushShown(force = true)
     }

@@ -568,6 +568,8 @@
     <string name="lock_overview_summary">Pytaj przed pokazaniem albumów i stron</string>
     <string name="lock_settings">Zablokuj ustawienia</string>
     <string name="lock_settings_summary">Pytaj przed ustawieniami oraz przed dodaniem, zmianą lub usunięciem</string>
+    <string name="lock_apps">Zablokuj listę aplikacji</string>
+    <string name="lock_apps_summary">Pytaj przed innymi aplikacjami, ustawieniami Androida, uruchamianiem i wyjściem</string>
     <string name="lock_info">Blokuje to ekrany Better Frame, a nie przycisk ekranu głównego ani ustawienia systemowe Androida. Jeśli zapomnisz, wyczyść dane aplikacji w ustawieniach Androida; albumy i strony zostaną wtedy usunięte.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">Wpisz PIN</string>
@@ -594,4 +596,9 @@
     <string name="site_added">Dodano</string>
     <string name="website_description">Kalendarz, pulpit lub pliki HTML na tym urządzeniu</string>
     <string name="resume">Wznów</string>
+    <string name="kiosk">Tryb kiosku</string>
+    <string name="kiosk_summary">Przypnij Better Frame do ekranu: ekran główny, ostatnie aplikacje i powiadomienia są zablokowane</string>
+    <string name="kiosk_info">Android pyta przed przypięciem. Gest odpinania nadal działa; aby wymagał PIN-u, włącz to w ustawieniach zabezpieczeń Androida, w przypinaniu ekranu. Otwarcie innej aplikacji z Better Frame odpina ekran do czasu powrotu.</string>
+    <string name="resume_pause">Wznawianie po pauzie</string>
+    <string name="resume_pause_summary">Wstrzymany pokaz rusza po %1$s bez aktywności</string>
 </resources>

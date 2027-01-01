@@ -39,6 +39,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.tavca.betterframe.BetterFrameApp
+import io.github.tavca.betterframe.util.KioskActivity
 import io.github.tavca.betterframe.BuildConfig
 import io.github.tavca.betterframe.update.UpdateNotifier
 import androidx.compose.runtime.LaunchedEffect
@@ -51,8 +52,18 @@ import io.github.tavca.betterframe.data.SiteEntity
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import io.github.tavca.betterframe.data.InfoMode
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import kotlinx.coroutines.launch
+
+/** After this long without input, an unlocked menu asks for the PIN again. */
+const val RELOCK_MS = 60_000L
 
 val LocalApp = staticCompositionLocalOf<BetterFrameApp> { error("no app") }
 
@@ -75,7 +86,7 @@ val LocalPlay = staticCompositionLocalOf<PlayAction> {
  * Everything around the slideshow, in Material 3: the album overview (the start screen), the
  * photos of an album, and the settings. Every control works with touch and with a TV remote.
  */
-class MenuActivity : ComponentActivity() {
+class MenuActivity : KioskActivity() {
     private val session: MenuSession by viewModels()
 
     companion object {
@@ -163,15 +174,31 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null, initial: AppSettings
     val canResume = s?.let { !app.startGuard.blocked && canResume(it, albums, sites) } == true
     val updatePhase by app.updater.phase.collectAsStateWithLifecycle()
 
+    val view = LocalView.current
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(owner, session.unlocked, session.lastInput) {
+        if (!session.unlocked) return@LaunchedEffect
+        // Only while in front: coming back from a system picker is no reason to ask.
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(RELOCK_MS)
+            // Typing on the on-screen keyboard is not reported as input.
+            if (ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) == true) session.input()
+            else session.unlocked = false
+        }
+    }
+
     /** A screen that needs the PIN, if the lock asks for it. */
     @Composable
-    fun Gate(settingsToo: Boolean = false, content: @Composable () -> Unit) {
+    fun Gate(settingsToo: Boolean = false, appsToo: Boolean = false, content: @Composable () -> Unit) {
         val settings = s ?: return
         when {
             session.overviewLocked(settings) -> LockScreen {
                 if (canResume) play.resume()
             }
             settingsToo && session.settingsLocked(settings) -> LockScreen {
+                if (!nav.popBackStack("overview", inclusive = false)) onClose()
+            }
+            appsToo && session.appsLocked(settings) -> LockScreen {
                 if (!nav.popBackStack("overview", inclusive = false)) onClose()
             }
             else -> content()
@@ -210,15 +237,15 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null, initial: AppSettings
                     }
                 }
             }
-            composable("apps") { Gate { AppsScreen(back) } }
+            composable("apps") { Gate(appsToo = true) { AppsScreen(back) } }
             composable("settings") { Gate(true) { SettingsHomeScreen(nav, back) } }
             composable("playback") { Gate(true) { PlaybackScreen(back) } }
             composable("display") { Gate(true) { DisplayScreen(back) } }
             composable("videos") { Gate(true) { VideoScreen(back) } }
             composable("overlays") { Gate(true) { OverlayScreen(back) } }
             composable("night") { Gate(true) { NightScreen(back) } }
-            composable("startup") { Gate(true) { StartupScreen(back) } }
-            composable("lock") { Gate(true) { LockSettingsScreen(back) } }
+            composable("startup") { Gate(true, appsToo = true) { StartupScreen(back) } }
+            composable("lock") { Gate(true, appsToo = true) { LockSettingsScreen(back) } }
             composable("storage") { Gate(true) { StorageScreen(back) } }
             composable("about") { Gate(true) { AboutScreen(back) } }
             composable("updates") { Gate(true) { UpdatesScreen(back) } }
@@ -283,7 +310,7 @@ private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
                 icon = R.drawable.ic_autorenew) { v -> update { it.copy(autoReturnSeconds = v) } }
         }
         item {
-            NavRow(stringResource(R.string.lock), s?.let { stringResource(if (it.lockHash.isEmpty() || !(it.lockOverview || it.lockSettings)) R.string.off else R.string.lock_on) }, R.drawable.ic_lock) {
+            NavRow(stringResource(R.string.lock), s?.let { stringResource(if (it.lockHash.isEmpty() || !(it.lockOverview || it.lockSettings || it.lockApps)) R.string.off else R.string.lock_on) }, R.drawable.ic_lock) {
                 nav.navigate("lock")
             }
         }
@@ -305,8 +332,14 @@ private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
 @Composable
 private fun ExitRow() {
     val context = LocalContext.current
+    val session = LocalSession.current
+    val (s, _) = rememberSettings()
     var confirm by remember { mutableStateOf(false) }
-    PrefRow(stringResource(R.string.exit_app), stringResource(R.string.exit_app_summary), R.drawable.ic_exit_to_app, onClick = { confirm = true })
+    PrefRow(stringResource(R.string.exit_app), stringResource(R.string.exit_app_summary), R.drawable.ic_exit_to_app, onClick = {
+        // Leaving leads to the other apps, so the app list's lock covers it.
+        val settings = s ?: return@PrefRow
+        if (session.appsLocked(settings)) session.pending = { confirm = true } else confirm = true
+    })
     if (confirm) {
         val (isHome, other) = remember { homeState(context) }
         val focus = remember { FocusRequester() }
@@ -357,6 +390,7 @@ private fun homeState(context: Context): Pair<Boolean, ComponentName?> {
 fun exitApp(activity: Activity) {
     // The night's "Screen off" wake-up would otherwise bring the slideshow back in the morning.
     WakeReceiver.cancel(activity)
+    (activity as? KioskActivity)?.releaseKiosk()
     val (isHome, other) = homeState(activity)
     if (isHome && other != null) {
         runCatching {
