@@ -20,7 +20,15 @@ import androidx.compose.ui.res.painterResource
 import io.github.tavca.betterframe.slideshow.WakeReceiver
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -41,7 +49,9 @@ import androidx.compose.runtime.LaunchedEffect
 import io.github.tavca.betterframe.R
 import androidx.compose.ui.res.stringResource
 import io.github.tavca.betterframe.data.AlbumType
+import io.github.tavca.betterframe.data.AlbumWithCount
 import io.github.tavca.betterframe.data.AppSettings
+import io.github.tavca.betterframe.data.SiteEntity
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import io.github.tavca.betterframe.data.InfoMode
@@ -50,18 +60,28 @@ import kotlinx.coroutines.launch
 
 val LocalApp = staticCompositionLocalOf<BetterFrameApp> { error("no app") }
 
-/** Starts the slideshow (optionally at one photo) and closes the menu. */
-fun interface PlayAction {
+/** Starts what is current (the slideshow, optionally at one photo, or a website) and closes the menu. */
+interface PlayAction {
     fun play(startMediaId: Long)
+
+    /** The same without anyone asking for it: after a timeout. */
+    fun resume()
 }
 
-val LocalPlay = staticCompositionLocalOf { PlayAction { } }
+val LocalPlay = staticCompositionLocalOf<PlayAction> {
+    object : PlayAction {
+        override fun play(startMediaId: Long) = Unit
+        override fun resume() = Unit
+    }
+}
 
 /**
  * Everything around the slideshow, in Material 3: the album overview (the start screen), the
  * photos of an album, and the settings. Every control works with touch and with a TV remote.
  */
 class MenuActivity : ComponentActivity() {
+    private val session: MenuSession by viewModels()
+
     companion object {
         const val EXTRA_ROUTE = "route"
         const val EXTRA_START_UPDATE = "start_update"
@@ -71,12 +91,24 @@ class MenuActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as BetterFrameApp
-        val play = PlayAction { startMediaId ->
+        fun open(startMediaId: Long) {
             startActivity(
                 Intent(this, SlideshowActivity::class.java)
                     .putExtra(SlideshowActivity.EXTRA_START_MEDIA, startMediaId)
             )
             finish()
+        }
+        val play = object : PlayAction {
+            override fun play(startMediaId: Long) {
+                // Chosen by hand: the safety exit starts counting afresh.
+                app.startGuard.userStarted()
+                open(startMediaId)
+            }
+
+            override fun resume() {
+                app.startGuard.expectedStart()
+                open(0)
+            }
         }
         // From the update notification: open the Updates screen, maybe starting the install.
         val route = intent.getStringExtra(EXTRA_ROUTE)
@@ -89,11 +121,22 @@ class MenuActivity : ComponentActivity() {
         setContent {
             val theme by app.settings.settings.collectAsStateWithLifecycle(initialTheme)
             BetterFrameTheme(theme.themeMode, theme.accent) {
-                CompositionLocalProvider(LocalApp provides app, LocalPlay provides play) {
+                CompositionLocalProvider(LocalApp provides app, LocalPlay provides play, LocalSession provides session) {
                     MenuNav(onClose = { finish() }, openRoute = route.takeIf { savedInstanceState == null })
                 }
             }
         }
+    }
+
+    /** Any touch or key restarts the countdowns back to the content and out of the PIN screen. */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        session.input()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        session.input()
     }
 }
 
@@ -113,40 +156,87 @@ fun MenuNav(onClose: () -> Unit, openRoute: String? = null) {
     LaunchedEffect(openRoute) {
         if (openRoute == "updates" && BuildConfig.SELF_UPDATE) nav.navigate("updates")
     }
-    NavHost(navController = nav, startDestination = "overview") {
-        composable("overview") { OverviewScreen(nav) }
-        composable("album/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
-            AlbumPhotosScreen(entry.arguments!!.getLong("id"), nav, back)
+    val app = LocalApp.current
+    val play = LocalPlay.current
+    val session = LocalSession.current
+    val (s, _) = rememberSettings()
+    val albums by remember { app.db.albums().observeWithCounts() }.collectAsStateWithLifecycle(initialValue = null)
+    val sites by remember { app.db.sites().observeAll() }.collectAsStateWithLifecycle(initialValue = null)
+    val canResume = s != null && !app.startGuard.blocked && canResume(s, albums, sites)
+    val updatePhase by app.updater.phase.collectAsStateWithLifecycle()
+
+    /** A screen that needs the PIN, if the lock asks for it. */
+    @Composable
+    fun Gate(settingsToo: Boolean = false, content: @Composable () -> Unit) {
+        val settings = s ?: return
+        when {
+            session.overviewLocked(settings) -> LockScreen {
+                if (canResume) play.resume()
+            }
+            settingsToo && session.settingsLocked(settings) -> LockScreen {
+                if (!nav.popBackStack("overview", inclusive = false)) onClose()
+            }
+            else -> content()
         }
-        composable(
-            "photo/{albumId}/{mediaId}",
-            arguments = listOf(navArgument("albumId") { type = NavType.LongType }, navArgument("mediaId") { type = NavType.LongType }),
-        ) { entry ->
-            PhotoViewerScreen(entry.arguments!!.getLong("albumId"), entry.arguments!!.getLong("mediaId"), back)
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        NavHost(navController = nav, startDestination = "overview") {
+            composable("overview") { Gate { OverviewScreen(nav) } }
+            composable("album/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
+                Gate { AlbumPhotosScreen(entry.arguments!!.getLong("id"), nav, back) }
+            }
+            composable(
+                "photo/{albumId}/{mediaId}",
+                arguments = listOf(navArgument("albumId") { type = NavType.LongType }, navArgument("mediaId") { type = NavType.LongType }),
+            ) { entry ->
+                Gate { PhotoViewerScreen(entry.arguments!!.getLong("albumId"), entry.arguments!!.getLong("mediaId"), back) }
+            }
+            composable("add") { Gate(true) { AddAlbumScreen(nav, back) } }
+            composable(
+                "edit/{type}/{id}",
+                arguments = listOf(navArgument("type") { type = NavType.StringType }, navArgument("id") { type = NavType.LongType }),
+            ) { entry ->
+                val type = AlbumType.valueOf(entry.arguments!!.getString("type")!!)
+                val id = entry.arguments!!.getLong("id")
+                Gate(true) { if (type == AlbumType.META) MetaAlbumEditor(id, back) else AlbumEditor(type, id, back) }
+            }
+            composable("site/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
+                Gate { SiteScreen(entry.arguments!!.getLong("id"), nav, back) }
+            }
+            composable("siteEdit/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
+                Gate(true) { SiteEditor(entry.arguments!!.getLong("id"), back) }
+            }
+            composable("apps") { Gate { AppsScreen(back) } }
+            composable("settings") { Gate(true) { SettingsHomeScreen(nav, back) } }
+            composable("playback") { Gate(true) { PlaybackScreen(back) } }
+            composable("display") { Gate(true) { DisplayScreen(back) } }
+            composable("videos") { Gate(true) { VideoScreen(back) } }
+            composable("overlays") { Gate(true) { OverlayScreen(back) } }
+            composable("night") { Gate(true) { NightScreen(back) } }
+            composable("startup") { Gate(true) { StartupScreen(back) } }
+            composable("lock") { Gate(true) { LockSettingsScreen(back) } }
+            composable("storage") { Gate(true) { StorageScreen(back) } }
+            composable("about") { Gate(true) { AboutScreen(back) } }
+            composable("updates") { Gate(true) { UpdatesScreen(back) } }
+            composable("appearance") { Gate(true) { AppearanceScreen(back) } }
         }
-        composable("add") { AddAlbumScreen(nav, back) }
-        composable(
-            "edit/{type}/{id}",
-            arguments = listOf(navArgument("type") { type = NavType.StringType }, navArgument("id") { type = NavType.LongType }),
-        ) { entry ->
-            val type = AlbumType.valueOf(entry.arguments!!.getString("type")!!)
-            val id = entry.arguments!!.getLong("id")
-            if (type == AlbumType.META) MetaAlbumEditor(id, back) else AlbumEditor(type, id, back)
-        }
-        composable("apps") { AppsScreen(back) }
-        composable("settings") { SettingsHomeScreen(nav, back) }
-        composable("playback") { PlaybackScreen(back) }
-        composable("display") { DisplayScreen(back) }
-        composable("videos") { VideoScreen(back) }
-        composable("overlays") { OverlayScreen(back) }
-        composable("night") { NightScreen(back) }
-        composable("startup") { StartupScreen(back) }
-        composable("storage") { StorageScreen(back) }
-        composable("about") { AboutScreen(back) }
-        composable("updates") { UpdatesScreen(back) }
-        composable("appearance") { AppearanceScreen(back) }
+    // An action that needs the PIN first.
+    if (session.pending != null) {
+        BackHandler { session.pending = null }
+        LockScreen { session.pending = null }
+    }
+    val seconds = s?.autoReturnSeconds ?: 0
+    if (seconds > 0 && canResume && !updatePhase.busy() && session.lockShowing == 0) {
+        AutoReturn(seconds, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp)) { play.resume() }
+    }
     }
 }
+
+/** Whether there is something to go back to: a website, or an album with something to show. */
+fun canResume(s: AppSettings, albums: List<AlbumWithCount>?, sites: List<SiteEntity>?): Boolean =
+    if (s.currentSiteId != 0L) sites?.any { it.id == s.currentSiteId } == true
+    else albums?.any { it.album.id == s.currentAlbumId && it.itemCount > 0 } == true
 
 /** "22:00–07:00 · Sleep timer: 30 minutes", only the parts that are on, or "Off". */
 @Composable
@@ -155,9 +245,11 @@ private fun nightAndTimerSummary(s: AppSettings): String = listOfNotNull(
     if (s.timerMinutes > 0) stringResource(R.string.timer_summary, formatSeconds(s.timerMinutes * 60)) else null,
 ).joinToString(" · ").ifEmpty { stringResource(R.string.off) }
 
+private val returnChoices = listOf(0, 30, 60, 120, 300)
+
 @Composable
 private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
-    val (s, _) = rememberSettings()
+    val (s, update) = rememberSettings()
     val first = rememberInitialFocus()
 
     PrefScaffold(stringResource(R.string.settings), onBack) {
@@ -176,6 +268,20 @@ private fun SettingsHomeScreen(nav: NavHostController, onBack: () -> Unit) {
         item {
             NavRow(stringResource(R.string.startup), s?.let { stringResource(if (it.startOnBoot) R.string.startup_on else R.string.startup_off) }, R.drawable.ic_power_settings_new) {
                 nav.navigate("startup")
+            }
+        }
+        item {
+            ChoiceRow(stringResource(R.string.auto_return), returnChoices, s?.autoReturnSeconds ?: 0,
+                { if (it == 0) stringResource(R.string.off) else formatSeconds(it) },
+                summary = s?.let {
+                    if (it.autoReturnSeconds == 0) stringResource(R.string.off)
+                    else stringResource(R.string.auto_return_summary, formatSeconds(it.autoReturnSeconds))
+                },
+                icon = R.drawable.ic_autorenew) { v -> update { it.copy(autoReturnSeconds = v) } }
+        }
+        item {
+            NavRow(stringResource(R.string.lock), s?.let { stringResource(if (it.lockHash.isEmpty() || !(it.lockOverview || it.lockSettings)) R.string.off else R.string.lock_on) }, R.drawable.ic_lock) {
+                nav.navigate("lock")
             }
         }
         item { NavRow(stringResource(R.string.storage), s?.let { stringResource(if (it.wifiOnly) R.string.wifi_only else R.string.any_network) }, R.drawable.ic_storage) { nav.navigate("storage") } }
@@ -203,6 +309,7 @@ private fun ExitRow() {
         val focus = remember { FocusRequester() }
         AlertDialog(
             onDismissRequest = { confirm = false },
+            modifier = Modifier.reportsInput(),
             icon = { Icon(painterResource(R.drawable.ic_exit_to_app), contentDescription = null) },
             title = { Text(stringResource(R.string.exit_confirm_title)) },
             text = {

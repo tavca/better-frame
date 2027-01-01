@@ -136,10 +136,11 @@ fun AppsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
+    val session = LocalSession.current
     val focus = LocalFocusManager.current
     OutlinedTextField(
         value = query,
-        onValueChange = onChange,
+        onValueChange = { session.input(); onChange(it) },
         label = { Text(stringResource(R.string.search_apps)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

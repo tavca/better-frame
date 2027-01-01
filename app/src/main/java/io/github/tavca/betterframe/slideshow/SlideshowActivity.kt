@@ -14,7 +14,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
-import android.os.SystemClock
 import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.GestureDetector
@@ -48,11 +47,15 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import io.github.tavca.betterframe.BetterFrameApp
 import io.github.tavca.betterframe.R
+import io.github.tavca.betterframe.boot.StartGuard
+import io.github.tavca.betterframe.settings.isHomeEnabled
+import io.github.tavca.betterframe.ui.CountdownView
+import io.github.tavca.betterframe.ui.secondsLeft
+import io.github.tavca.betterframe.web.WebsiteActivity
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumType
 import io.github.tavca.betterframe.data.AppSettings
 import io.github.tavca.betterframe.data.InfoMode
-import io.github.tavca.betterframe.data.NightMode
 import io.github.tavca.betterframe.data.OrientationLock
 import io.github.tavca.betterframe.data.OverlayPosition
 import io.github.tavca.betterframe.data.PlayRow
@@ -110,6 +113,10 @@ class SlideshowActivity : ComponentActivity() {
     private var pendingStart = 0L
     private var pendingStartUntil = 0L
     private lateinit var nightCover: View
+    private lateinit var countdown: CountdownView
+    private lateinit var darkness: Darkness
+    /** Set once a website was opened on top, until this screen shows again. */
+    private var handedOver = false
 
     private lateinit var loader: BitmapLoader
     private var weakDevice = false
@@ -149,13 +156,24 @@ class SlideshowActivity : ComponentActivity() {
         setContentView(root)
         hideSystemBars()
         takeStartRequest(intent)
+        // A start someone did not ask for counts towards the safety exit (see StartGuard).
+        if (intent.getBooleanExtra(EXTRA_WAKE, false)) app.startGuard.expectedStart() else app.startGuard.autoStart()
         registerReceiver(screenOnReceiver, IntentFilter(Intent.ACTION_SCREEN_ON)) // only the system can send it
 
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { observe() }
-        }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { tickEveryMinute() }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                if (app.startGuard.blocked) {
+                    // As the home screen it has to stay underneath, or Android would start it again at once.
+                    openOverview(replace = !isHomeEnabled(this@SlideshowActivity))
+                    return@repeatOnLifecycle
+                }
+                launch { observe() }
+                launch { tickEveryMinute() }
+                launch { darkness.run(::showCountdown) }
+                // Running this long means nothing is wrong: forget the restarts.
+                delay(StartGuard.WINDOW_MS)
+                app.startGuard.clear()
+            }
         }
     }
 
@@ -180,6 +198,10 @@ class SlideshowActivity : ComponentActivity() {
     }
 
     private fun onData(s: AppSettings, a: AlbumEntity?, all: List<PlayRow>) {
+        if (s.currentSiteId != 0L) {
+            openWebsite(s.currentSiteId)
+            return
+        }
         if (a == null) {
             // Nothing chosen yet (or the album was deleted): the album overview is the place to pick one.
             openOverview(replace = true)
@@ -225,6 +247,14 @@ class SlideshowActivity : ComponentActivity() {
         wasPinned = pin != null
     }
 
+    /** A website is what plays: it opens on top, and this screen stays underneath as the app's start. */
+    private fun openWebsite(siteId: Long) {
+        if (handedOver) return
+        handedOver = true
+        stopPlayback()
+        startActivity(WebsiteActivity.intent(this, siteId))
+    }
+
     /** The photo kept on screen instead of the slideshow, if one is chosen and still there. */
     private fun pinnedId(): Long? = settings.pinnedMediaId.takeIf { it != 0L && it in rows }
 
@@ -258,6 +288,7 @@ class SlideshowActivity : ComponentActivity() {
             OrientationLock.PORTRAIT -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
         }
         root.setBackgroundColor(s.backgroundColor)
+        darkness.settings = s
         // Clock
         clockBox.visibility = if (s.showClock) View.VISIBLE else View.GONE
         clockDate.visibility = if (s.showDate) View.VISIBLE else View.GONE
@@ -279,7 +310,7 @@ class SlideshowActivity : ComponentActivity() {
         }
         if (!first && (old.videoMuted != s.videoMuted)) player?.volume = if (s.videoMuted) 0f else 1f
         if (!first && old.slideSeconds != s.slideSeconds && !paused) scheduleAdvance()
-        evaluateDark()
+        darkness.evaluate()
     }
 
     // ---------------------------------------------------------------- playback
@@ -555,7 +586,6 @@ class SlideshowActivity : ComponentActivity() {
     private suspend fun tickEveryMinute() {
         while (true) {
             updateClock()
-            evaluateDark()
             flushShown(force = false)
             val cal = Calendar.getInstance()
             delay(60_000L - (cal.get(Calendar.SECOND) * 1000L + cal.get(Calendar.MILLISECOND)) + 50)
@@ -585,76 +615,33 @@ class SlideshowActivity : ComponentActivity() {
 
     // ---------------------------------------------------------------- night schedule and sleep timer
 
-    /** How dark the frame is now, or null while the slideshow runs normally. */
-    private var dark: NightMode? = null
-    private var inNight = false
+    private val slideshowStopped get() = darkness.stopped
 
-    /** When someone last touched the frame, pressed a key or woke it (elapsedRealtime). */
-    private var lastInput = SystemClock.elapsedRealtime()
-
-    private val slideshowStopped get() = dark != null && dark != NightMode.DIM
-
-    /** Runs every minute, and after anything that may change the answer. */
-    private fun evaluateDark() {
-        val s = settings
-        val cal = Calendar.getInstance()
-        val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-        val nowInNight = s.nightEnabled && NightSchedule.isNight(nowMin, s.nightStartMinutes, s.nightEndMinutes)
-        if (inNight && !nowInNight) lastInput = SystemClock.elapsedRealtime() // the morning also ends the timer's sleep
-        inNight = nowInNight
-        val night = s.nightMode.takeIf { inNight && System.currentTimeMillis() >= nightSnoozeUntil }
-        val timer = s.timerAction.look.takeIf {
-            s.timerMinutes > 0 && SystemClock.elapsedRealtime() - lastInput >= s.timerMinutes * 60_000L
-        }
-        val wanted = listOfNotNull(night, timer).maxOrNull()
-
-        if (wanted == NightMode.SLEEP && s.nightEnabled) {
-            val wakeAt = System.currentTimeMillis() + NightSchedule.minutesUntil(nowMin, s.nightEndMinutes) * 60_000L -
-                cal.get(Calendar.SECOND) * 1000L
-            WakeReceiver.schedule(this, wakeAt)
-        } else if (dark == NightMode.SLEEP) {
-            WakeReceiver.cancel(this)
-        }
-        if (wanted == dark) return
-
-        val wasStopped = slideshowStopped
-        dark = wanted
-        applyDarkLook()
-        if (slideshowStopped && !wasStopped) {
+    private fun onStoppedChanged(stopped: Boolean) {
+        if (stopped) {
             hideControls()
             advanceJob?.cancel()
             player?.pause()
-        } else if (!slideshowStopped && wasStopped && !paused) {
+        } else if (!paused) {
             player?.play()
             if (rows.isNotEmpty()) advance(forward = true, user = false)
         }
     }
 
-    private fun applyDarkLook() {
-        val look = dark
-        nightCover.visibility = if (look == null) View.GONE else View.VISIBLE
-        nightCover.alpha = if (look == NightMode.DIM) 0.8f else 1f
-        setBrightness(
-            when (look) {
-                null -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-                NightMode.DIM -> 0.01f
-                NightMode.BLACK, NightMode.SLEEP -> 0f
-            },
+    private fun showCountdown(c: DarkCountdown?) {
+        if (c == null) countdown.hide()
+        else countdown.show(
+            getString(if (c.night) R.string.countdown_night else R.string.countdown_sleep, secondsLeft(c.remainingMs)),
+            c.remainingMs, c.totalMs,
         )
-        if (look == NightMode.SLEEP) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        else window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     /** Someone turned the screen on: the sleep timer starts again. */
     private val screenOnReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            lastInput = SystemClock.elapsedRealtime()
-            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) evaluateDark()
+            darkness.input()
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) darkness.evaluate()
         }
-    }
-
-    private fun setBrightness(value: Float) {
-        window.attributes = window.attributes.apply { screenBrightness = value }
     }
 
     // ---------------------------------------------------------------- shown counts
@@ -687,26 +674,16 @@ class SlideshowActivity : ComponentActivity() {
         }
     }
 
-    /** During the night, any key or touch brings the slideshow back for half an hour. */
-    private var nightSnoozeUntil = 0L
-
-    private fun wake() {
-        lastInput = SystemClock.elapsedRealtime()
-        // Not when only the sleep timer was up: a night starting soon should still begin on time.
-        if (inNight) nightSnoozeUntil = System.currentTimeMillis() + 30 * 60_000L
-        evaluateDark()
-    }
-
     /** Called by Android for every key press and touch. */
     override fun onUserInteraction() {
         super.onUserInteraction()
-        lastInput = SystemClock.elapsedRealtime()
+        darkness.input()
     }
 
     @SuppressLint("RestrictedApi") // Lint false positive for ComponentActivity.dispatchKeyEvent.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (dark != null && event.keyCode != KeyEvent.KEYCODE_BACK) {
-            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) wake()
+        if (darkness.look != null && event.keyCode != KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) darkness.wake()
             return true
         }
         return super.dispatchKeyEvent(event)
@@ -788,8 +765,8 @@ class SlideshowActivity : ComponentActivity() {
     @SuppressLint("ClickableViewAccessibility")
     private fun installTouch() {
         root.setOnTouchListener { _, ev ->
-            if (dark != null) {
-                if (ev.action == MotionEvent.ACTION_UP) wake()
+            if (darkness.look != null) {
+                if (ev.action == MotionEvent.ACTION_UP) darkness.wake()
                 true
             } else gestures.onTouchEvent(ev)
         }
@@ -835,8 +812,8 @@ class SlideshowActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_WAKE, false)) {
-            lastInput = SystemClock.elapsedRealtime()
-            evaluateDark()
+            darkness.input()
+            darkness.evaluate()
         }
         takeStartRequest(intent)
     }
@@ -850,8 +827,9 @@ class SlideshowActivity : ComponentActivity() {
         super.onStart()
         // Opened, or back from the menu. Some devices also restart the activity while the screen goes off.
         val power = getSystemService(POWER_SERVICE) as PowerManager
-        if (power.isInteractive) lastInput = SystemClock.elapsedRealtime()
-        evaluateDark()
+        if (power.isInteractive) darkness.input()
+        handedOver = false
+        darkness.evaluate()
         if (showing != null && !paused && !slideshowStopped) {
             player?.play()
             if (showing?.media?.isVideo != true || !settings.videoPlayToEnd) scheduleAdvance()
@@ -921,7 +899,6 @@ class SlideshowActivity : ComponentActivity() {
             setBackgroundColor(Color.BLACK)
             isFocusable = true
             isFocusableInTouchMode = false
-            keepScreenOn = true
             // The activity handles rotation itself (configChanges), so nothing is rebuilt: re-place
             // the photo whenever the screen size changes. Waiting for the layout matters, because
             // onConfigurationChanged runs before the new size is known.
@@ -981,6 +958,10 @@ class SlideshowActivity : ComponentActivity() {
 
         nightCover = View(this).apply { setBackgroundColor(Color.BLACK); translationZ = 20f; visibility = View.GONE }
         root.addView(nightCover, FrameLayout.LayoutParams(match, match))
+        countdown = CountdownView(this).apply { translationZ = 21f }
+        root.addView(countdown, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(24) })
+        darkness = Darkness(this, nightCover, onStoppedChanged = ::onStoppedChanged)
         installTouch()
     }
 

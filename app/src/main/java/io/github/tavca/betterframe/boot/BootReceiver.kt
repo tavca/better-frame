@@ -11,7 +11,7 @@ import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import kotlinx.coroutines.launch
 
 /**
- * Starts the slideshow after the device boots, if enabled. On Android 10+ an app may only
+ * Starts the slideshow or website after the device boots, if enabled. On Android 10+ an app may only
  * start an activity from the background when it holds "Display over other apps".
  */
 class BootReceiver : BroadcastReceiver() {
@@ -24,10 +24,14 @@ class BootReceiver : BroadcastReceiver() {
                 val boot = intent.action != Intent.ACTION_MY_PACKAGE_REPLACED
                 // After a self-update, reopen what was on screen before.
                 val relaunch = if (boot) null else app.updater.current().relaunch?.also { app.updater.setRelaunch(null) }
+                // An update that reopens the app is expected; a boot counts towards the safety exit.
+                if (relaunch != null) app.startGuard.expectedStart()
+                val autoStart = boot && app.settings.current().startOnBoot && canStartFromBackground(context)
+                val allowed = !autoStart || app.startGuard.autoStart()
                 val target = when {
                     relaunch == "menu" -> MenuActivity::class.java
                     relaunch == "slideshow" -> SlideshowActivity::class.java
-                    boot && app.settings.current().startOnBoot -> SlideshowActivity::class.java
+                    autoStart -> if (allowed) SlideshowActivity::class.java else MenuActivity::class.java
                     else -> null
                 }
                 if (target != null && canStartFromBackground(context)) {

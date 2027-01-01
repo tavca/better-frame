@@ -114,6 +114,7 @@
     <string name="video_mode_exclude">Video’s uitsluiten</string>
 
     <string name="resume_slideshow">Diavoorstelling hervatten</string>
+    <string name="resume_website">Website hervatten</string>
     <string name="play_album">Album afspelen</string>
     <string name="welcome_title">Welkom bij Better Frame</string>
     <string name="welcome_body">Voeg een album toe om een diavoorstelling te starten: een map op dit apparaat, een gedeelde Google Foto’s- of iCloud-link, een WebDAV-server, of een JSON- of RSS-feed.</string>
@@ -258,7 +259,7 @@
     <string name="timer_info">De tijd begint opnieuw bij elke aanraking of toetsdruk. Daarna blijft de lijst uit tot je hem wekt of tot het nachtschema de nacht beëindigt.</string>
 
     <string name="start_on_boot">Starten als het apparaat aangaat</string>
-    <string name="start_on_boot_summary">Opent de diavoorstelling na een herstart</string>
+    <string name="start_on_boot_summary">Opent na een herstart de laatste diavoorstelling of website</string>
     <string name="use_as_home">Als startscherm gebruiken</string>
     <string name="use_as_home_summary">Voor vaste fotolijsten: de startknop opent de diavoorstelling</string>
     <string name="startup_info">Vanaf Android 10 mogen apps alleen vanzelf openen als ze ‘over andere apps mogen tekenen’. Heeft je apparaat daar geen instelling voor, gebruik Better Frame dan als startscherm.</string>
@@ -477,4 +478,99 @@
     <string name="clear_search">Zoekopdracht wissen</string>
     <string name="no_apps_found">Geen apps gevonden</string>
     <string name="app_open_failed">Kan %1$s niet openen</string>
+    <!-- Websites -->
+    <string name="section_albums">Albums</string>
+    <string name="section_websites">Websites</string>
+    <string name="add_website">Website toevoegen</string>
+    <string name="edit_website">Website bewerken</string>
+    <string name="delete_website">Website verwijderen</string>
+    <string name="delete_website_body">De website en de instellingen ervan worden uit Better Frame verwijderd.</string>
+    <string name="open_website">Op volledig scherm openen</string>
+    <string name="website">Website</string>
+    <string name="website_source">Bron</string>
+    <string name="source_address">Webadres</string>
+    <string name="source_file">HTML-bestand op dit apparaat</string>
+    <string name="source_folder">Map op dit apparaat</string>
+    <string name="address_label">Adres</string>
+    <string name="choose_html_file">Kies een HTML-bestand</string>
+    <string name="start_page">Startpagina (leeg: index.html)</string>
+    <string name="error_choose_file">Kies eerst een bestand of map</string>
+    <string name="error_no_picker">Dit apparaat heeft geen bestandskiezer</string>
+    <string name="site_local_file">HTML-bestand op dit apparaat</string>
+    <string name="site_local_folder">Map op dit apparaat</string>
+    <string name="on_device">Op dit apparaat</string>
+    <string name="exit_website">Website sluiten</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">Manieren om te verlaten</string>
+    <string name="exit_by_button">Knop in een hoek</string>
+    <string name="exit_by_long_press">Houd het scherm 2 seconden ingedrukt</string>
+    <string name="exit_by_ok">Houd OK op de afstandsbediening 2 seconden vast</string>
+    <string name="exit_by_back">Terugtoets</string>
+    <string name="exit_by_back_summary">Gaat eerst terug in de pagina en verlaat die dan</string>
+    <string name="exit_by_script">Functie in de pagina</string>
+    <string name="no_exit_warning">Alles staat uit: alleen opnieuw opstarten verlaat deze website.</string>
+    <string name="safety_exit_info">Altijd aan: als de app of het apparaat 4 keer binnen 30 minuten opnieuw start, start er niets vanzelf.</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">Wat deze website mag</string>
+    <string name="functions_info">Voor de pagina beschikbaar als window.betterFrame. Zet alleen aan wat je eraan toevertrouwt.</string>
+    <string name="allow_control">Better Frame bedienen</string>
+    <string name="allow_control_summary">De diavoorstelling starten, een andere website openen, herladen</string>
+    <string name="allow_brightness">Schermhelderheid</string>
+    <string name="allow_screen">Scherm</string>
+    <string name="allow_screen_summary">Zwart scherm, het scherm aan houden of laten uitgaan</string>
+    <string name="allow_sound">Volume</string>
+    <string name="allow_device">Apparaatinformatie</string>
+    <string name="allow_device_summary">Batterij, opladen, netwerk, model</string>
+    <string name="allow_orientation">Schermstand</string>
+    <string name="section_script">Eigen script</string>
+    <string name="own_script">Je eigen JavaScript uitvoeren</string>
+    <string name="own_script_summary">Nadat een pagina van deze website is geladen</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">%1$s kon niet worden geladen\n%2$s</string>
+    <string name="web_no_webview">Android System WebView is niet beschikbaar op dit apparaat</string>
+    <string name="web_certificate">De verbinding is niet veilig (certificaatfout)</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">Er is niets gestart</string>
+    <string name="safety_body">Better Frame is in korte tijd meerdere keren opnieuw gestart en heeft daarom de diavoorstelling of website niet vanzelf gestart. Open er een met de hand om weer normaal verder te gaan.</string>
+
+    <!-- PIN or password -->
+    <string name="lock">Vergrendeling</string>
+    <string name="lock_on">Aan</string>
+    <string name="set_pin">Pincode instellen</string>
+    <string name="set_password">Wachtwoord instellen</string>
+    <string name="change_to_pin">Wijzigen naar nieuwe pincode</string>
+    <string name="change_to_password">Wijzigen naar nieuw wachtwoord</string>
+    <string name="remove_lock">Vergrendeling verwijderen</string>
+    <string name="lock_overview">Overzicht vergrendelen</string>
+    <string name="lock_overview_summary">Vragen voordat albums en websites worden getoond</string>
+    <string name="lock_settings">Instellingen vergrendelen</string>
+    <string name="lock_settings_summary">Vragen vóór de instellingen en vóór toevoegen, wijzigen of verwijderen</string>
+    <string name="lock_info">Dit vergrendelt de schermen van Better Frame zelf, niet de startknop of systeeminstellingen van Android. Als je het vergeet, wis dan de gegevens van de app in de Android-instellingen; albums en websites worden dan verwijderd.</string>
+    <string name="pin">Pincode</string>
+    <string name="enter_pin">Voer de pincode in</string>
+    <string name="enter_password">Voer het wachtwoord in</string>
+    <string name="current_pin">Huidige pincode</string>
+    <string name="current_password">Huidig wachtwoord</string>
+    <string name="new_pin">Nieuwe pincode</string>
+    <string name="new_password">Nieuw wachtwoord</string>
+    <string name="repeat_secret">Herhalen</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="wrong_pin">Verkeerde pincode</string>
+    <string name="wrong_password">Verkeerd wachtwoord</string>
+    <string name="secret_too_short">Gebruik minstens %1$d tekens</string>
+    <string name="secrets_differ">De twee invoeren verschillen</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">Automatisch terugkeren</string>
+    <string name="auto_return_summary">Na %1$s zonder invoer terug naar de diavoorstelling of website</string>
+    <string name="countdown_return">Terug over %1$d s</string>
+    <string name="countdown_close">Sluit over %1$d s</string>
+    <string name="lock_wait">Probeer opnieuw over %1$d s</string>
+    <string name="countdown_retry">Nieuwe poging over %1$d s</string>
+    <string name="countdown_sleep">Slaaptimer over %1$d s</string>
+    <string name="countdown_night">Nachtschema over %1$d s</string>
 </resources>

@@ -117,6 +117,7 @@
     <string name="video_mode_exclude">Excluir vídeos</string>
 
     <string name="resume_slideshow">Reanudar presentación</string>
+    <string name="resume_website">Volver al sitio web</string>
     <string name="play_album">Reproducir álbum</string>
     <string name="welcome_title">Te damos la bienvenida a Better Frame</string>
     <string name="welcome_body">Añade un álbum para empezar una presentación: una carpeta de este dispositivo, un enlace compartido de Google Fotos o iCloud, un servidor WebDAV o un feed JSON o RSS.</string>
@@ -264,7 +265,7 @@
     <string name="timer_info">El tiempo vuelve a empezar cada vez que tocas la pantalla o pulsas una tecla. Después, el marco queda apagado hasta que lo despiertes o hasta que termine la noche del horario nocturno.</string>
 
     <string name="start_on_boot">Iniciar al encender el dispositivo</string>
-    <string name="start_on_boot_summary">Abre la presentación tras reiniciar</string>
+    <string name="start_on_boot_summary">Abre la última presentación o sitio web tras reiniciar</string>
     <string name="use_as_home">Usar como pantalla de inicio</string>
     <string name="use_as_home_summary">Para marcos dedicados: el botón de inicio abre la presentación</string>
     <string name="startup_info">Desde Android 10, las apps solo pueden abrirse solas si pueden «mostrarse sobre otras apps». Si tu dispositivo no tiene ese ajuste, usa Better Frame como pantalla de inicio.</string>
@@ -485,4 +486,99 @@
     <string name="clear_search">Borrar búsqueda</string>
     <string name="no_apps_found">No se encontraron aplicaciones</string>
     <string name="app_open_failed">No se pudo abrir %1$s</string>
+    <!-- Websites -->
+    <string name="section_albums">Álbumes</string>
+    <string name="section_websites">Sitios web</string>
+    <string name="add_website">Añadir sitio web</string>
+    <string name="edit_website">Editar sitio web</string>
+    <string name="delete_website">Eliminar sitio web</string>
+    <string name="delete_website_body">El sitio web y sus ajustes se eliminan de Better Frame.</string>
+    <string name="open_website">Abrir en pantalla completa</string>
+    <string name="website">Sitio web</string>
+    <string name="website_source">Origen</string>
+    <string name="source_address">Dirección web</string>
+    <string name="source_file">Archivo HTML de este dispositivo</string>
+    <string name="source_folder">Carpeta de este dispositivo</string>
+    <string name="address_label">Dirección</string>
+    <string name="choose_html_file">Elegir un archivo HTML</string>
+    <string name="start_page">Página inicial (vacío: index.html)</string>
+    <string name="error_choose_file">Elige primero un archivo o una carpeta</string>
+    <string name="error_no_picker">Este dispositivo no tiene selector de archivos</string>
+    <string name="site_local_file">Archivo HTML de este dispositivo</string>
+    <string name="site_local_folder">Carpeta de este dispositivo</string>
+    <string name="on_device">En este dispositivo</string>
+    <string name="exit_website">Cerrar sitio web</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">Formas de salir</string>
+    <string name="exit_by_button">Botón en una esquina</string>
+    <string name="exit_by_long_press">Mantener pulsada la pantalla 2 segundos</string>
+    <string name="exit_by_ok">Mantener OK en el mando 2 segundos</string>
+    <string name="exit_by_back">Tecla Atrás</string>
+    <string name="exit_by_back_summary">Primero retrocede en la página y luego sale</string>
+    <string name="exit_by_script">Función en la página</string>
+    <string name="no_exit_warning">Todas están desactivadas: solo reiniciando se sale de este sitio web.</string>
+    <string name="safety_exit_info">Siempre activo: si la app o el dispositivo se reinician 4 veces en 30 minutos, no se inicia nada automáticamente.</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">Qué puede hacer este sitio web</string>
+    <string name="functions_info">Disponible para la página como window.betterFrame. Activa solo lo que le confíes.</string>
+    <string name="allow_control">Controlar Better Frame</string>
+    <string name="allow_control_summary">Iniciar la presentación, abrir otro sitio web, recargar</string>
+    <string name="allow_brightness">Brillo de la pantalla</string>
+    <string name="allow_screen">Pantalla</string>
+    <string name="allow_screen_summary">Pantalla negra, mantener la pantalla encendida o dejar que se apague</string>
+    <string name="allow_sound">Volumen</string>
+    <string name="allow_device">Información del dispositivo</string>
+    <string name="allow_device_summary">Batería, carga, red, modelo</string>
+    <string name="allow_orientation">Orientación de la pantalla</string>
+    <string name="section_script">Script propio</string>
+    <string name="own_script">Ejecutar tu propio JavaScript</string>
+    <string name="own_script_summary">Después de cargar cada página de este sitio web</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">No se pudo cargar %1$s\n%2$s</string>
+    <string name="web_no_webview">Android System WebView no está disponible en este dispositivo</string>
+    <string name="web_certificate">La conexión no es segura (error de certificado)</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">No se ha iniciado nada</string>
+    <string name="safety_body">Better Frame se ha reiniciado varias veces en poco tiempo, así que no ha iniciado la presentación ni el sitio web automáticamente. Abre uno a mano para volver a la normalidad.</string>
+
+    <!-- PIN or password -->
+    <string name="lock">Bloqueo</string>
+    <string name="lock_on">Activado</string>
+    <string name="set_pin">Definir un PIN</string>
+    <string name="set_password">Definir una contraseña</string>
+    <string name="change_to_pin">Cambiar a un PIN nuevo</string>
+    <string name="change_to_password">Cambiar a una contraseña nueva</string>
+    <string name="remove_lock">Quitar el bloqueo</string>
+    <string name="lock_overview">Bloquear la vista general</string>
+    <string name="lock_overview_summary">Preguntar antes de mostrar álbumes y sitios web</string>
+    <string name="lock_settings">Bloquear los ajustes</string>
+    <string name="lock_settings_summary">Preguntar antes de los ajustes y antes de añadir, cambiar o eliminar</string>
+    <string name="lock_info">Esto bloquea las pantallas de Better Frame, no el botón de inicio ni los ajustes del sistema de Android. Si lo olvidas, borra los datos de la app en los ajustes de Android; se eliminarán los álbumes y sitios web.</string>
+    <string name="pin">PIN</string>
+    <string name="enter_pin">Introduce el PIN</string>
+    <string name="enter_password">Introduce la contraseña</string>
+    <string name="current_pin">PIN actual</string>
+    <string name="current_password">Contraseña actual</string>
+    <string name="new_pin">PIN nuevo</string>
+    <string name="new_password">Contraseña nueva</string>
+    <string name="repeat_secret">Repetir</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="wrong_pin">PIN incorrecto</string>
+    <string name="wrong_password">Contraseña incorrecta</string>
+    <string name="secret_too_short">Usa al menos %1$d caracteres</string>
+    <string name="secrets_differ">Las dos entradas no coinciden</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">Volver automáticamente</string>
+    <string name="auto_return_summary">Volver a la presentación o al sitio web tras %1$s sin actividad</string>
+    <string name="countdown_return">Volviendo en %1$d s</string>
+    <string name="countdown_close">Se cierra en %1$d s</string>
+    <string name="lock_wait">Inténtalo de nuevo en %1$d s</string>
+    <string name="countdown_retry">Reintentando en %1$d s</string>
+    <string name="countdown_sleep">Temporizador de apagado en %1$d s</string>
+    <string name="countdown_night">Horario nocturno en %1$d s</string>
 </resources>

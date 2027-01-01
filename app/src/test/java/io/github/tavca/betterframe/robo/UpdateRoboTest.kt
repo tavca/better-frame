@@ -1,5 +1,8 @@
 package io.github.tavca.betterframe.robo
 
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -227,8 +230,9 @@ class UpdateScreensRoboTest {
         shot("update-overview-card")
 
         compose.onNodeWithContentDescription("Settings").performClick()
+        waitForText("Playback")
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Updates"))
         waitForText("Version 9.0.0 available")
-        compose.onNodeWithText("Updates").performScrollTo()
         shot("update-settings-row")
         compose.onNodeWithText("Updates").performClick()
         waitForText("Download and install")
@@ -255,7 +259,8 @@ class UpdateScreensRoboTest {
     fun upToDate() {
         seed(UpdateRecord(lastCheck = System.currentTimeMillis()))
         compose.onNodeWithContentDescription("Settings").performClick()
-        compose.onNodeWithText("Updates").performScrollTo().performClick()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Updates"))
+        compose.onNodeWithText("Updates").performClick()
         waitForText("Better Frame is up to date")
         shot("update-up-to-date")
     }

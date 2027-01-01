@@ -3,6 +3,7 @@ package io.github.tavca.betterframe
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import io.github.tavca.betterframe.boot.StartGuard
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumType
 import io.github.tavca.betterframe.data.AppDatabase
@@ -15,6 +16,7 @@ import io.github.tavca.betterframe.update.UpdateInstaller
 import io.github.tavca.betterframe.update.UpdateScheduler
 import io.github.tavca.betterframe.update.Updater
 import io.github.tavca.betterframe.util.Http
+import io.github.tavca.betterframe.web.WebsiteActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,6 +30,11 @@ class BetterFrameApp : Application() {
     val db by lazy { AppDatabase.create(this) }
     val settings by lazy { SettingsRepository(this) }
     val http by lazy { Http.createClient(this) }
+    /** The safety exit for starts that happen by themselves. */
+    val startGuard by lazy { StartGuard(this) }
+    /** Wrong PIN entries, and until when the next try has to wait (elapsedRealtime). */
+    var lockFailures = 0
+    var lockBlockedUntil = 0L
     val sync by lazy { SyncEngine(this, db, settings, http) }
     val updater: Updater by lazy {
         Updater(this, http, appScope, installer = { file, interactive, version ->
@@ -52,9 +59,10 @@ class BetterFrameApp : Application() {
 
     fun isInForeground() = resumed != null
 
-    /** "slideshow" or "menu" for the activity on screen, else null. */
+    /** "slideshow" (also for a website) or "menu" for the activity on screen, else null. */
     fun relaunchTarget(): String? = when (resumed) {
-        is SlideshowActivity -> "slideshow"
+        // A website reopens through the slideshow screen, which hands over to it.
+        is SlideshowActivity, is WebsiteActivity -> "slideshow"
         is MenuActivity -> "menu"
         else -> null
     }

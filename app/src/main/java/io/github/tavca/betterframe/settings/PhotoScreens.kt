@@ -178,11 +178,12 @@ private fun syncText(a: AlbumEntity): String? = when (a.syncState) {
 fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit) {
     val app = LocalApp.current
     val play = LocalPlay.current
+    val session = LocalSession.current
     val scope = rememberCoroutineScope()
     val data = rememberAlbumPhotos(albumId)
     val (s, _) = rememberSettings()
     val album = data?.album
-    val playing = s?.currentAlbumId == albumId
+    val playing = s?.currentAlbumId == albumId && s.currentSiteId == 0L
     var menu by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     val tv = isTelevision()
@@ -191,7 +192,7 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
 
     val startPlaying: () -> Unit = {
         scope.launch {
-            app.settings.update { it.copy(currentAlbumId = albumId, pinnedMediaId = 0) }
+            app.settings.update { it.copy(currentAlbumId = albumId, currentSiteId = 0, pinnedMediaId = 0) }
             play.play(0)
         }
     }
@@ -216,7 +217,7 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
     StatusBarIcons(light = themeDark || (!collapsed && cover != null))
 
     val moreMenu: @Composable () -> Unit = {
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.reportsInput()) {
             if (album?.type != AlbumType.META) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.sync_now)) },
@@ -232,7 +233,7 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete_album), color = MaterialTheme.colorScheme.error) },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_delete), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
-                onClick = { menu = false; confirmDelete = true },
+                onClick = { menu = false; session.whenUnlocked(s) { confirmDelete = true } },
             )
         }
     }
@@ -356,6 +357,7 @@ fun AlbumPhotosScreen(albumId: Long, nav: NavHostController, onBack: () -> Unit)
     if (confirmDelete && album != null) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
+            modifier = Modifier.reportsInput(),
             title = { Text(stringResource(R.string.delete_album_title, album.name)) },
             text = { Text(stringResource(R.string.delete_album_body)) },
             confirmButton = {
@@ -700,7 +702,7 @@ fun PhotoViewerScreen(albumId: Long, mediaId: Long, onBack: () -> Unit) {
                 Button(
                     onClick = {
                         scope.launch {
-                            app.settings.update { it.copy(currentAlbumId = albumId, pinnedMediaId = 0) }
+                            app.settings.update { it.copy(currentAlbumId = albumId, currentSiteId = 0, pinnedMediaId = 0) }
                             play.play(id)
                         }
                     },
@@ -714,7 +716,7 @@ fun PhotoViewerScreen(albumId: Long, mediaId: Long, onBack: () -> Unit) {
                 Button(
                     onClick = {
                         scope.launch {
-                            app.settings.update { it.copy(currentAlbumId = albumId, pinnedMediaId = id) }
+                            app.settings.update { it.copy(currentAlbumId = albumId, currentSiteId = 0, pinnedMediaId = id) }
                             play.play(0)
                         }
                     },

@@ -130,6 +130,7 @@
 
     <!-- Overview -->
     <string name="resume_slideshow">Resume slideshow</string>
+    <string name="resume_website">Resume website</string>
     <string name="play_album">Play album</string>
     <string name="welcome_title">Welcome to Better Frame</string>
     <string name="welcome_body">Add an album to start a slideshow: a folder on this device, a Google Photos or iCloud shared link, a WebDAV server, or a JSON or RSS feed.</string>
@@ -285,7 +286,7 @@
 
     <!-- Start-up -->
     <string name="start_on_boot">Start when the device turns on</string>
-    <string name="start_on_boot_summary">Opens the slideshow after a restart</string>
+    <string name="start_on_boot_summary">Opens the last slideshow or website after a restart</string>
     <string name="use_as_home">Use as home screen</string>
     <string name="use_as_home_summary">For dedicated frames: the Home button opens the slideshow</string>
     <string name="startup_info">Android 10 and newer only let apps open on their own when they may \"display over other apps\". If your device has no setting for that, use Better Frame as the home screen instead.</string>
@@ -508,4 +509,100 @@
     <string name="clear_search">Clear search</string>
     <string name="no_apps_found">No apps found</string>
     <string name="app_open_failed">Could not open %1$s</string>
+
+    <!-- Websites -->
+    <string name="section_albums">Albums</string>
+    <string name="section_websites">Websites</string>
+    <string name="add_website">Add website</string>
+    <string name="edit_website">Edit website</string>
+    <string name="delete_website">Delete website</string>
+    <string name="delete_website_body">The website and its settings are removed from Better Frame.</string>
+    <string name="open_website">Open in fullscreen</string>
+    <string name="website">Website</string>
+    <string name="website_source">Source</string>
+    <string name="source_address">Web address</string>
+    <string name="source_file">HTML file on this device</string>
+    <string name="source_folder">Folder on this device</string>
+    <string name="address_label">Address</string>
+    <string name="choose_html_file">Choose an HTML file</string>
+    <string name="start_page">Start page (index.html if empty)</string>
+    <string name="error_choose_file">Choose a file or folder first</string>
+    <string name="error_no_picker">This device has no file picker</string>
+    <string name="site_local_file">HTML file on this device</string>
+    <string name="site_local_folder">Folder on this device</string>
+    <string name="on_device">On this device</string>
+    <string name="exit_website">Close website</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">Ways to leave</string>
+    <string name="exit_by_button">Button in a corner</string>
+    <string name="exit_by_long_press">Hold the screen for 2 seconds</string>
+    <string name="exit_by_ok">Hold OK on the remote for 2 seconds</string>
+    <string name="exit_by_back">Back key</string>
+    <string name="exit_by_back_summary">Goes back in the page first, then leaves</string>
+    <string name="exit_by_script">Function in the page</string>
+    <string name="no_exit_warning">All are off: only restarting leaves this website.</string>
+    <string name="safety_exit_info">Always on: if the app or device restarts 4 times within 30 minutes, nothing starts by itself.</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">What this website may do</string>
+    <string name="functions_info">Available to the page as window.betterFrame. Turn on only what you trust it with.</string>
+    <string name="allow_control">Control Better Frame</string>
+    <string name="allow_control_summary">Start the slideshow, open another website, reload</string>
+    <string name="allow_brightness">Screen brightness</string>
+    <string name="allow_screen">Screen</string>
+    <string name="allow_screen_summary">Black screen, keep the screen on or let it time out</string>
+    <string name="allow_sound">Volume</string>
+    <string name="allow_device">Device information</string>
+    <string name="allow_device_summary">Battery, charging, network, model</string>
+    <string name="allow_orientation">Screen orientation</string>
+    <string name="section_script">Own script</string>
+    <string name="own_script">Run your own JavaScript</string>
+    <string name="own_script_summary">After each page of this website has loaded</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">%1$s could not be loaded\n%2$s</string>
+    <string name="web_no_webview">Android System WebView is not available on this device</string>
+    <string name="web_certificate">The connection is not secure (certificate error)</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">Nothing was started</string>
+    <string name="safety_body">Better Frame restarted several times in a short time, so it did not start the slideshow or website by itself. Open one by hand to go back to normal.</string>
+
+    <!-- PIN or password -->
+    <string name="lock">Lock</string>
+    <string name="lock_on">On</string>
+    <string name="set_pin">Set a PIN</string>
+    <string name="set_password">Set a password</string>
+    <string name="change_to_pin">Change to a new PIN</string>
+    <string name="change_to_password">Change to a new password</string>
+    <string name="remove_lock">Remove the lock</string>
+    <string name="lock_overview">Lock the overview</string>
+    <string name="lock_overview_summary">Ask before showing albums and websites</string>
+    <string name="lock_settings">Lock the settings</string>
+    <string name="lock_settings_summary">Ask before settings, and before adding, changing or deleting</string>
+    <string name="lock_info">This locks Better Frame\'s own screens, not Android\'s Home button or system settings. If you forget it, clear the app\'s data in Android\'s settings; albums and websites are then removed.</string>
+    <string name="pin">PIN</string>
+    <string name="enter_pin">Enter the PIN</string>
+    <string name="enter_password">Enter the password</string>
+    <string name="current_pin">Current PIN</string>
+    <string name="current_password">Current password</string>
+    <string name="new_pin">New PIN</string>
+    <string name="new_password">New password</string>
+    <string name="repeat_secret">Repeat</string>
+    <string name="unlock">Unlock</string>
+    <string name="wrong_pin">Wrong PIN</string>
+    <string name="wrong_password">Wrong password</string>
+    <string name="secret_too_short">Use at least %1$d characters</string>
+    <string name="secrets_differ">The two entries differ</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">Return automatically</string>
+    <string name="auto_return_summary">Back to the slideshow or website after %1$s without input</string>
+    <string name="countdown_return">Returning in %1$d s</string>
+    <string name="countdown_close">Closes in %1$d s</string>
+    <string name="lock_wait">Try again in %1$d s</string>
+    <string name="countdown_retry">Trying again in %1$d s</string>
+    <string name="countdown_sleep">Sleep timer in %1$d s</string>
+    <string name="countdown_night">Night mode in %1$d s</string>
 </resources>

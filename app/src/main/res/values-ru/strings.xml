@@ -120,6 +120,7 @@
     <string name="video_mode_exclude">Без видео</string>
 
     <string name="resume_slideshow">Продолжить слайд-шоу</string>
+    <string name="resume_website">Вернуться к сайту</string>
     <string name="play_album">Показать альбом</string>
     <string name="welcome_title">Добро пожаловать в Better Frame</string>
     <string name="welcome_body">Добавьте альбом, чтобы начать слайд-шоу: папку на этом устройстве, общую ссылку Google Фото или iCloud, сервер WebDAV или ленту JSON или RSS.</string>
@@ -270,7 +271,7 @@
     <string name="timer_info">Каждое касание и нажатие кнопки запускает отсчёт заново. Затем рамка остаётся выключенной, пока вы её не разбудите или пока ночной режим не завершит ночь.</string>
 
     <string name="start_on_boot">Запускать при включении устройства</string>
-    <string name="start_on_boot_summary">Открывает слайд-шоу после перезагрузки</string>
+    <string name="start_on_boot_summary">Открывает последнее слайд-шоу или сайт после перезагрузки</string>
     <string name="use_as_home">Использовать как главный экран</string>
     <string name="use_as_home_summary">Для отдельных фоторамок: кнопка «Домой» открывает слайд-шоу</string>
     <string name="startup_info">Начиная с Android 10 приложения могут открываться сами, только если им разрешено «показывать поверх других приложений». Если на устройстве нет такой настройки, используйте Better Frame как главный экран.</string>
@@ -493,4 +494,99 @@
     <string name="clear_search">Очистить поиск</string>
     <string name="no_apps_found">Приложения не найдены</string>
     <string name="app_open_failed">Не удалось открыть %1$s</string>
+    <!-- Websites -->
+    <string name="section_albums">Альбомы</string>
+    <string name="section_websites">Веб-сайты</string>
+    <string name="add_website">Добавить сайт</string>
+    <string name="edit_website">Изменить сайт</string>
+    <string name="delete_website">Удалить сайт</string>
+    <string name="delete_website_body">Сайт и его настройки будут удалены из Better Frame.</string>
+    <string name="open_website">Открыть на весь экран</string>
+    <string name="website">Веб-сайт</string>
+    <string name="website_source">Источник</string>
+    <string name="source_address">Веб-адрес</string>
+    <string name="source_file">HTML-файл на этом устройстве</string>
+    <string name="source_folder">Папка на этом устройстве</string>
+    <string name="address_label">Адрес</string>
+    <string name="choose_html_file">Выбрать HTML-файл</string>
+    <string name="start_page">Стартовая страница (пусто: index.html)</string>
+    <string name="error_choose_file">Сначала выберите файл или папку</string>
+    <string name="error_no_picker">На этом устройстве нет выбора файлов</string>
+    <string name="site_local_file">HTML-файл на этом устройстве</string>
+    <string name="site_local_folder">Папка на этом устройстве</string>
+    <string name="on_device">На этом устройстве</string>
+    <string name="exit_website">Закрыть сайт</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">Способы выхода</string>
+    <string name="exit_by_button">Кнопка в углу</string>
+    <string name="exit_by_long_press">Удерживать экран 2 секунды</string>
+    <string name="exit_by_ok">Удерживать OK на пульте 2 секунды</string>
+    <string name="exit_by_back">Кнопка «Назад»</string>
+    <string name="exit_by_back_summary">Сначала возврат по странице, затем выход</string>
+    <string name="exit_by_script">Функция на странице</string>
+    <string name="no_exit_warning">Всё выключено: выйти с этого сайта можно только перезапуском.</string>
+    <string name="safety_exit_info">Всегда включено: если приложение или устройство перезапустится 4 раза за 30 минут, ничего не запустится само.</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">Что разрешено этому сайту</string>
+    <string name="functions_info">Доступно странице как window.betterFrame. Включайте только то, что готовы ей доверить.</string>
+    <string name="allow_control">Управление Better Frame</string>
+    <string name="allow_control_summary">Запуск слайд-шоу, открытие другого сайта, перезагрузка</string>
+    <string name="allow_brightness">Яркость экрана</string>
+    <string name="allow_screen">Экран</string>
+    <string name="allow_screen_summary">Чёрный экран, не выключать экран или дать ему погаснуть</string>
+    <string name="allow_sound">Громкость</string>
+    <string name="allow_device">Сведения об устройстве</string>
+    <string name="allow_device_summary">Батарея, зарядка, сеть, модель</string>
+    <string name="allow_orientation">Ориентация экрана</string>
+    <string name="section_script">Свой скрипт</string>
+    <string name="own_script">Выполнять свой JavaScript</string>
+    <string name="own_script_summary">После загрузки каждой страницы этого сайта</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">Не удалось загрузить %1$s\n%2$s</string>
+    <string name="web_no_webview">Android System WebView недоступен на этом устройстве</string>
+    <string name="web_certificate">Соединение не защищено (ошибка сертификата)</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">Ничего не запущено</string>
+    <string name="safety_body">Better Frame несколько раз перезапускался за короткое время, поэтому не запустил слайд-шоу или сайт сам. Откройте что-нибудь вручную, чтобы вернуться к обычной работе.</string>
+
+    <!-- PIN or password -->
+    <string name="lock">Блокировка</string>
+    <string name="lock_on">Вкл.</string>
+    <string name="set_pin">Задать PIN-код</string>
+    <string name="set_password">Задать пароль</string>
+    <string name="change_to_pin">Сменить на новый PIN-код</string>
+    <string name="change_to_password">Сменить на новый пароль</string>
+    <string name="remove_lock">Убрать блокировку</string>
+    <string name="lock_overview">Блокировать обзор</string>
+    <string name="lock_overview_summary">Запрашивать перед показом альбомов и сайтов</string>
+    <string name="lock_settings">Блокировать настройки</string>
+    <string name="lock_settings_summary">Запрашивать перед настройками, а также перед добавлением, изменением и удалением</string>
+    <string name="lock_info">Это блокирует экраны самого Better Frame, но не кнопку «Домой» и не системные настройки Android. Если забудете, очистите данные приложения в настройках Android; альбомы и сайты при этом будут удалены.</string>
+    <string name="pin">PIN-код</string>
+    <string name="enter_pin">Введите PIN-код</string>
+    <string name="enter_password">Введите пароль</string>
+    <string name="current_pin">Текущий PIN-код</string>
+    <string name="current_password">Текущий пароль</string>
+    <string name="new_pin">Новый PIN-код</string>
+    <string name="new_password">Новый пароль</string>
+    <string name="repeat_secret">Повторите</string>
+    <string name="unlock">Разблокировать</string>
+    <string name="wrong_pin">Неверный PIN-код</string>
+    <string name="wrong_password">Неверный пароль</string>
+    <string name="secret_too_short">Минимум символов: %1$d</string>
+    <string name="secrets_differ">Введённые значения не совпадают</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">Автоматический возврат</string>
+    <string name="auto_return_summary">Возврат к слайд-шоу или сайту через %1$s без действий</string>
+    <string name="countdown_return">Возврат через %1$d с</string>
+    <string name="countdown_close">Закроется через %1$d с</string>
+    <string name="lock_wait">Повторите через %1$d с</string>
+    <string name="countdown_retry">Новая попытка через %1$d с</string>
+    <string name="countdown_sleep">Таймер сна через %1$d с</string>
+    <string name="countdown_night">Ночной режим через %1$d с</string>
 </resources>

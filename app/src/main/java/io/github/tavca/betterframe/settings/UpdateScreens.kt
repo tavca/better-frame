@@ -83,7 +83,7 @@ fun rememberUpdateState(): Pair<UpdateRecord?, UpdatePhase> {
     return record to phase
 }
 
-private fun UpdatePhase.busy() =
+fun UpdatePhase.busy() =
     this is UpdatePhase.Checking || this is UpdatePhase.Downloading || this is UpdatePhase.Verifying || this is UpdatePhase.Installing
 
 /** Summary for the "Updates" row in settings. */

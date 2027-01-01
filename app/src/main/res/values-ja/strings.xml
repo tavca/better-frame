@@ -111,6 +111,7 @@
     <string name="video_mode_exclude">動画を除外</string>
 
     <string name="resume_slideshow">スライドショーを再開</string>
+    <string name="resume_website">ウェブサイトに戻る</string>
     <string name="play_album">アルバムを再生</string>
     <string name="welcome_title">Better Frame へようこそ</string>
     <string name="welcome_body">アルバムを追加してスライドショーを始めましょう。この端末のフォルダ、Google フォトや iCloud の共有リンク、WebDAV サーバー、JSON や RSS フィードを使えます。</string>
@@ -252,7 +253,7 @@
     <string name="timer_info">画面に触れるかキーを押すたびに、時間を最初から数え直します。その後は、手動で起こすか、夜間スケジュールの夜が終わるまでオフのままです。</string>
 
     <string name="start_on_boot">端末の電源オン時に起動</string>
-    <string name="start_on_boot_summary">再起動後にスライドショーを開きます</string>
+    <string name="start_on_boot_summary">再起動後に最後のスライドショーまたはウェブサイトを開きます</string>
     <string name="use_as_home">ホーム画面として使う</string>
     <string name="use_as_home_summary">専用フレーム向け：ホームボタンでスライドショーを開きます</string>
     <string name="startup_info">Android 10 以降では、「他のアプリの上に重ねて表示」が許可されたアプリだけが自動で開けます。端末にこの設定がない場合は、Better Frame をホーム画面として使ってください。</string>
@@ -469,4 +470,99 @@
     <string name="clear_search">検索をクリア</string>
     <string name="no_apps_found">アプリが見つかりません</string>
     <string name="app_open_failed">%1$s を開けませんでした</string>
+    <!-- Websites -->
+    <string name="section_albums">アルバム</string>
+    <string name="section_websites">ウェブサイト</string>
+    <string name="add_website">ウェブサイトを追加</string>
+    <string name="edit_website">ウェブサイトを編集</string>
+    <string name="delete_website">ウェブサイトを削除</string>
+    <string name="delete_website_body">このウェブサイトとその設定が Better Frame から削除されます。</string>
+    <string name="open_website">全画面で開く</string>
+    <string name="website">ウェブサイト</string>
+    <string name="website_source">ソース</string>
+    <string name="source_address">ウェブアドレス</string>
+    <string name="source_file">この端末の HTML ファイル</string>
+    <string name="source_folder">この端末のフォルダ</string>
+    <string name="address_label">アドレス</string>
+    <string name="choose_html_file">HTML ファイルを選択</string>
+    <string name="start_page">開始ページ（空欄なら index.html）</string>
+    <string name="error_choose_file">先にファイルかフォルダを選んでください</string>
+    <string name="error_no_picker">この端末にはファイル選択機能がありません</string>
+    <string name="site_local_file">この端末の HTML ファイル</string>
+    <string name="site_local_folder">この端末のフォルダ</string>
+    <string name="on_device">この端末内</string>
+    <string name="exit_website">ウェブサイトを閉じる</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">終了する方法</string>
+    <string name="exit_by_button">隅のボタン</string>
+    <string name="exit_by_long_press">画面を 2 秒間長押し</string>
+    <string name="exit_by_ok">リモコンの OK を 2 秒間長押し</string>
+    <string name="exit_by_back">戻るキー</string>
+    <string name="exit_by_back_summary">まずページ内で戻り、その後終了します</string>
+    <string name="exit_by_script">ページ内の関数</string>
+    <string name="no_exit_warning">すべてオフです。このウェブサイトを終了するには再起動するしかありません。</string>
+    <string name="safety_exit_info">常に有効: アプリや端末が 30 分以内に 4 回再起動すると、何も自動で開始しません。</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">このウェブサイトに許可する操作</string>
+    <string name="functions_info">ページからは window.betterFrame として利用できます。信頼できる操作だけをオンにしてください。</string>
+    <string name="allow_control">Better Frame を操作</string>
+    <string name="allow_control_summary">スライドショーの開始、別のウェブサイトを開く、再読み込み</string>
+    <string name="allow_brightness">画面の明るさ</string>
+    <string name="allow_screen">画面</string>
+    <string name="allow_screen_summary">黒い画面、画面を点灯したままにするか消灯させる</string>
+    <string name="allow_sound">音量</string>
+    <string name="allow_device">端末情報</string>
+    <string name="allow_device_summary">バッテリー、充電、ネットワーク、モデル</string>
+    <string name="allow_orientation">画面の向き</string>
+    <string name="section_script">独自スクリプト</string>
+    <string name="own_script">独自の JavaScript を実行</string>
+    <string name="own_script_summary">このウェブサイトの各ページの読み込み後</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">%1$s を読み込めませんでした\n%2$s</string>
+    <string name="web_no_webview">この端末では Android System WebView を利用できません</string>
+    <string name="web_certificate">接続は安全ではありません（証明書エラー）</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">何も開始しませんでした</string>
+    <string name="safety_body">Better Frame が短時間に何度も再起動したため、スライドショーやウェブサイトを自動で開始しませんでした。通常の状態に戻すには、手動でどれかを開いてください。</string>
+
+    <!-- PIN or password -->
+    <string name="lock">ロック</string>
+    <string name="lock_on">オン</string>
+    <string name="set_pin">PIN を設定</string>
+    <string name="set_password">パスワードを設定</string>
+    <string name="change_to_pin">新しい PIN に変更</string>
+    <string name="change_to_password">新しいパスワードに変更</string>
+    <string name="remove_lock">ロックを解除する</string>
+    <string name="lock_overview">一覧画面をロック</string>
+    <string name="lock_overview_summary">アルバムとウェブサイトを表示する前に確認</string>
+    <string name="lock_settings">設定をロック</string>
+    <string name="lock_settings_summary">設定を開く前と、追加・変更・削除の前に確認</string>
+    <string name="lock_info">これは Better Frame の画面をロックするもので、Android のホームボタンやシステム設定はロックしません。忘れた場合は、Android の設定でアプリのデータを消去してください。アルバムとウェブサイトは削除されます。</string>
+    <string name="pin">PIN</string>
+    <string name="enter_pin">PIN を入力</string>
+    <string name="enter_password">パスワードを入力</string>
+    <string name="current_pin">現在の PIN</string>
+    <string name="current_password">現在のパスワード</string>
+    <string name="new_pin">新しい PIN</string>
+    <string name="new_password">新しいパスワード</string>
+    <string name="repeat_secret">もう一度入力</string>
+    <string name="unlock">ロック解除</string>
+    <string name="wrong_pin">PIN が違います</string>
+    <string name="wrong_password">パスワードが違います</string>
+    <string name="secret_too_short">%1$d 文字以上にしてください</string>
+    <string name="secrets_differ">2 つの入力が一致しません</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">自動で戻る</string>
+    <string name="auto_return_summary">%1$s 間操作がないと、スライドショーかウェブサイトに戻ります</string>
+    <string name="countdown_return">%1$d 秒後に戻ります</string>
+    <string name="countdown_close">%1$d 秒後に閉じます</string>
+    <string name="lock_wait">%1$d 秒後にもう一度お試しください</string>
+    <string name="countdown_retry">%1$d 秒後に再試行します</string>
+    <string name="countdown_sleep">スリープタイマーまで %1$d 秒</string>
+    <string name="countdown_night">夜間スケジュールまで %1$d 秒</string>
 </resources>

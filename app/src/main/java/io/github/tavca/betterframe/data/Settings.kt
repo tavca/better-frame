@@ -127,6 +127,8 @@ data class AppSettings(
     val currentAlbumId: Long = 0,
     /** A single photo kept on screen instead of the slideshow; 0 = none. */
     val pinnedMediaId: Long = 0,
+    /** The website that was opened last; 0 = the album is what plays. */
+    val currentSiteId: Long = 0,
     /** Order of the album overview. */
     val albumSort: AlbumSort = AlbumSort.UPDATED,
 
@@ -174,6 +176,15 @@ data class AppSettings(
 
     // Startup
     val startOnBoot: Boolean = false,
+
+    // Back from the menu to what was playing after this long without input, 0 = never
+    val autoReturnSeconds: Int = 0,
+
+    // PIN or password: a salted hash, and what it protects
+    val lockHash: String = "",
+    val lockNumeric: Boolean = true,
+    val lockOverview: Boolean = false,
+    val lockSettings: Boolean = false,
 
     // Floating Back/Home button over other apps, and where it rests (0 = top, 1 = bottom)
     val navButton: Boolean = false,

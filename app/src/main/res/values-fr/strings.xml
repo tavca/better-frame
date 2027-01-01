@@ -117,6 +117,7 @@
     <string name="video_mode_exclude">Exclure les vidéos</string>
 
     <string name="resume_slideshow">Reprendre le diaporama</string>
+    <string name="resume_website">Reprendre le site web</string>
     <string name="play_album">Lire l’album</string>
     <string name="welcome_title">Bienvenue dans Better Frame</string>
     <string name="welcome_body">Ajoutez un album pour lancer un diaporama : un dossier de cet appareil, un lien partagé Google Photos ou iCloud, un serveur WebDAV, ou un flux JSON ou RSS.</string>
@@ -264,7 +265,7 @@
     <string name="timer_info">Le décompte recommence à chaque toucher ou appui sur une touche. Le cadre reste ensuite éteint jusqu’à ce que vous le réveilliez ou que le mode nuit se termine.</string>
 
     <string name="start_on_boot">Démarrer à l’allumage de l’appareil</string>
-    <string name="start_on_boot_summary">Ouvre le diaporama après un redémarrage</string>
+    <string name="start_on_boot_summary">Ouvre le dernier diaporama ou site web après un redémarrage</string>
     <string name="use_as_home">Utiliser comme écran d’accueil</string>
     <string name="use_as_home_summary">Pour les cadres dédiés : le bouton Accueil ouvre le diaporama</string>
     <string name="startup_info">Depuis Android 10, une app ne peut s’ouvrir seule que si elle peut « s’afficher par-dessus d’autres apps ». Si votre appareil n’a pas ce réglage, utilisez plutôt Better Frame comme écran d’accueil.</string>
@@ -485,4 +486,99 @@
     <string name="clear_search">Effacer la recherche</string>
     <string name="no_apps_found">Aucune application trouvée</string>
     <string name="app_open_failed">Impossible d’ouvrir %1$s</string>
+    <!-- Websites -->
+    <string name="section_albums">Albums</string>
+    <string name="section_websites">Sites web</string>
+    <string name="add_website">Ajouter un site web</string>
+    <string name="edit_website">Modifier le site web</string>
+    <string name="delete_website">Supprimer le site web</string>
+    <string name="delete_website_body">Le site web et ses réglages sont supprimés de Better Frame.</string>
+    <string name="open_website">Ouvrir en plein écran</string>
+    <string name="website">Site web</string>
+    <string name="website_source">Source</string>
+    <string name="source_address">Adresse web</string>
+    <string name="source_file">Fichier HTML sur cet appareil</string>
+    <string name="source_folder">Dossier sur cet appareil</string>
+    <string name="address_label">Adresse</string>
+    <string name="choose_html_file">Choisir un fichier HTML</string>
+    <string name="start_page">Page d’accueil (vide : index.html)</string>
+    <string name="error_choose_file">Choisissez d’abord un fichier ou un dossier</string>
+    <string name="error_no_picker">Cet appareil n’a pas de sélecteur de fichiers</string>
+    <string name="site_local_file">Fichier HTML sur cet appareil</string>
+    <string name="site_local_folder">Dossier sur cet appareil</string>
+    <string name="on_device">Sur cet appareil</string>
+    <string name="exit_website">Fermer le site web</string>
+
+    <!-- Ways out of a website -->
+    <string name="section_exits">Façons de quitter</string>
+    <string name="exit_by_button">Bouton dans un coin</string>
+    <string name="exit_by_long_press">Appui de 2 secondes sur l’écran</string>
+    <string name="exit_by_ok">OK de la télécommande maintenu 2 secondes</string>
+    <string name="exit_by_back">Touche Retour</string>
+    <string name="exit_by_back_summary">Revient d’abord en arrière dans la page, puis quitte</string>
+    <string name="exit_by_script">Fonction dans la page</string>
+    <string name="no_exit_warning">Tout est désactivé : seul un redémarrage permet de quitter ce site web.</string>
+    <string name="safety_exit_info">Toujours actif : si l’application ou l’appareil redémarre 4 fois en 30 minutes, rien ne démarre tout seul.</string>
+
+    <!-- Functions a website may use -->
+    <string name="section_functions">Ce que ce site web peut faire</string>
+    <string name="functions_info">Disponible pour la page sous window.betterFrame. N’activez que ce que vous lui confiez.</string>
+    <string name="allow_control">Contrôler Better Frame</string>
+    <string name="allow_control_summary">Lancer le diaporama, ouvrir un autre site web, recharger</string>
+    <string name="allow_brightness">Luminosité de l’écran</string>
+    <string name="allow_screen">Écran</string>
+    <string name="allow_screen_summary">Écran noir, garder l’écran allumé ou le laisser s’éteindre</string>
+    <string name="allow_sound">Volume</string>
+    <string name="allow_device">Informations sur l’appareil</string>
+    <string name="allow_device_summary">Batterie, charge, réseau, modèle</string>
+    <string name="allow_orientation">Orientation de l’écran</string>
+    <string name="section_script">Script personnel</string>
+    <string name="own_script">Exécuter votre propre JavaScript</string>
+    <string name="own_script_summary">Après le chargement de chaque page de ce site web</string>
+
+    <!-- Website screen -->
+    <string name="web_failed">Impossible de charger %1$s\n%2$s</string>
+    <string name="web_no_webview">Android System WebView n’est pas disponible sur cet appareil</string>
+    <string name="web_certificate">La connexion n’est pas sécurisée (erreur de certificat)</string>
+
+    <!-- Safety exit -->
+    <string name="safety_title">Rien n’a été lancé</string>
+    <string name="safety_body">Better Frame a redémarré plusieurs fois en peu de temps et n’a donc pas lancé de lui-même le diaporama ou le site web. Ouvrez-en un à la main pour revenir à la normale.</string>
+
+    <!-- PIN or password -->
+    <string name="lock">Verrouillage</string>
+    <string name="lock_on">Activé</string>
+    <string name="set_pin">Définir un code PIN</string>
+    <string name="set_password">Définir un mot de passe</string>
+    <string name="change_to_pin">Passer à un nouveau code PIN</string>
+    <string name="change_to_password">Passer à un nouveau mot de passe</string>
+    <string name="remove_lock">Retirer le verrouillage</string>
+    <string name="lock_overview">Verrouiller la vue d’ensemble</string>
+    <string name="lock_overview_summary">Demander avant d’afficher les albums et sites web</string>
+    <string name="lock_settings">Verrouiller les paramètres</string>
+    <string name="lock_settings_summary">Demander avant les paramètres, et avant d’ajouter, modifier ou supprimer</string>
+    <string name="lock_info">Ceci verrouille les écrans de Better Frame, pas le bouton Accueil ni les paramètres système d’Android. En cas d’oubli, effacez les données de l’application dans les paramètres d’Android ; les albums et sites web sont alors supprimés.</string>
+    <string name="pin">PIN</string>
+    <string name="enter_pin">Saisissez le code PIN</string>
+    <string name="enter_password">Saisissez le mot de passe</string>
+    <string name="current_pin">Code PIN actuel</string>
+    <string name="current_password">Mot de passe actuel</string>
+    <string name="new_pin">Nouveau code PIN</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="repeat_secret">Répéter</string>
+    <string name="unlock">Déverrouiller</string>
+    <string name="wrong_pin">Code PIN incorrect</string>
+    <string name="wrong_password">Mot de passe incorrect</string>
+    <string name="secret_too_short">Utilisez au moins %1$d caractères</string>
+    <string name="secrets_differ">Les deux saisies diffèrent</string>
+
+    <!-- Auto return and countdowns -->
+    <string name="auto_return">Revenir automatiquement</string>
+    <string name="auto_return_summary">Retour au diaporama ou au site web après %1$s sans action</string>
+    <string name="countdown_return">Retour dans %1$d s</string>
+    <string name="countdown_close">Fermeture dans %1$d s</string>
+    <string name="lock_wait">Réessayez dans %1$d s</string>
+    <string name="countdown_retry">Nouvel essai dans %1$d s</string>
+    <string name="countdown_sleep">Minuterie de veille dans %1$d s</string>
+    <string name="countdown_night">Mode nuit dans %1$d s</string>
 </resources>

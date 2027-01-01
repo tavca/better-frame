@@ -2,6 +2,16 @@ package io.github.tavca.betterframe.settings
 
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import io.github.tavca.betterframe.data.SiteEntity
+import io.github.tavca.betterframe.data.SiteKind
+import io.github.tavca.betterframe.web.WebsiteActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -110,10 +120,15 @@ fun OverviewScreen(nav: NavHostController) {
     val albums by remember { app.db.albums().observeWithCounts() }.collectAsStateWithLifecycle(initialValue = null)
     val sort = s?.albumSort ?: AlbumSort.UPDATED
     val sorted = remember(albums, sort) { albums?.let { sortAlbums(it, sort) } }
-    val currentId = s?.currentAlbumId ?: 0L
-    val canResume = albums?.any { it.album.id == currentId && it.itemCount > 0 } == true
+    val sites by remember { app.db.sites().observeAll() }.collectAsStateWithLifecycle(initialValue = null)
+    val currentSite = s?.currentSiteId ?: 0L
+    val currentId = if (currentSite == 0L) s?.currentAlbumId ?: 0L else 0L
+    val resumable = s?.let { canResume(it, albums, sites) } == true
+    val blocked = app.startGuard.blocked
+    val resumeLabel = stringResource(if (currentSite != 0L) R.string.resume_website else R.string.resume_slideshow)
     val first = rememberInitialFocus()
-    val focusTarget = sorted?.let { list -> list.firstOrNull { it.album.id == currentId } ?: list.firstOrNull() }?.album?.id
+    val focusSite = currentSite.takeIf { id -> sites?.any { it.id == id } == true }
+    val focusTarget = sorted?.takeIf { focusSite == null }?.let { list -> list.firstOrNull { it.album.id == currentId } ?: list.firstOrNull() }?.album?.id
     val tv = isTelevision()
     val wide = isWide()
     val context = LocalContext.current
@@ -124,16 +139,16 @@ fun OverviewScreen(nav: NavHostController) {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    if (canResume) {
+                    if (resumable) {
                         if (wide) {
                             FilledTonalButton(onClick = { play.play(0) }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
                                 Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null)
                                 Spacer(Modifier.size(8.dp))
-                                Text(stringResource(R.string.resume_slideshow))
+                                Text(resumeLabel)
                             }
                         } else {
                             IconButton(onClick = { play.play(0) }, modifier = Modifier.focusRing(RoundedCornerShape(50))) {
-                                Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = stringResource(R.string.resume_slideshow))
+                                Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = resumeLabel)
                             }
                         }
                     }
@@ -151,6 +166,8 @@ fun OverviewScreen(nav: NavHostController) {
         },
     ) { padding ->
         val list = sorted ?: return@Scaffold
+        val siteList = sites ?: return@Scaffold
+        val empty = list.isEmpty() && siteList.isEmpty()
         val minCell: Dp = when {
             tv -> 180.dp
             wide -> 200.dp
@@ -166,8 +183,11 @@ fun OverviewScreen(nav: NavHostController) {
             item(span = { GridItemSpan(maxLineSpan) }, key = "update") {
                 UpdateCard { nav.navigate("updates") }
             }
-            item(span = { GridItemSpan(maxLineSpan) }, key = "header") {
-                if (list.isEmpty()) WelcomeCard() else SortChip(sort) { chosen -> update { it.copy(albumSort = chosen) } }
+            if (blocked) item(span = { GridItemSpan(maxLineSpan) }, key = "safety") { SafetyCard() }
+            if (empty) item(span = { GridItemSpan(maxLineSpan) }, key = "welcome") { WelcomeCard() }
+            item(span = { GridItemSpan(maxLineSpan) }, key = "albums") { SectionHeader(stringResource(R.string.section_albums)) }
+            if (list.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }, key = "header") {
+                SortChip(sort) { chosen -> update { it.copy(albumSort = chosen) } }
             }
             items(list, key = { it.album.id }) { a ->
                 AlbumCard(
@@ -177,8 +197,15 @@ fun OverviewScreen(nav: NavHostController) {
                 ) { nav.navigate("album/${a.album.id}") }
             }
             item(key = "add") {
-                AddAlbumTile(if (list.isEmpty()) first else null) { nav.navigate("add") }
+                AddTile(stringResource(R.string.add_album), if (list.isEmpty() && focusSite == null) first else null) { nav.navigate("add") }
             }
+            item(span = { GridItemSpan(maxLineSpan) }, key = "websites") { SectionHeader(stringResource(R.string.section_websites)) }
+            items(siteList, key = { "site${it.id}" }) { site ->
+                SiteCard(site, playing = site.id == currentSite, focusRequester = if (site.id == focusSite) first else null) {
+                    nav.navigate("site/${site.id}")
+                }
+            }
+            item(key = "addSite") { AddTile(stringResource(R.string.add_website), null) { nav.navigate("siteEdit/0") } }
         }
     }
 }
@@ -224,7 +251,7 @@ private fun SortChip(sort: AlbumSort, onSort: (AlbumSort) -> Unit) {
             Text(stringResource(sort.label), color = MaterialTheme.colorScheme.onSurface)
             Icon(painterResource(R.drawable.ic_arrow_drop_down), contentDescription = stringResource(R.string.change_sorting), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.reportsInput()) {
             AlbumSort.entries.forEach { option ->
                 DropdownMenuItem(
                     text = {
@@ -264,22 +291,80 @@ private fun AlbumCard(a: AlbumWithCount, playing: Boolean, focusRequester: Focus
                     Icon(painterResource(albumTypeIcon(a.album.type)), contentDescription = stringResource(a.album.type.label), tint = Color.White,
                         modifier = Modifier.size(18.dp))
                 }
-                if (playing) {
-                    Row(
-                        Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(8.dp))
-                            .background(MaterialTheme.colorScheme.primaryContainer).padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null, modifier = Modifier.size(18.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                        Spacer(Modifier.size(4.dp))
-                        Text(stringResource(R.string.now_playing), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                    }
-                }
+                if (playing) NowPlaying(Modifier.align(Alignment.BottomStart))
             }
             Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
                 Text(a.album.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 StatusLine(a)
+            }
+        }
+    }
+}
+
+@Composable
+private fun NowPlaying(modifier: Modifier) {
+    Row(
+        modifier.padding(8.dp).clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer).padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null, modifier = Modifier.size(18.dp),
+            tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        Spacer(Modifier.size(4.dp))
+        Text(stringResource(R.string.now_playing), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+    }
+}
+
+/** Says why nothing started by itself. */
+@Composable
+private fun SafetyCard() {
+    Surface(
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = RoundedCornerShape(24.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.safety_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.safety_body), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** A website: its page icon once it has been opened, a globe until then. */
+@Composable
+private fun SiteCard(site: SiteEntity, playing: Boolean, focusRequester: FocusRequester?, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    val context = LocalContext.current
+    var icon by remember(site.id) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(site.id) {
+        icon = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(WebsiteActivity.iconFile(context, site.id).path)?.asImageBitmap() }
+    }
+    var mod = Modifier.fillMaxWidth()
+    if (focusRequester != null) mod = mod.focusRequester(focusRequester)
+    Surface(
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = mod.focusRing(shape).clip(shape).clickable(onClick = onClick),
+    ) {
+        Column {
+            Box(
+                Modifier.fillMaxWidth().aspectRatio(4f / 3f).background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                contentAlignment = Alignment.Center,
+            ) {
+                val image = icon
+                if (image != null) Image(image, contentDescription = null, modifier = Modifier.size(64.dp))
+                else Icon(painterResource(R.drawable.ic_globe), contentDescription = null, tint = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.size(40.dp))
+                if (playing) NowPlaying(Modifier.align(Alignment.BottomStart))
+            }
+            Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
+                Text(site.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    if (site.kind == SiteKind.WEB) Uri.parse(site.address).host.orEmpty() else stringResource(R.string.on_device),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -322,7 +407,7 @@ private fun StatusLine(a: AlbumWithCount) {
 }
 
 @Composable
-private fun AddAlbumTile(focusRequester: FocusRequester?, onClick: () -> Unit) {
+private fun AddTile(label: String, focusRequester: FocusRequester?, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     val dash = MaterialTheme.colorScheme.outlineVariant
     var mod = Modifier.fillMaxWidth().heightIn(min = 160.dp)
@@ -352,6 +437,6 @@ private fun AddAlbumTile(focusRequester: FocusRequester?, onClick: () -> Unit) {
         ) {
             Icon(painterResource(R.drawable.ic_add), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
         }
-        Text(stringResource(R.string.add_album), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
     }
 }

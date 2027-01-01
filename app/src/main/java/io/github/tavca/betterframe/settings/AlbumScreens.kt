@@ -117,6 +117,7 @@ private fun urlHelp(type: AlbumType) = when (type) {
 /** Editor for all album types that have a source (everything but meta albums). */
 @Composable
 fun AlbumEditor(type: AlbumType, id: Long, onBack: () -> Unit) {
+    val session = LocalSession.current
     val app = LocalApp.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -216,7 +217,7 @@ fun AlbumEditor(type: AlbumType, id: Long, onBack: () -> Unit) {
             item {
                 OutlinedTextField(
                     value = url,
-                    onValueChange = { url = it; testResult = null },
+                    onValueChange = { session.input(); url = it; testResult = null },
                     label = { Text(stringResource(if (type == AlbumType.WEBDAV) R.string.folder_address else R.string.link)) },
                     placeholder = { Text(urlHint(type)) },
                     singleLine = true,
@@ -228,14 +229,14 @@ fun AlbumEditor(type: AlbumType, id: Long, onBack: () -> Unit) {
             if (type == AlbumType.WEBDAV) {
                 item {
                     OutlinedTextField(
-                        value = username, onValueChange = { username = it }, label = { Text(stringResource(R.string.user_name)) }, singleLine = true,
+                        value = username, onValueChange = { session.input(); username = it }, label = { Text(stringResource(R.string.user_name)) }, singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
                 item {
                     OutlinedTextField(
-                        value = password, onValueChange = { password = it },
+                        value = password, onValueChange = { session.input(); password = it },
                         label = { Text(stringResource(R.string.password)) },
                         placeholder = { if (storedSecret.isNotEmpty()) Text(stringResource(R.string.unchanged)) },
                         singleLine = true,
@@ -249,7 +250,7 @@ fun AlbumEditor(type: AlbumType, id: Long, onBack: () -> Unit) {
         }
         item {
             OutlinedTextField(
-                value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.album_name)) }, singleLine = true,
+                value = name, onValueChange = { session.input(); name = it }, label = { Text(stringResource(R.string.album_name)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             )
@@ -346,6 +347,7 @@ private fun defaultName(typeLabel: String, url: String): String =
 
 @Composable
 fun MetaAlbumEditor(id: Long, onBack: () -> Unit) {
+    val session = LocalSession.current
     val app = LocalApp.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -371,7 +373,7 @@ fun MetaAlbumEditor(id: Long, onBack: () -> Unit) {
     PrefScaffold(stringResource(if (id == 0L) R.string.new_meta_album else R.string.edit_meta_album), onBack) {
         item {
             OutlinedTextField(
-                value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.name)) }, singleLine = true,
+                value = name, onValueChange = { session.input(); name = it }, label = { Text(stringResource(R.string.name)) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp).focusRequester(first),
             )
         }

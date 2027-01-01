@@ -234,9 +234,10 @@ fun <T> ChoiceDialog(
     val initial = remember { FocusRequester() }
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.reportsInput(),
         title = { Text(title) },
         text = {
-            LazyColumn(Modifier.fillMaxWidth()) {
+            LazyColumn(Modifier.fillMaxWidth().reportsInput()) {
                 itemsIndexed(options) { i, option ->
                     val isSelected = option == selected
                     var mod = Modifier.fillMaxWidth()
