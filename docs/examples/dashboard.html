@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<!--
+  Example dashboard for Better Frame: a clock, a calendar and today's plans, in one file.
+  Copy it to the device and add it with Add → Website. Change the plans below.
+  Optional toggles for the website: "Device information" shows the battery,
+  "Screen brightness" dims the screen at night.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { height: 100vh; padding: 4vmin; display: grid; gap: 3vmin; grid-template: 1fr 1fr / 1.25fr 1fr;
+         background: #0f1420; color: #e8ecf6; font: 2.6vmin system-ui, sans-serif; overflow: hidden }
+  section { background: #1a2133; border-radius: 3vmin; padding: 3.5vmin; min-height: 0; overflow: hidden }
+  h2 { font-size: 2.2vmin; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8fa6d8; margin-bottom: 2vmin }
+  #clock { display: flex; flex-direction: column; justify-content: center }
+  #time { font-size: 17vmin; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums }
+  #date { font-size: 3.6vmin; margin-top: 1vmin }
+  #battery { color: #8fa6d8; margin-top: 2vmin; min-height: 1.2em }
+  #agenda { grid-row: span 2; grid-column: 2 }
+  li { list-style: none; display: flex; gap: 2.5vmin; padding: 2.4vmin 0; border-top: 1px solid #2b3550 }
+  li time { color: #ffb86b; font-variant-numeric: tabular-nums; min-width: 5.5em }
+  table { width: 100%; border-collapse: collapse; text-align: center; font-size: 2.3vmin }
+  th { color: #8fa6d8; font-weight: 500 }
+  td, th { padding: .45vmin }
+  .today { background: #3b5bb5; border-radius: 1vmin }
+</style>
+<body>
+<section id="clock">
+  <div id="time"></div>
+  <div id="date"></div>
+  <div id="battery"></div>
+</section>
+<section id="agenda">
+  <h2>Today</h2>
+  <ul id="plans"></ul>
+</section>
+<section>
+  <h2 id="month"></h2>
+  <table id="calendar"></table>
+</section>
+<script>
+  // Your plans: [time, text]
+  const plans = [
+    ['08:00', 'Take out the recycling'],
+    ['12:30', 'Lunch with Grandma'],
+    ['16:00', 'Football practice'],
+    ['18:30', 'Pizza night'],
+    ['20:15', 'Water the plants'],
+  ];
+  for (const [at, text] of plans) {
+    const item = document.getElementById('plans').appendChild(document.createElement('li'));
+    item.append(Object.assign(document.createElement('time'), { textContent: at }), text);
+  }
+
+  function calendar(now) {
+    document.getElementById('month').textContent = now.toLocaleDateString('en', { month: 'long', year: 'numeric' });
+    const first = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7; // Monday first
+    const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    let html = '<tr><th>Mo<th>Tu<th>We<th>Th<th>Fr<th>Sa<th>Su<tr>';
+    for (let i = 0; i < first + days; i++) {
+      if (i && i % 7 === 0) html += '<tr>';
+      const day = i - first + 1;
+      html += day < 1 ? '<td>' : '<td' + (day === now.getDate() ? ' class="today"' : '') + '>' + day;
+    }
+    document.getElementById('calendar').innerHTML = html;
+  }
+
+  function tick() {
+    const now = new Date();
+    document.getElementById('time').textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('date').textContent = now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' });
+    calendar(now);
+  }
+
+  async function device() {
+    const frame = window.betterFrame;
+    if (!frame) return;
+    const hour = new Date().getHours();
+    // Each call fails if its toggle is off; the page works without it.
+    frame.setBrightness(hour >= 22 || hour < 7 ? 0.15 : null).catch(() => {});
+    const info = await frame.deviceInfo().catch(() => ({}));
+    if (info.battery !== undefined) {
+      document.getElementById('battery').textContent = 'Battery ' + Math.round(info.battery * 100) + ' %';
+    }
+  }
+
+  tick();
+  setInterval(tick, 1000);
+  device();
+  setInterval(device, 60000);
+  window.addEventListener('betterframeready', device, { once: true });
+</script>

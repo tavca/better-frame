@@ -126,6 +126,9 @@ A small launcher, with both toggles on:
 
 For a launcher you probably want to turn the ways to leave that you do not need off, the Back key first.
 
+A fuller version with a clock is in [examples/launcher.html](examples/launcher.html), and
+[examples/dashboard.html](examples/dashboard.html) is a dashboard with a clock and a calendar.
+
 A page from a `data:` URL gets the functions and your own script like any other. It runs under a private
 address of its own, so it can also keep things in `localStorage`. A `#` in it is part of the page.
 

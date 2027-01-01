@@ -1,5 +1,9 @@
 package io.github.tavca.betterframe.robo
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -17,12 +21,16 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.work.testing.WorkManagerTestInitHelper
 import io.github.tavca.betterframe.BetterFrameApp
 import io.github.tavca.betterframe.data.AccentColor
+import io.github.tavca.betterframe.data.AlbumSort
 import io.github.tavca.betterframe.data.AlbumEntity
 import io.github.tavca.betterframe.data.AlbumType
 import io.github.tavca.betterframe.data.InfoMode
 import io.github.tavca.betterframe.data.MediaEntity
 import io.github.tavca.betterframe.data.MetaMemberEntity
 import io.github.tavca.betterframe.data.ShuffleMode
+import io.github.tavca.betterframe.data.SiteConfig
+import io.github.tavca.betterframe.data.SiteEntity
+import io.github.tavca.betterframe.data.SiteKind
 import io.github.tavca.betterframe.data.SortOrder
 import io.github.tavca.betterframe.data.SyncState
 import io.github.tavca.betterframe.data.ThemeMode
@@ -31,6 +39,7 @@ import io.github.tavca.betterframe.settings.MenuActivity
 import io.github.tavca.betterframe.slideshow.SlideLayer
 import io.github.tavca.betterframe.slideshow.SlideshowActivity
 import io.github.tavca.betterframe.sync.MediaProcessor
+import io.github.tavca.betterframe.web.SiteIcon
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -80,9 +89,27 @@ class ReadmeScreenshots {
             }.toMap()
             val meta = app.db.albums().insert(AlbumEntity(name = "Everything", type = AlbumType.META, createdAt = now))
             app.db.albums().setMembers(meta, ids.values.map { MetaMemberEntity(meta, it, 1f) })
-            app.settings.update { it.copy(currentAlbumId = meta) }
+            app.settings.update { it.copy(currentAlbumId = meta, albumSort = AlbumSort.NAME) }
+            // Two websites made from docs/examples; their names sort them after the albums they follow.
+            addSite("Dashboard", SiteKind.WEB, "http://homeserver.local/dashboard.html", now + 2, Color.rgb(59, 91, 181), "D",
+                SiteConfig(allowDeviceInfo = true, allowBrightness = true))
+            addSite("Launcher", SiteKind.LOCAL, "content://demo/launcher.html", now + 1, Color.rgb(0, 137, 123), "L",
+                SiteConfig(allowAppList = true, allowAppLaunch = true))
             ids + ("Everything" to meta)
         }
+    }
+
+    private suspend fun addSite(name: String, kind: SiteKind, address: String, created: Long, color: Int, letter: String, config: SiteConfig) {
+        val id = app.db.sites().insert(SiteEntity(name = name, kind = kind, address = address, config = config.encode(), createdAt = created))
+        val icon = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(icon)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
+        canvas.drawRoundRect(0f, 0f, 192f, 192f, 40f, 40f, paint)
+        paint.color = Color.WHITE
+        paint.textSize = 120f
+        paint.textAlign = Paint.Align.CENTER
+        canvas.drawText(letter, 96f, 138f, paint)
+        SiteIcon.save(app, id, icon)
     }
 
     private suspend fun addPhotos(albumId: Long, folder: File) {
@@ -147,6 +174,14 @@ class ReadmeScreenshots {
         compose.onNodeWithText("Appearance").performScrollTo().performClick()
         waitForText("Accent color")
         sc.shot("appearance")
+    }
+
+    @Test
+    fun website() = ActivityScenario.launch(MenuActivity::class.java).use { sc ->
+        waitForText("Everything")
+        compose.onNodeWithText("Dashboard").performScrollTo().performClick()
+        waitForText("Open in fullscreen")
+        sc.shot("website")
     }
 
     @Test

@@ -62,3 +62,6 @@ The screenshots are rendered by a test, with your own photos in one subfolder pe
 ```sh
 ./gradlew testStandardDebugUnitTest --tests '*ReadmeScreenshots*' -PdemoPhotos=/path/to/photos
 ```
+
+`dashboard.webp` and `launcher.webp` are the pages in `docs/examples`, captured in a desktop browser at 960×600
+(the launcher with made-up apps).

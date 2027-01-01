@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher</title>
+<!--
+  Example launcher for Better Frame. Copy it to the device, add it with Add → Website and turn on
+  "List installed apps" and "Open apps". For a home screen, also turn on Settings → Use as home screen.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { min-height: 100vh; padding: 6vmin; background: linear-gradient(160deg, #1d2b53, #0d1117 70%) fixed;
+         color: #eef1f8; font: 2.8vmin system-ui, sans-serif }
+  header { display: flex; align-items: baseline; gap: 3vmin; margin-bottom: 6vmin }
+  #time { font-size: 13vmin; font-weight: 300; font-variant-numeric: tabular-nums }
+  #date { font-size: 3.6vmin; color: #aab8dd }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(20vmin, 1fr)); gap: 3vmin }
+  button { background: #ffffff10; border: 0; border-radius: 3vmin; color: inherit; font: inherit; padding: 3vmin 1vmin }
+  button:focus { outline: .6vmin solid #8fb0ff; background: #ffffff22 }
+  img { display: block; width: 11vmin; height: 11vmin; margin: 0 auto 2vmin }
+</style>
+<body>
+<header><div id="time"></div><div id="date"></div></header>
+<main id="apps"></main>
+<script>
+  function tick() {
+    const now = new Date();
+    document.getElementById('time').textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('date').textContent = now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  async function show() {
+    for (const app of await betterFrame.getApps()) {
+      const button = document.createElement('button');
+      const icon = new Image();
+      icon.alt = '';
+      button.append(icon, app.name);
+      button.onclick = () => betterFrame.launchApp(app.id);
+      document.getElementById('apps').append(button);
+      betterFrame.getAppIcon(app.id, 192).then(url => { if (url) icon.src = url; });
+    }
+  }
+  if (window.betterFrame) show();
+  else window.addEventListener('betterframeready', show, { once: true });
+</script>
