@@ -70,6 +70,8 @@ class MenuSession : ViewModel() {
 
     fun settingsLocked(s: AppSettings) = !unlocked && s.lockHash.isNotEmpty() && s.lockSettings
 
+    fun appsLocked(s: AppSettings) = !unlocked && s.lockHash.isNotEmpty() && s.lockApps
+
     /** Runs [action] now, or after the PIN when settings are locked. */
     fun whenUnlocked(s: AppSettings?, action: () -> Unit) {
         if (s != null && settingsLocked(s)) pending = action else action()

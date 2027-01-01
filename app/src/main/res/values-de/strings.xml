@@ -552,6 +552,8 @@
     <string name="lock_overview_summary">Vor dem Anzeigen von Alben und Websites fragen</string>
     <string name="lock_settings">Einstellungen sperren</string>
     <string name="lock_settings_summary">Vor den Einstellungen und vor dem Hinzufügen, Ändern oder Löschen fragen</string>
+    <string name="lock_apps">App-Liste sperren</string>
+    <string name="lock_apps_summary">Vor den anderen Apps, den Android-Einstellungen, Autostart und Beenden fragen</string>
     <string name="lock_info">Dies sperrt die Bildschirme von Better Frame, nicht die Home-Taste oder die Systemeinstellungen von Android. Wenn du es vergisst, lösche die App-Daten in den Android-Einstellungen; Alben und Websites werden dann entfernt.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">PIN eingeben</string>
@@ -578,4 +580,9 @@
     <string name="site_added">Hinzugefügt</string>
     <string name="website_description">Ein Kalender, ein Dashboard oder HTML-Dateien auf diesem Gerät</string>
     <string name="resume">Fortsetzen</string>
+    <string name="kiosk">Kiosk-Modus</string>
+    <string name="kiosk_summary">Better Frame am Bildschirm anheften: Startbildschirm, App-Übersicht und Benachrichtigungen sind gesperrt</string>
+    <string name="kiosk_info">Android fragt vor dem Anheften nach. Die Geste zum Lösen funktioniert weiterhin; damit dabei eine PIN verlangt wird, aktiviere das in den Android-Sicherheitseinstellungen unter „Bildschirm anheften“. Wird aus Better Frame eine andere App geöffnet, ist die Anheftung bis zur Rückkehr aufgehoben.</string>
+    <string name="resume_pause">Nach Pause fortsetzen</string>
+    <string name="resume_pause_summary">Eine pausierte Diashow läuft nach %1$s ohne Eingabe weiter</string>
 </resources>

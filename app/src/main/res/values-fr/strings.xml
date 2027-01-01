@@ -560,6 +560,8 @@
     <string name="lock_overview_summary">Demander avant d’afficher les albums et sites web</string>
     <string name="lock_settings">Verrouiller les paramètres</string>
     <string name="lock_settings_summary">Demander avant les paramètres, et avant d’ajouter, modifier ou supprimer</string>
+    <string name="lock_apps">Verrouiller la liste des applis</string>
+    <string name="lock_apps_summary">Demander avant les autres applis, les paramètres Android, le démarrage et Quitter</string>
     <string name="lock_info">Ceci verrouille les écrans de Better Frame, pas le bouton Accueil ni les paramètres système d’Android. En cas d’oubli, effacez les données de l’application dans les paramètres d’Android ; les albums et sites web sont alors supprimés.</string>
     <string name="pin">PIN</string>
     <string name="enter_pin">Saisissez le code PIN</string>
@@ -586,4 +588,9 @@
     <string name="site_added">Ajouté</string>
     <string name="website_description">Un calendrier, un tableau de bord ou des fichiers HTML de cet appareil</string>
     <string name="resume">Reprendre</string>
+    <string name="kiosk">Mode kiosque</string>
+    <string name="kiosk_summary">Épingler Better Frame à l’écran : Accueil, Récents et notifications sont bloqués</string>
+    <string name="kiosk_info">Android demande avant d’épingler. Le geste pour détacher fonctionne toujours ; pour qu’il demande un code, activez cette option dans les paramètres de sécurité d’Android, sous l’épinglage d’écran. Ouvrir une autre appli depuis Better Frame détache l’écran jusqu’à votre retour.</string>
+    <string name="resume_pause">Reprendre après une pause</string>
+    <string name="resume_pause_summary">Un diaporama en pause reprend après %1$s sans action</string>
 </resources>

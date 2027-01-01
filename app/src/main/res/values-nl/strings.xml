@@ -552,6 +552,8 @@
     <string name="lock_overview_summary">Vragen voordat albums en websites worden getoond</string>
     <string name="lock_settings">Instellingen vergrendelen</string>
     <string name="lock_settings_summary">Vragen vóór de instellingen en vóór toevoegen, wijzigen of verwijderen</string>
+    <string name="lock_apps">Applijst vergrendelen</string>
+    <string name="lock_apps_summary">Vragen vóór andere apps, Android-instellingen, Opstarten en Afsluiten</string>
     <string name="lock_info">Dit vergrendelt de schermen van Better Frame zelf, niet de startknop of systeeminstellingen van Android. Als je het vergeet, wis dan de gegevens van de app in de Android-instellingen; albums en websites worden dan verwijderd.</string>
     <string name="pin">Pincode</string>
     <string name="enter_pin">Voer de pincode in</string>
@@ -578,4 +580,9 @@
     <string name="site_added">Toegevoegd</string>
     <string name="website_description">Een agenda, een dashboard of HTML-bestanden op dit apparaat</string>
     <string name="resume">Hervatten</string>
+    <string name="kiosk">Kioskmodus</string>
+    <string name="kiosk_summary">Better Frame op het scherm vastzetten: Home, Recent en meldingen zijn geblokkeerd</string>
+    <string name="kiosk_info">Android vraagt eerst om bevestiging. Het gebaar om los te maken blijft werken; wil je dat dan een pincode nodig is, zet dat aan bij scherm vastzetten in de beveiligingsinstellingen van Android. Een andere app openen vanuit Better Frame maakt het scherm los tot je terug bent.</string>
+    <string name="resume_pause">Hervatten na pauze</string>
+    <string name="resume_pause_summary">Een gepauzeerde diavoorstelling gaat na %1$s zonder invoer verder</string>
 </resources>

@@ -52,6 +52,7 @@ import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import io.github.tavca.betterframe.BetterFrameApp
+import io.github.tavca.betterframe.util.KioskActivity
 import io.github.tavca.betterframe.R
 import io.github.tavca.betterframe.boot.StartGuard
 import io.github.tavca.betterframe.data.AppSettings
@@ -87,7 +88,7 @@ import kotlin.math.abs
  * A website in fullscreen. The ways out are the ones turned on for the site, and always the restart
  * safety exit ([StartGuard]).
  */
-class WebsiteActivity : ComponentActivity(), PageHost {
+class WebsiteActivity : KioskActivity(), PageHost {
     private val app get() = application as BetterFrameApp
 
     private lateinit var root: FrameLayout
